@@ -1,6 +1,6 @@
 export const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-// The kit marks a closing panel only inside its shadow root, so the page marks it here for the stylesheet.
+// Web Awesome marks a closing panel only inside its shadow root, so the page marks it here for the stylesheet.
 // The mark waits a beat because a listener after this one can still cancel the close.
 document.addEventListener('wa-hide', event => {
   const panel = event.target;
