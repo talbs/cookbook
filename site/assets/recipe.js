@@ -1,4 +1,4 @@
-import { startTimers } from './timers.js';
+import { HOUR_MS, startTimers } from './timers.js';
 import { changeWithTransition } from './transition.js';
 
 const page = document.querySelector('.recipe-page');
@@ -7,22 +7,62 @@ const modeRow = page.querySelector('.mode-row');
 const stuckMarker = recipe.querySelector('.stuck-marker');
 const modeSwitch = page.querySelector('.mode-switch');
 const checkboxes = [...recipe.querySelectorAll('wa-checkbox[data-check]')];
-const storageKey = `recipe:${recipe.dataset.recipe}`;
+const storagePrefix = 'cook-place:';
+const storageKey = `${storagePrefix}${recipe.dataset.recipe}`;
+// Counted from the last tap or the last timer's end, whichever is later, so a long rest is covered and last night's ticks are gone by morning.
+const KEEP_MS = Number(recipe.dataset.keepHours) * HOUR_MS;
 const screenToast = page.querySelector('.screen-toast');
+const startOverTemplate = page.querySelector('.start-over-template');
 
-// Private windows and blocked site data make sessionStorage throw; the page still works for this visit.
+function isKept(state) {
+  return Number.isFinite(state?.keepUntil) && state.keepUntil > Date.now();
+}
+
+function parseState(text) {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return null;
+  }
+}
+
+// Private windows and blocked site data make localStorage throw; the page still works for this visit.
 function readSavedState() {
   try {
-    return JSON.parse(sessionStorage.getItem(storageKey)) ?? {};
+    const state = parseState(localStorage.getItem(storageKey));
+    return isKept(state) ? state : {};
   } catch {
     return {};
   }
 }
 
-function saveState() {
-  const checked = checkboxes.filter(checkbox => checkbox.checked).map(checkbox => checkbox.dataset.check);
+function forgetOldStates() {
   try {
-    sessionStorage.setItem(storageKey, JSON.stringify({ mode: page.dataset.mode, checked, timers: timers.readStarts() }));
+    const recipeKeys = Object.keys(localStorage).filter(key => key.startsWith(storagePrefix));
+    for (const key of recipeKeys) {
+      if (!isKept(parseState(localStorage.getItem(key)))) localStorage.removeItem(key);
+    }
+  } catch {}
+}
+
+function readCheckedIds() {
+  return checkboxes.filter(checkbox => checkbox.checked).map(checkbox => checkbox.dataset.check);
+}
+
+function hasPlace(checked, starts) {
+  return checked.length > 0 || Object.keys(starts).length > 0;
+}
+
+function saveState() {
+  const checked = readCheckedIds();
+  const starts = timers.readStarts();
+  try {
+    if (!hasPlace(checked, starts)) {
+      localStorage.removeItem(storageKey);
+      return;
+    }
+    const keepUntil = Math.max(Date.now(), timers.readLastEnd()) + KEEP_MS;
+    localStorage.setItem(storageKey, JSON.stringify({ mode: page.dataset.mode, checked, timers: starts, keepUntil }));
   } catch {}
 }
 
@@ -68,23 +108,51 @@ async function waitForViewTransitions() {
   await document.activeViewTransition?.finished;
 }
 
-async function showToast(message, duration) {
+async function showToast(message, duration, { allowHtml = false } = {}) {
   const toastItem = await screenToast.create(message, {
     size: 'm',
     duration,
+    allowHtml,
     icon: { name: 'bread-slice', variant: 'regular' },
   });
   toastItem.querySelector('wa-icon')?.setAttribute('animation', 'flip-360');
   return toastItem;
 }
 
-async function showScreenToastOnce() {
-  if (isScreenToastShown) return;
-  markScreenToastShown();
+async function waitUntilToastCanShow() {
   await customElements.whenDefined('wa-toast');
   await waitForPageReveal();
   await waitForViewTransitions();
+}
+
+async function showScreenToastOnce() {
+  if (isScreenToastShown) return;
+  markScreenToastShown();
+  await waitUntilToastCanShow();
   await showToast('Screen stays on while you cook.', 3000);
+}
+
+function applyPlace(state) {
+  restoreChecks(Array.isArray(state.checked) ? state.checked : []);
+  timers.replaceStarts(state.timers ?? {});
+}
+
+function startOver() {
+  applyPlace({});
+  saveState();
+}
+
+async function offerStartOver() {
+  await waitUntilToastCanShow();
+  const toastItem = await showToast(startOverTemplate.innerHTML, 8000, { allowHtml: true });
+  toastItem.querySelector('.start-over-control').addEventListener('click', () => {
+    startOver();
+    toastItem.hide();
+  });
+}
+
+function isReload() {
+  return performance.getEntriesByType('navigation')[0]?.type === 'reload';
 }
 
 function isMode(value) {
@@ -210,6 +278,7 @@ function revealShareControls() {
   }
 }
 
+forgetOldStates();
 const savedState = readSavedState();
 const timers = startTimers({
   root: recipe,
@@ -223,6 +292,7 @@ if (isMode(linkedMode)) showMode(linkedMode);
 else if (isMode(savedState.mode)) showMode(savedState.mode);
 if (Array.isArray(savedState.checked)) restoreChecks(savedState.checked);
 if (isMode(linkedMode)) saveState();
+if (hasPlace(readCheckedIds(), timers.readStarts()) && !isReload()) offerStartOver();
 revealShareControls();
 modeRow.hidden = false;
 
@@ -247,4 +317,10 @@ recipe.addEventListener('change', event => {
   if (!checkboxes.includes(checkbox)) return;
   checkbox.classList.add('is-touched');
   saveState();
+});
+
+// Another tab on this recipe saved; follow it so the two don't overwrite each other's ticks.
+window.addEventListener('storage', event => {
+  if (event.key !== storageKey) return;
+  applyPlace(parseState(event.newValue) ?? {});
 });

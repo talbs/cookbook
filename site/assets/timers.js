@@ -1,7 +1,7 @@
 import { isLongTimer, readTimerPhase } from './timer-phase.js';
 
 const MINUTE_MS = 60 * 1000;
-const HOUR_MS = 60 * MINUTE_MS;
+export const HOUR_MS = 60 * MINUTE_MS;
 const GLYPHS = { idle: 'play', running: 'stop', check: 'stop', done: 'check' };
 const ACTIONS = {
   idle: 'Start',
@@ -61,8 +61,11 @@ function buildCounter(timer, targetAt) {
   return counter;
 }
 
+function readStartedAt(starts, timerId) {
+  return Number.isFinite(starts[timerId]) ? starts[timerId] : null;
+}
+
 function readBand(band, savedStarts) {
-  const savedStart = savedStarts[band.dataset.timer];
   const time = band.querySelector('.timer-time');
   const highMs = Number(band.dataset.highMinutes) * MINUTE_MS;
   return {
@@ -72,7 +75,7 @@ function readBand(band, savedStarts) {
     lowMs: Number(band.dataset.lowMinutes) * MINUTE_MS,
     highMs,
     isLong: isLongTimer(highMs),
-    startedAt: Number.isFinite(savedStart) ? savedStart : null,
+    startedAt: readStartedAt(savedStarts, band.dataset.timer),
     phase: null,
     bar: band.querySelector('wa-progress-bar'),
     words: band.querySelector('.timer-words'),
@@ -269,6 +272,11 @@ export function startTimers({ root, savedStarts, onChange, isCooking, onScreenHe
     keepScreenAwakeWhileNeeded();
   }
 
+  function unlockWhatNeedsATap() {
+    keepScreenAwakeWhileNeeded();
+    if (timers.some(isTicking)) unlockAudio();
+  }
+
   function pressControl(timer) {
     const isStarting = timer.phase === 'idle';
     if (isStarting) unlockAudio();
@@ -287,11 +295,25 @@ export function startTimers({ root, savedStarts, onChange, isCooking, onScreenHe
   }
   keepClockRunningWhileNeeded();
   document.addEventListener('visibilitychange', keepScreenAwakeWhileNeeded);
-  // A browser can refuse the lock until the reader has touched the page, so each touch asks again; it does nothing once the lock is held.
-  document.addEventListener('pointerdown', keepScreenAwakeWhileNeeded);
+  // The screen lock and the chime both wait for a tap. A timer kept from an earlier visit never got its Start tap here, so every tap or key asks again.
+  // Phones only count the lift of a touch, not the press.
+  document.addEventListener('pointerup', unlockWhatNeedsATap);
+  document.addEventListener('keydown', unlockWhatNeedsATap);
 
   return {
     keepScreenAwakeWhileNeeded,
+    replaceStarts(starts) {
+      const now = Date.now();
+      for (const timer of timers) {
+        timer.startedAt = readStartedAt(starts, timer.id);
+        renderTimer(timer, now, { isAnnounced: false, isInstant: true });
+      }
+      keepClockRunningWhileNeeded();
+    },
+    readLastEnd() {
+      const ends = timers.filter((timer) => timer.startedAt != null).map((timer) => timer.startedAt + timer.highMs);
+      return Math.max(0, ...ends);
+    },
     readStarts() {
       const starts = {};
       for (const timer of timers) {

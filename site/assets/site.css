@@ -1507,12 +1507,14 @@ wa-intersection-observer {
    It goes on the tags' row, not the tags, because wa-random-content sets its own margins on the ones it shows. */
 .site-footer .site-nav,
 .empty-state .empty-suggestions,
-.pick-foot .pick-surprise {
+.pick-foot .pick-surprise,
+.toast-action-row wa-button {
   margin-block: calc(-1 * var(--wa-space-xs));
 }
 
 /* Tags that wrap stay one group: their tap areas touch, so the words sit closer than the lines around them. */
-.empty-suggestions {
+.empty-suggestions,
+.toast-action-row {
   row-gap: 0;
 }
 
@@ -3213,6 +3215,11 @@ wa-popover::part(popup__popup) {
 .screen-toast wa-toast-item::part(progress-ring),
 .screen-toast wa-toast-item::part(accent) {
   display: none;
+}
+
+/* The toast's action has no side padding, so its label lines up with the words around it. */
+.toast-action-row wa-button::part(base) {
+  padding-inline: 0;
 }
 
 /* Overview and Cook are two ways to read the screen. Paper gets one layout, set in the print rules at the end. */
