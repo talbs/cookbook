@@ -1,8 +1,10 @@
 import { existsSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { transform } from 'lightningcss';
+import { writeIconBundle } from './lib/icons.js';
 import { minutesToIsoDuration } from './lib/json-ld.js';
 import { loadRecipe } from './lib/recipe.js';
+import { writeWebAwesomeBundle, writeWebAwesomeStylesheet } from './lib/webawesome-bundle.js';
 import { CARD_HEIGHT, CARD_WIDTH, describeShareCard, nameShareCard, writeShareCards } from './lib/share-card.js';
 import { showPlainLetters, keepHyphenatedWordsWhole, keepLastWordsTogether, typesetText } from './lib/typeset.js';
 import { COURSES, SEASON_NAMES, labelCourse, listTagNames } from './lib/validate-recipe.js';
@@ -222,10 +224,14 @@ export default function (eleventyConfig) {
     return `${site.url}/share/${fileName}`;
   });
   eleventyConfig.on('eleventy.before', () => shareCardsByFileName.clear());
-  eleventyConfig.on('eleventy.after', async ({ directories, outputMode, runMode }) => {
+  eleventyConfig.on('eleventy.after', async ({ directories, outputMode, results, runMode }) => {
     const isWritingFiles = outputMode === 'fs';
     if (isWritingFiles) {
-      await writeShareCards(shareCardsByFileName, `${directories.output}share`, { kitCode: site.iconKitCode, siteUrl: site.url });
+      const pages = results.filter(result => result.outputPath?.endsWith('.html'));
+      await writeIconBundle(pages, directories.output);
+      await writeWebAwesomeBundle(pages, directories.output);
+      await writeWebAwesomeStylesheet(directories.output);
+      await writeShareCards(shareCardsByFileName, `${directories.output}share`);
     }
     // Only the published copy is minified; npm start serves the file as written, so the browser's inspector still shows the comments.
     const builtStylesheet = `${directories.output}assets/site.css`;

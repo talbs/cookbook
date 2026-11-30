@@ -13,5 +13,13 @@ jobs:
           node-version-file: .node-version
           cache: npm
       - run: npm ci
+      # A new key each run saves what the run added; restore-keys brings back the newest earlier save.
+      - uses: actions/cache@v6
+        with:
+          path: .cache
+          key: eleventy-cache-${{ github.run_id }}
+          restore-keys: eleventy-cache-
       - run: npm test
       - run: npm run build
+        env:
+          FONTAWESOME_API_TOKEN: ${{ secrets.FONTAWESOME_API_TOKEN }}

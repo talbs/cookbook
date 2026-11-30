@@ -27,6 +27,12 @@ jobs:
           node-version-file: .node-version
           cache: npm
       - run: npm ci
+      # A new key each run saves what the run added; restore-keys brings back the newest earlier save.
+      - uses: actions/cache@v6
+        with:
+          path: .cache
+          key: eleventy-cache-${{ github.run_id }}
+          restore-keys: eleventy-cache-
       - run: npm test
 
       # The title font is licensed and stays out of the repo, so it arrives as a secret.
@@ -55,6 +61,8 @@ jobs:
           fi
 
       - run: npm run build
+        env:
+          FONTAWESOME_API_TOKEN: ${{ secrets.FONTAWESOME_API_TOKEN }}
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
