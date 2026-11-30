@@ -67,7 +67,7 @@ function shareHue(hueHop, linkHolder) {
 
 function tellNewJoke() {
   const jokes = emptyPanel.querySelector('.empty-jokes');
-  // Before the kit loads there is nothing to shuffle yet.
+  // Before Web Awesome loads there is nothing to shuffle yet.
   jokes.randomize?.();
   emptyPanel.querySelector('.empty-tags').randomize?.();
 
