@@ -1,5 +1,6 @@
-import { getDefaultIconFamily, getDefaultIconVariant, getIconFolder, registerIconLibrary } from '@awesome.me/webawesome';
-import defaultLibrary from '@awesome.me/webawesome/dist/components/icon/library.default.js';
+import { registerIconLibrary } from '@awesome.me/webawesome/dist/components/icon/library.js';
+import defaultLibrary, { getIconFolder } from '@awesome.me/webawesome/dist/components/icon/library.default.js';
+import { getDefaultIconFamily, getDefaultIconVariant } from '@awesome.me/webawesome/dist/components/icon/library.config.js';
 import icons from '/assets/icons.js';
 
 registerIconLibrary('default', {
