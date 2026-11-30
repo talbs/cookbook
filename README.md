@@ -138,7 +138,7 @@ AGENTS.md             Notes for coding agents
 - `test/pick.test.js` covers how Chef's Pick chooses a recipe by hour and season.
 - `test/search-match.test.js` covers how a search matches and orders recipes.
 
-GitHub Actions (`.github/workflows/ci.yml`) runs `npm ci`, `npm test` and `npm run build` on every pull request. It doesn't deploy anything.
+GitHub Actions (`.github/workflows/ci.yml`) runs `npm ci`, `npm test` and `npm run build` on every pull request. It doesn't deploy anything. Both workflows keep `.cache/` between runs, so a build only asks Font Awesome for icons it hasn't fetched before, and the deploy only draws share cards that changed.
 
 ## Deploy
 
