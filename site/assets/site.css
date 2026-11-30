@@ -408,6 +408,7 @@ wa-page > main {
 .site-footer {
   --rule-gap: 1.75rem;
   padding-block: 0 var(--rule-gap);
+  container-type: inline-size;
 }
 
 /* A recipe already ends on its own dotted line, a few rows up; beside the credits' columns a second one would box them in.
@@ -862,9 +863,16 @@ wa-scroller[hidden] {
   font-size: var(--title-size);
 }
 
-/* In the site bar the inset comes off both sides, so the gaps between icons measure the same as the gaps between nav words. */
-.site-bar .shortcut {
+/* In the site bar the inset comes off both sides, so the gaps between icons and the hat measure the same as the gaps between nav words. */
+.site-bar :is(.shortcut, .special) {
   margin-inline: var(--shortcut-inset);
+}
+
+/* With room to spare, the mark stands a step further from the links than the links do from each other. */
+@media (width >= 48rem) {
+  .site-bar > .wa-cluster:first-child {
+    column-gap: var(--wa-space-2xl);
+  }
 }
 
 /* The footer's arrow gives its whole tap box back, so the row stays as tall as its words. */
@@ -872,10 +880,12 @@ wa-scroller[hidden] {
   margin: var(--shortcut-inset);
 }
 
-/* Below 360px the bar's wa-gap-l no longer fits on one line, so the nav would wrap; a step tighter keeps it whole down to 320px. */
+/* Below 360px the bar's wa-gap-l no longer fits on one line, so the nav would wrap; a step tighter keeps it whole down to 320px.
+   The footer's links follow, so both rows of links keep one rhythm. */
 @media (width < 22.5rem) {
   .site-bar,
-  .site-bar .wa-cluster {
+  .site-bar .wa-cluster,
+  .site-footer .site-nav {
     gap: var(--wa-space-m);
   }
 }
@@ -1579,22 +1589,38 @@ wa-intersection-observer {
     padding-block-end: var(--wa-space-l);
   }
 
-  /* Stacked, the credit and the links are two separate lines, not a label over its value. */
-  .site-footer .wa-split {
-    row-gap: var(--gap-head);
-  }
-
-  /* Next to "Source" the arrow reads as a third link, so it goes to the far edge. */
-  .site-footer .wa-split > .wa-cluster {
-    flex-basis: 100%;
-    justify-content: space-between;
-  }
-
   /* A full 44px for a thumb, on the gutter. The box's extra height comes back in margin, so the row stays as tall as its words. */
   .site-footer .footer-top {
     inline-size: var(--to-top-size);
     block-size: var(--to-top-size);
     margin: calc((1rem - var(--to-top-size)) / 2) 0;
+  }
+}
+
+/* Too narrow for one row, the links drop under the credit and the arrow stays up beside it, at the far edge,
+   where it can't be read as a third link. Measured on the footer, not the screen. */
+@container (inline-size < 30rem) {
+  .site-footer .wa-split {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    row-gap: var(--gap-head);
+  }
+
+  .site-footer .wa-split > .wa-cluster {
+    display: contents;
+  }
+
+  .site-footer .made-by {
+    grid-area: 1 / 1;
+  }
+
+  .site-footer .footer-top {
+    grid-area: 1 / 2;
+  }
+
+  .site-footer .site-nav {
+    grid-area: 2 / 1;
   }
 }
 
@@ -1808,12 +1834,14 @@ wa-button.hatch-button:has(~ wa-popover[open])::part(base),
   color: var(--ink);
 }
 
-/* The button's box hangs past the page edge by as much as the shortcuts' boxes do across the bar, and its padding
-   is that same distance, so the hat starts where the title does. */
-wa-button.special {
-  margin-inline-start: var(--shortcut-inset);
+/* Until listing.js has a pick, the hat holds its place unseen, so the links beside it don't jump when it arrives.
+   It waits as inert rather than hidden because Web Awesome's own hidden rule takes the button out of the layout. */
+wa-button.special[inert] {
+  visibility: hidden;
 }
 
+/* The button's box hangs past the page edge by as much as the shortcuts' boxes do across the bar, and its padding
+   is that same distance, so the hat starts where the title does. */
 wa-button.special::part(base) {
   block-size: var(--shortcut-size);
   padding-inline: calc(-1 * var(--shortcut-inset) - var(--wa-border-width-s));
