@@ -6,6 +6,16 @@ function listIngredientNames(recipe) {
   return [...new Set(recipe.ingredients.map(ingredient => ingredient.name))];
 }
 
+function describeSource(source) {
+  if (!source) return null;
+  return { name: source.name, book: source.book || null };
+}
+
+function listAuthors(data) {
+  const names = [data.author, data.source?.author].filter(Boolean);
+  return [...new Set(names)];
+}
+
 export function render({ collections }) {
   const entries = collections.recipes.map(item => ({
     url: item.url,
@@ -17,6 +27,9 @@ export function render({ collections }) {
     ingredients: listIngredientNames(item.data.recipe),
     time: item.data.timeLabel ?? null,
     icon: item.data.icons?.[0] ?? null,
+    source: describeSource(item.data.source),
+    authors: listAuthors(item.data),
+    cuisine: item.data.cuisine ?? null,
   }));
   return JSON.stringify(entries);
 }
