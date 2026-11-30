@@ -1,7 +1,7 @@
 <footer slot="footer" class="site-footer wa-stack">
   <div class="header-rule wa-cluster wa-flex-nowrap wa-gap-0" aria-hidden="true"><span class="rule-run"></span></div>
   <div class="wa-split wa-align-items-baseline wa-gap-m">
-    <p class="made-by">Cooked up by <a href="https://github.com/talbs">@talbs</a> <span class="wa-text-nowrap">with
+    <p class="made-by">Cooked up by <a href="{{ site.author.url }}">{{ site.author.handle }}</a> <span class="wa-text-nowrap">with
       <wa-random-content class="made-with">
         {%- for food in footerFoods %}
         <a href="{{ food.href }}" id="made-with-{{ loop.index }}"><wa-icon name="{{ food.icon }}" family="duotone" variant="regular" label="{{ food.label }}"></wa-icon></a>
