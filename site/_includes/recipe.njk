@@ -84,7 +84,7 @@
 <div class="recipe-nav">
   {% include "site-header.njk" %}
 </div>
-<article id="top" class="recipe wa-stack" data-recipe="{{ page.fileSlug }}">
+<article id="top" class="recipe wa-stack" data-recipe="{{ page.fileSlug }}" data-keep-hours="{{ site.cookPlaceHours }}">
   {%- set hasSource = source and source.name %}
   {%- set usedIn = collections.recipes | recipesThatUse(page.fileSlug) %}
   {%- set hasFacts = servings or yield or course or difficulty or totalMinutes != null %}
@@ -342,6 +342,12 @@
   </footer>
   <p class="timer-status wa-visually-hidden" role="status"></p>
   <wa-toast class="screen-toast" placement="bottom-start"></wa-toast>
+  <template class="start-over-template">
+    <span class="toast-action-row wa-split wa-gap-l">
+      <span>Picked up where you left off.</span>
+      <wa-button class="start-over-control" appearance="plain" size="small">Start Over</wa-button>
+    </span>
+  </template>
 </article>
 <wa-dialog class="source-dialog wa-dark" label="{{ page.fileSlug }}.cook" light-dismiss>
   <span slot="label" class="source-title">
