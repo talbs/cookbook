@@ -224,11 +224,12 @@ export default function (eleventyConfig) {
     return `${site.url}/share/${fileName}`;
   });
   eleventyConfig.on('eleventy.before', () => shareCardsByFileName.clear());
-  eleventyConfig.on('eleventy.after', async ({ directories, outputMode, runMode }) => {
+  eleventyConfig.on('eleventy.after', async ({ directories, outputMode, results, runMode }) => {
     const isWritingFiles = outputMode === 'fs';
     if (isWritingFiles) {
-      await writeIconBundle(directories.output);
-      await writeWebAwesomeBundle(directories.output);
+      const pages = results.filter(result => result.outputPath?.endsWith('.html'));
+      await writeIconBundle(pages, directories.output);
+      await writeWebAwesomeBundle(pages, directories.output);
       await writeWebAwesomeStylesheet(directories.output);
       await writeShareCards(shareCardsByFileName, `${directories.output}share`);
     }
