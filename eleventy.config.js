@@ -4,6 +4,7 @@ import { transform } from 'lightningcss';
 import { writeIconBundle } from './lib/icons.js';
 import { minutesToIsoDuration } from './lib/json-ld.js';
 import { loadRecipe } from './lib/recipe.js';
+import { writeWebAwesomeBundle, writeWebAwesomeStylesheet } from './lib/webawesome-bundle.js';
 import { CARD_HEIGHT, CARD_WIDTH, describeShareCard, nameShareCard, writeShareCards } from './lib/share-card.js';
 import { showPlainLetters, keepHyphenatedWordsWhole, keepLastWordsTogether, typesetText } from './lib/typeset.js';
 import { COURSES, SEASON_NAMES, labelCourse, listTagNames } from './lib/validate-recipe.js';
@@ -173,12 +174,6 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ 'site/assets/favicon.ico': 'favicon.ico' });
   eleventyConfig.addPassthroughCopy({ 'node_modules/tiny-tells/dist/tiny-tells.min.js': 'assets/vendor/tiny-tells.min.js' });
   eleventyConfig.addPassthroughCopy({ 'node_modules/hue-hop/dist/hue-hop.js': 'assets/vendor/hue-hop.js' });
-  // Only what the browser loads; the rest of the package is React, server rendering and docs.
-  const webAwesomeFolder = 'node_modules/@awesome.me/webawesome/dist-cdn';
-  eleventyConfig.addPassthroughCopy({ [`${webAwesomeFolder}/webawesome*.js`]: 'assets/vendor/webawesome' });
-  for (const folder of ['chunks', 'components', 'styles', 'translations']) {
-    eleventyConfig.addPassthroughCopy({ [`${webAwesomeFolder}/${folder}`]: `assets/vendor/webawesome/${folder}` });
-  }
   // The dev server would otherwise patch an open page in place, which resets what the page's scripts have set without running them again.
   eleventyConfig.setServerOptions({ domDiff: false, port: 4186 });
 
@@ -233,6 +228,8 @@ export default function (eleventyConfig) {
     const isWritingFiles = outputMode === 'fs';
     if (isWritingFiles) {
       await writeIconBundle(directories.output);
+      await writeWebAwesomeBundle(directories.output);
+      await writeWebAwesomeStylesheet(directories.output);
       await writeShareCards(shareCardsByFileName, `${directories.output}share`);
     }
     // Only the published copy is minified; npm start serves the file as written, so the browser's inspector still shows the comments.

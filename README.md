@@ -55,10 +55,10 @@ Two things to know on a fresh clone:
 4. `site/_includes/recipe.njk` lays the recipe out as a page at `/recipes/<file name>/`. It also writes [schema.org Recipe](https://schema.org/Recipe) data into the page for search engines.
 5. The templates in `site/pages/` build everything else from the same recipes: the index, the tag pages and the About page. They also write `search.json`, which the search dialog and the 404's Today's Special read.
 6. The build also publishes each recipe's `.cook` file as plain text at `/recipes/<file name>.txt` and writes `/llms.txt`, a list of every recipe for AI agents. `/sitemap.xml` lists every page for search engines, and `/robots.txt` points them to it. On a recipe page, the File link in the footer shows the file.
-7. Once the pages are written, `lib/share-card.js` draws each page's link preview image into `/share/`.
+7. Once the pages are written, `lib/icons.js` writes every icon they use into `/assets/icons.js`, and `lib/webawesome-bundle.js` bundles the Web Awesome components they use into `/assets/webawesome.js` and its stylesheets into `/assets/webawesome.css`. Then `lib/share-card.js` draws each page's link preview image into `/share/`.
 8. `npm run build` then minifies the published `site.css` with [Lightning CSS](https://lightningcss.dev), which drops the comments and halves its download. `npm start` serves the file as written.
 
-No bundler, no framework. The scripts in `site/assets/` are plain ES modules, and the browser loads them as written.
+No framework. Only Web Awesome is bundled (with [esbuild](https://esbuild.github.io)). The scripts in `site/assets/` are plain ES modules, and the browser loads them as written.
 
 ## Project layout
 
@@ -87,6 +87,8 @@ site/                 Everything that turns recipes into a website
     tag-name.njk      A tag as a link, with a family tag's proper name
     site-header.njk, site-nav.njk, site-footer.njk
   _data/              Site-wide data: the site title, footer links, the jokes shown when a search finds nothing
+  _webawesome/        Bundled into /assets/webawesome.js, not served on its own
+    icon-library.js   Points Web Awesome's icons at the build's icon file
   assets/             Sent to the browser as written, served from /assets/
     site.css          All the site's own styles
     listing.js        The time filter, the cards/list switch and Chef's Pick
@@ -101,7 +103,6 @@ site/                 Everything that turns recipes into a website
     tooltips.js       Keeps tooltips closed on touch screens
     not-found.js      The 404's Today's Special
     transition.js     View transitions and the panel open/close marks
-    wa-setup.js       Points Web Awesome's icons at the build's icon file, then starts Web Awesome
     open-fonts/       The two text fonts and their licenses
 lib/                  Build-time code (Node)
   recipe.js           Parses a .cook file and shapes it for the templates
@@ -112,6 +113,7 @@ lib/                  Build-time code (Node)
   json-ld.js          The schema.org data for search engines
   icon-names.js       The Font Awesome icons a recipe may use
   icons.js            Fetches every icon the pages use and writes them to /assets/icons.js
+  webawesome-bundle.js  Bundles the Web Awesome components and stylesheets the pages use
   share-card.js       Draws each page's link preview image
 test/                 Node's built-in test runner
   fixtures/           Sample recipes, most of them broken on purpose, one per rule

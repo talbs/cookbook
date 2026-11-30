@@ -73,11 +73,10 @@
       // iOS Safari only applies :active while a touch listener exists, and cards, checkboxes and switches answer a press on :active.
       document.addEventListener('touchstart', () => {}, { passive: true });
     </script>
-    <link rel="stylesheet" href="/assets/vendor/webawesome/styles/themes/default.css">
-    <link rel="stylesheet" href="/assets/vendor/webawesome/styles/utilities.css">
-    <link rel="stylesheet" href="/assets/vendor/webawesome/styles/native.css">
-    <script type="importmap">{ "imports": { "webawesome": "/assets/vendor/webawesome/webawesome.js", "webawesome/loader": "/assets/vendor/webawesome/webawesome.loader.js" } }</script>
-    <script type="module" src="/assets/wa-setup.js" data-webawesome="/assets/vendor/webawesome"></script>
+    <link rel="stylesheet" href="/assets/webawesome.css">
+    <script type="importmap">{ "imports": { "webawesome": "/assets/webawesome.js" } }</script>
+    <script type="module" src="/assets/webawesome.js"></script>
+    <link rel="modulepreload" href="/assets/icons.js">
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/open-fonts/HankenGrotesk.woff2">
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/FreeLunch-Regular.woff2">
     <link rel="stylesheet" href="/assets/site.css">
