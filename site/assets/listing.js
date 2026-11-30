@@ -222,7 +222,7 @@ if (quickToggle) {
       if (pick) showPick(popover, pick);
     });
   }
-  document.querySelector('#site-pick').hidden = false;
+  document.querySelector('#site-pick').inert = false;
 
   quickToggle.hidden = false;
   quickToggle.addEventListener('click', () => {

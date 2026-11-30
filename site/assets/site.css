@@ -862,9 +862,16 @@ wa-scroller[hidden] {
   font-size: var(--title-size);
 }
 
-/* In the site bar the inset comes off both sides, so the gaps between icons measure the same as the gaps between nav words. */
-.site-bar .shortcut {
+/* In the site bar the inset comes off both sides, so the gaps between icons and the hat measure the same as the gaps between nav words. */
+.site-bar :is(.shortcut, .special) {
   margin-inline: var(--shortcut-inset);
+}
+
+/* With room to spare, the mark stands a step further from the links than the links do from each other. */
+@media (width >= 48rem) {
+  .site-bar > .wa-cluster:first-child {
+    column-gap: var(--wa-space-2xl);
+  }
 }
 
 /* The footer's arrow gives its whole tap box back, so the row stays as tall as its words. */
@@ -1808,12 +1815,14 @@ wa-button.hatch-button:has(~ wa-popover[open])::part(base),
   color: var(--ink);
 }
 
-/* The button's box hangs past the page edge by as much as the shortcuts' boxes do across the bar, and its padding
-   is that same distance, so the hat starts where the title does. */
-wa-button.special {
-  margin-inline-start: var(--shortcut-inset);
+/* Until listing.js has a pick, the hat holds its place unseen, so the links beside it don't jump when it arrives.
+   It waits as inert rather than hidden because Web Awesome's own hidden rule takes the button out of the layout. */
+wa-button.special[inert] {
+  visibility: hidden;
 }
 
+/* The button's box hangs past the page edge by as much as the shortcuts' boxes do across the bar, and its padding
+   is that same distance, so the hat starts where the title does. */
 wa-button.special::part(base) {
   block-size: var(--shortcut-size);
   padding-inline: calc(-1 * var(--shortcut-inset) - var(--wa-border-width-s));
