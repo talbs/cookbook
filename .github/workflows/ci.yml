@@ -15,3 +15,5 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+        env:
+          FONTAWESOME_API_TOKEN: ${{ secrets.FONTAWESOME_API_TOKEN }}

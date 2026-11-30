@@ -55,6 +55,8 @@ jobs:
           fi
 
       - run: npm run build
+        env:
+          FONTAWESOME_API_TOKEN: ${{ secrets.FONTAWESOME_API_TOKEN }}
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

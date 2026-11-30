@@ -30,7 +30,7 @@ The site is at http://localhost:4186/. If that port is taken, it uses the next f
 
 Two things to know on a fresh clone:
 
-- **Pages need a network connection to look right.** Web Awesome (the components and page shell) and the Font Awesome icons load from CDNs. The text fonts are in the repo.
+- **The first build needs a Font Awesome Pro API token.** The icons are Pro icons, so the build fetches the ones the site uses from the Font Awesome API and keeps them in `.cache/icons/`. Make a token with only the "Pro icons and metadata" scope and set it as `FONTAWESOME_API_TOKEN` (for example `export FONTAWESOME_API_TOKEN=…`). Without it, the build stops and names the icons it couldn't get. Once they're cached, later builds don't need the token. Web Awesome (the components and page shell) comes from npm and is served by the site itself.
 - **Titles show in the wrong font.** They're set in [Free Lunch](https://simplebits.shop/products/free-lunch), a paid font that isn't in the repo. Without it titles fall back to a condensed font already on your machine (Avenir Next Condensed on a Mac, Impact on Windows), and the browser logs one missing file: `/assets/fonts/FreeLunch-Regular.woff2`. Everything else works. To see the real titles, put your licensed `FreeLunch-Regular.otf` in `~/.config/cookbook/` and run `npm run font`. It writes the web font to `site/assets/fonts/`, which Git ignores.
 
 ## Commands
@@ -78,7 +78,7 @@ site/                 Everything that turns recipes into a website
     sitemap.11ty.js   /sitemap.xml, every page's address for search engines
     robots.11ty.js    /robots.txt, which points crawlers to the sitemap
   _includes/          Layouts and partials
-    base.njk          The HTML shell, CDN links, font preloads and color scheme
+    base.njk          The HTML shell, Web Awesome links, font preloads and color scheme
     recipe.njk        The recipe page
     listing.njk       The shell shared by index, tag and About pages
     pick-popover.njk  The Chef's Pick panel
@@ -101,6 +101,7 @@ site/                 Everything that turns recipes into a website
     tooltips.js       Keeps tooltips closed on touch screens
     not-found.js      The 404's Today's Special
     transition.js     View transitions and the panel open/close marks
+    wa-setup.js       Points Web Awesome's icons at the build's icon file, then starts Web Awesome
     open-fonts/       The two text fonts and their licenses
 lib/                  Build-time code (Node)
   recipe.js           Parses a .cook file and shapes it for the templates
@@ -110,6 +111,7 @@ lib/                  Build-time code (Node)
   typeset.js          Fractions, number ranges and line-break rules for text
   json-ld.js          The schema.org data for search engines
   icon-names.js       The Font Awesome icons a recipe may use
+  icons.js            Fetches every icon the pages use and writes them to /assets/icons.js
   share-card.js       Draws each page's link preview image
 test/                 Node's built-in test runner
   fixtures/           Sample recipes, most of them broken on purpose, one per rule
@@ -140,7 +142,7 @@ GitHub Actions (`.github/workflows/ci.yml`) runs `npm ci`, `npm test` and `npm r
 
 Every push to `main` publishes the site to https://cookbook.talbs.me through GitHub Pages (`.github/workflows/deploy.yml`). It runs the tests, adds the title font, builds, and publishes `_site/`. It can also be run by hand from the Actions tab, from `main` only.
 
-The title font isn't in the repo, so the deploy reads it from a repository secret named `TITLE_FONT_WOFF2_BASE64`. If the secret is missing, cut off, or isn't a web font, the deploy stops and the live site stays as it was. To set or replace it, run `npm run font`, then:
+The build reads the icon token from a repository secret named `FONTAWESOME_API_TOKEN`, in both workflows. The title font isn't in the repo, so the deploy reads it from a repository secret named `TITLE_FONT_WOFF2_BASE64`. If the secret is missing, cut off, or isn't a web font, the deploy stops and the live site stays as it was. To set or replace it, run `npm run font`, then:
 
 ```bash
 base64 -i site/assets/fonts/FreeLunch-Regular.woff2 | gh secret set TITLE_FONT_WOFF2_BASE64
