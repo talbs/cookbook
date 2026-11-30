@@ -164,6 +164,8 @@ export default function (eleventyConfig) {
   eleventyConfig.setTemplateFormats(['njk', '11ty.js', 'cook']);
   eleventyConfig.ignores.add('test/**');
   eleventyConfig.addPassthroughCopy({ 'site/assets': 'assets' });
+  // Some phones skip the page's icon link and ask the site root for this file, drawing a plain letter tile when it's missing.
+  eleventyConfig.addPassthroughCopy({ 'site/assets/apple-touch-icon.png': 'apple-touch-icon.png' });
   eleventyConfig.addPassthroughCopy({ 'node_modules/tiny-tells/dist/tiny-tells.min.js': 'assets/vendor/tiny-tells.min.js' });
   eleventyConfig.addPassthroughCopy({ 'node_modules/hue-hop/dist/hue-hop.js': 'assets/vendor/hue-hop.js' });
   // The dev server would otherwise patch an open page in place, which resets what the page's scripts have set without running them again.
