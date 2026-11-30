@@ -31,7 +31,7 @@ const METHOD_TAGS = [
 const FAMILY_TAG_NAMES = {
   'auntie-jeanie': 'Auntie Jeanie',
   'aunt-mel': 'Aunt Mel',
-  michelle: 'Michelle',
+  'mee-shell': 'Mee-Shell',
   mimi: 'Mimi',
 };
 const RECIPE_PATH_PATTERN = /^\.\/recipes\/[^/]+\.cook$/;
