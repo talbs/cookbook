@@ -3,5 +3,11 @@
   "description": "Recipes, personally approved. Culled from books, shows, and the Internet, then changed until we liked them better.",
   "source": "https://github.com/talbs/cookbook",
   "url": "https://cookbook.talbs.me",
-  "cookPlaceHours": 6
+  "cookPlaceHours": 6,
+  "analyticsId": "8510e4bc-084f-461a-8f19-0603b157a93f",
+  "author": {
+    "name": "Brian Talbot",
+    "handle": "@talbs",
+    "url": "https://github.com/talbs"
+  }
 }

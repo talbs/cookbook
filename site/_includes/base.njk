@@ -34,7 +34,15 @@
     <meta name="generator" content="{{ eleventy.generator }}">
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
-    <meta name="theme-color" content="#fefefc">
+    <meta name="theme-color">
+    <link rel="stylesheet" href="/assets/webawesome.css">
+    <script type="importmap">{ "imports": { "webawesome": "/assets/webawesome.js" } }</script>
+    <script type="module" src="/assets/webawesome.js"></script>
+    <link rel="modulepreload" href="/assets/icons.js">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/open-fonts/HankenGrotesk.woff2">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/FreeLunch-Regular.woff2">
+    <link rel="stylesheet" href="/assets/site.css">
+    {#- Below site.css because the browser bar takes its color from the page color set there. #}
     <script>
       const darkScheme = matchMedia('(prefers-color-scheme: dark)');
       const schemeStorageKey = 'color-scheme';
@@ -52,7 +60,7 @@
       function showColorScheme(scheme) {
         const isDark = scheme === 'dark';
         document.documentElement.classList.toggle('wa-dark', isDark);
-        themeColorMeta.content = isDark ? '#1c1a19' : '#fefefc';
+        themeColorMeta.content = getComputedStyle(document.documentElement).getPropertyValue('--wa-color-surface-default').trim();
       }
       function matchColorScheme() {
         showColorScheme(readSavedScheme() ?? systemScheme());
@@ -73,16 +81,9 @@
       // iOS Safari only applies :active while a touch listener exists, and cards, checkboxes and switches answer a press on :active.
       document.addEventListener('touchstart', () => {}, { passive: true });
     </script>
-    <link rel="stylesheet" href="/assets/webawesome.css">
-    <script type="importmap">{ "imports": { "webawesome": "/assets/webawesome.js" } }</script>
-    <script type="module" src="/assets/webawesome.js"></script>
-    <link rel="modulepreload" href="/assets/icons.js">
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/open-fonts/HankenGrotesk.woff2">
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/FreeLunch-Regular.woff2">
-    <link rel="stylesheet" href="/assets/site.css">
     <script type="module" src="/assets/scheme.js"></script>
     <script type="module" src="/assets/tooltips.js"></script>
-    <script defer src="https://cloud.umami.is/script.js" data-website-id="8510e4bc-084f-461a-8f19-0603b157a93f" data-domains="cookbook.talbs.me" data-exclude-search="true"></script>
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="{{ site.analyticsId }}" data-domains="{{ site.url | replace('https://', '') }}" data-exclude-search="true"></script>
     {%- block head %}{% endblock %}
   </head>
   <body>
