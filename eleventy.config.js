@@ -1,3 +1,6 @@
+import { existsSync } from 'node:fs';
+import { readFile, writeFile } from 'node:fs/promises';
+import { transform } from 'lightningcss';
 import { minutesToIsoDuration } from './lib/json-ld.js';
 import { loadRecipe } from './lib/recipe.js';
 import { CARD_HEIGHT, CARD_WIDTH, describeShareCard, nameShareCard, writeShareCards } from './lib/share-card.js';
@@ -219,10 +222,16 @@ export default function (eleventyConfig) {
     return `${site.url}/share/${fileName}`;
   });
   eleventyConfig.on('eleventy.before', () => shareCardsByFileName.clear());
-  eleventyConfig.on('eleventy.after', async ({ directories, outputMode }) => {
+  eleventyConfig.on('eleventy.after', async ({ directories, outputMode, runMode }) => {
     const isWritingFiles = outputMode === 'fs';
     if (isWritingFiles) {
       await writeShareCards(shareCardsByFileName, `${directories.output}share`, { kitCode: site.iconKitCode, siteUrl: site.url });
+    }
+    // Only the published copy is minified; npm start serves the file as written, so the browser's inspector still shows the comments.
+    const builtStylesheet = `${directories.output}assets/site.css`;
+    if (isWritingFiles && runMode === 'build' && existsSync(builtStylesheet)) {
+      const { code } = transform({ filename: 'site.css', code: await readFile(builtStylesheet), minify: true });
+      await writeFile(builtStylesheet, code);
     }
   });
 
