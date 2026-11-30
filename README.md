@@ -55,6 +55,8 @@ Two things to know on a fresh clone:
 4. `site/_includes/recipe.njk` lays the recipe out as a page at `/recipes/<file name>/`. It also writes [schema.org Recipe](https://schema.org/Recipe) data into the page for search engines.
 5. The templates in `site/pages/` build everything else from the same recipes: the index, the tag pages and the About page. They also write `search.json`, which the search dialog and the 404's Today's Special read.
 6. The build also publishes each recipe's `.cook` file as plain text at `/recipes/<file name>.txt` and writes `/llms.txt`, a list of every recipe for AI agents. `/sitemap.xml` lists every page for search engines, and `/robots.txt` points them to it. On a recipe page, the File link in the footer shows the file.
+7. Once the pages are written, `lib/share-card.js` draws each page's link preview image into `/share/`.
+8. `npm run build` then minifies the published `site.css` with [Lightning CSS](https://lightningcss.dev), which drops the comments and halves its download. `npm start` serves the file as written.
 
 No bundler, no framework. The scripts in `site/assets/` are plain ES modules, and the browser loads them as written.
 
@@ -82,6 +84,7 @@ site/                 Everything that turns recipes into a website
     pick-popover.njk  The Chef's Pick panel
     search-dialog.njk The search dialog on every page, opened from the header or with ⌘K / Ctrl+K
     recipe-list.njk   Recipe cards
+    tag-name.njk      A tag as a link, with a family tag's proper name
     site-header.njk, site-nav.njk, site-footer.njk
   _data/              Site-wide data: the site title, footer links, the jokes shown when a search finds nothing
   assets/             Sent to the browser as written, served from /assets/
@@ -95,6 +98,8 @@ site/                 Everything that turns recipes into a website
     source.js         The recipe's .cook file in a dialog, with Cooklang colors
     timers.js         Countdown timers in Cook mode
     timer-phase.js    Timer math, shared with the tests
+    tooltips.js       Keeps tooltips closed on touch screens
+    not-found.js      The 404's Today's Special
     transition.js     View transitions and the panel open/close marks
     open-fonts/       The two text fonts and their licenses
 lib/                  Build-time code (Node)
@@ -105,6 +110,7 @@ lib/                  Build-time code (Node)
   typeset.js          Fractions, number ranges and line-break rules for text
   json-ld.js          The schema.org data for search engines
   icon-names.js       The Font Awesome icons a recipe may use
+  share-card.js       Draws each page's link preview image
 test/                 Node's built-in test runner
   fixtures/           Sample recipes, most of them broken on purpose, one per rule
 scripts/
@@ -119,13 +125,14 @@ AGENTS.md             Notes for coding agents
 
 ## Tests and CI
 
-`npm test` runs five files with Node's built-in test runner. Nothing else to install.
+`npm test` runs six files with Node's built-in test runner. Nothing else to install.
 
 - `test/validation.test.js` loads each broken recipe in `test/fixtures/` and expects the build to refuse it and name the file.
 - `test/recipe.test.js` covers how a recipe is shaped: notes, timing totals, timers, ingredient totals and the search engine data.
 - `test/site.test.js` builds the whole site in memory. It checks that every recipe has a page and the home page links to all of them. It also checks `search.json`, that each recipe page carries search engine data, and that every link on the site leads to a page. Each recipe's `.cook` file must be published unchanged, `llms.txt` must list every recipe, and `sitemap.xml` every page.
 - `test/timer-phase.test.js` covers the timer math.
 - `test/pick.test.js` covers how Chef's Pick chooses a recipe by hour and season.
+- `test/search-match.test.js` covers how a search matches and orders recipes.
 
 GitHub Actions (`.github/workflows/ci.yml`) runs `npm ci`, `npm test` and `npm run build` on every pull request. It doesn't deploy anything.
 
