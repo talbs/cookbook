@@ -6,12 +6,16 @@ export function simplify(text) {
 export function prepareEntries(entries) {
   const prepared = [];
   for (const entry of entries) {
-    const words = [entry.title, entry.description, entry.course ?? '', ...entry.tags, ...entry.ingredients];
+    const sourceWords = entry.source ? [entry.source.name, entry.source.book ?? ''] : [];
+    const words = [entry.title, entry.description, entry.course ?? '', ...entry.tags, ...entry.ingredients, ...sourceWords, ...entry.authors, entry.cuisine ?? ''];
     prepared.push({
       ...entry,
       simpleTitle: simplify(entry.title),
       simpleIngredients: entry.ingredients.map(simplify),
       simpleTags: entry.tags.map(simplify),
+      simpleSource: simplify(sourceWords.join(' ')),
+      simpleAuthors: entry.authors.map(simplify),
+      simpleCuisine: simplify(entry.cuisine ?? ''),
       searchText: simplify(words.join(' ')),
     });
   }
@@ -29,6 +33,10 @@ function explainMatch(entry, terms) {
     if (ingredientIndex !== -1) return `has ${entry.ingredients[ingredientIndex]}`;
     const tagIndex = entry.simpleTags.findIndex(name => name.includes(term));
     if (tagIndex !== -1) return `tagged ${entry.tags[tagIndex].replaceAll('-', ' ')}`;
+    if (entry.simpleSource.includes(term)) return `from ${entry.source.name}`;
+    const authorIndex = entry.simpleAuthors.findIndex(name => name.includes(term));
+    if (authorIndex !== -1) return `by ${entry.authors[authorIndex]}`;
+    if (entry.simpleCuisine.includes(term)) return `is ${entry.cuisine}`;
     return '';
   }
   return '';

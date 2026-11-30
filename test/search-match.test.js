@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { findMatches, prepareEntries } from '../site/assets/search-match.js';
 
 const entries = prepareEntries([
-  { url: '/sauce/', title: 'Peruvian Green Sauce', description: 'Bright.', tags: ['condiments'], course: 'condiment', ingredients: ['jalapeños', 'cilantro'] },
-  { url: '/pickles/', title: 'Pickled Jalapeños', description: 'Quick.', tags: ['pickles'], course: 'condiment', ingredients: ['jalapeño peppers'] },
-  { url: '/tacos/', title: 'Cauliflower Tacos', description: 'Crisp.', tags: ['air-fryer'], course: 'main', ingredients: ['cauliflower'] },
-  { url: '/ziti/', title: 'Baked Ziti', description: 'Cheesy weeknight pasta.', tags: [], course: 'main', ingredients: ['ziti'] },
+  { url: '/sauce/', title: 'Peruvian Green Sauce', description: 'Bright.', tags: ['condiments'], course: 'condiment', ingredients: ['jalapeños', 'cilantro'], source: { name: 'Skinnytaste', book: null }, authors: ['Gina Homolka'], cuisine: 'Peruvian' },
+  { url: '/pickles/', title: 'Pickled Jalapeños', description: 'Quick.', tags: ['pickles'], course: 'condiment', ingredients: ['jalapeño peppers'], source: null, authors: [], cuisine: null },
+  { url: '/tacos/', title: 'Cauliflower Tacos', description: 'Crisp.', tags: ['air-fryer'], course: 'main', ingredients: ['cauliflower'], source: { name: 'Fryer Press', book: 'Taco Nights' }, authors: [], cuisine: 'Mexican' },
+  { url: '/ziti/', title: 'Baked Ziti', description: 'Cheesy weeknight pasta.', tags: [], course: 'main', ingredients: ['ziti'], source: { name: 'NYT Cooking', book: null }, authors: ['Sohla El-Waylly'], cuisine: 'Italian' },
 ]);
 
 test('findMatches orders and explains matches', () => {
@@ -19,6 +19,10 @@ test('findMatches orders and explains matches', () => {
     { query: 'ziti kale', urls: [], reasons: [] },
     { query: '   ', urls: [], reasons: [] },
     { query: 'c++ (\\', urls: [], reasons: [] },
+    { query: 'nights', urls: ['/tacos/'], reasons: ['from Fryer Press'] },
+    { query: 'sohla', urls: ['/ziti/'], reasons: ['by Sohla El-Waylly'] },
+    { query: 'italian', urls: ['/ziti/'], reasons: ['is Italian'] },
+    { query: 'fryer', urls: ['/tacos/'], reasons: ['tagged air fryer'] },
   ];
   for (const { query, urls, reasons } of rows) {
     const matches = findMatches(entries, query);
