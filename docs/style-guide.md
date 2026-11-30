@@ -44,6 +44,8 @@ A good one: `Instant ramen baked on a sheet pan until crisp, with hoisin-maple g
 - Every recipe has a `source` unless it's our own.
 - `adapted: true` means we changed the recipe. It needs a What's Changed note that says what.
 
+People we know (family and friends) go by nickname only, anywhere a reader or a search engine can see it: notes, tags, page titles, addresses, share cards, `llms.txt` and the published recipe files. Published authors and sources keep their real names, because that's their credit.
+
 A book from a publication or a kitchen is a `{ name, book }` map. `name` is the publication or kitchen, and `book` is the title.
 
 ```
