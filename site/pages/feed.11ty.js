@@ -19,25 +19,23 @@ function listNewestRecipes(recipes) {
     .slice(0, MAX_ENTRIES);
 }
 
-function summarize(item, courseLabel) {
-  const facts = [courseLabel(item.data.course), item.data.timeLabel].filter(Boolean);
-  return `${item.data.description} ${facts.join(', ')}.`;
-}
-
 function renderEntry(item, site, courseLabel) {
   const pageUrl = `${site.url}${item.url}`;
+  const timestamp = toTimestamp(item.data.added);
+  const facts = [courseLabel(item.data.course), item.data.timeLabel].filter(Boolean);
+  const summary = `${item.data.description} ${facts.join(', ')}.`;
   return `  <entry>
     <title>${escapeHtml(item.data.title)}</title>
     <link href="${escapeHtml(pageUrl)}"/>
     <id>${escapeHtml(pageUrl)}</id>
-    <published>${toTimestamp(item.data.added)}</published>
-    <updated>${toTimestamp(item.data.added)}</updated>
-    <summary>${escapeHtml(summarize(item, courseLabel))}</summary>
+    <published>${timestamp}</published>
+    <updated>${timestamp}</updated>
+    <summary>${escapeHtml(summary)}</summary>
   </entry>`;
 }
 
 export function render({ collections, site }) {
-  const recipes = listNewestRecipes([...collections.recipes]);
+  const recipes = listNewestRecipes(collections.recipes);
   const newestDay = recipes[0]?.data.added ?? LAUNCH_DAY;
   const entries = recipes.map(item => renderEntry(item, site, this.courseLabel));
   return `<?xml version="1.0" encoding="utf-8"?>
