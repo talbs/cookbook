@@ -1,8 +1,6 @@
+import { LAUNCH_DAY } from '../../lib/feed.js';
 import { withoutRecipeCount } from '../../lib/site-description.js';
 import { escapeHtml } from '../../lib/typeset.js';
-
-const LAUNCH_DAY = '2026-11-20';
-const MAX_ENTRIES = 20;
 
 export function data() {
   return { permalink: '/feed.xml', layout: false, eleventyExcludeFromCollections: true };
@@ -13,33 +11,29 @@ function toTimestamp(day) {
   return `${day}T12:00:00Z`;
 }
 
-// collections.recipes is already in title order, and sort keeps that order among recipes added the same day.
-function listNewestRecipes(recipes) {
-  return recipes
-    .filter(item => item.data.added !== LAUNCH_DAY)
-    .sort((first, second) => second.data.added.localeCompare(first.data.added))
-    .slice(0, MAX_ENTRIES);
+function summarize(entry, courseLabel) {
+  if (entry.kind === 'update') return entry.note;
+  const { description, course, timeLabel } = entry.recipe.data;
+  const facts = [courseLabel(course), timeLabel].filter(Boolean);
+  return `${description} ${facts.join(', ')}.`;
 }
 
-function renderEntry(item, site, courseLabel) {
-  const pageUrl = `${site.url}${item.url}`;
-  const timestamp = toTimestamp(item.data.added);
-  const facts = [courseLabel(item.data.course), item.data.timeLabel].filter(Boolean);
-  const summary = `${item.data.description} ${facts.join(', ')}.`;
+function renderEntry(entry, site, courseLabel) {
+  const timestamp = toTimestamp(entry.date);
   return `  <entry>
-    <title>${escapeHtml(item.data.title)}</title>
-    <link href="${escapeHtml(pageUrl)}"/>
-    <id>${escapeHtml(pageUrl)}</id>
+    <title>${escapeHtml(entry.title)}</title>
+    <link href="${escapeHtml(`${site.url}${entry.url}`)}"/>
+    <id>${escapeHtml(`${site.url}${entry.id}`)}</id>
     <published>${timestamp}</published>
     <updated>${timestamp}</updated>
-    <summary>${escapeHtml(summary)}</summary>
+    <summary>${escapeHtml(summarize(entry, courseLabel))}</summary>
   </entry>`;
 }
 
 export function render({ collections, site }) {
-  const recipes = listNewestRecipes(collections.recipes);
-  const newestDay = recipes[0]?.data.added ?? LAUNCH_DAY;
-  const entries = recipes.map(item => renderEntry(item, site, this.courseLabel));
+  const feedEntries = collections.feedEntries;
+  const newestDay = feedEntries[0]?.date ?? LAUNCH_DAY;
+  const entries = feedEntries.map(entry => renderEntry(entry, site, this.courseLabel));
   return `<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>${escapeHtml(site.title)}</title>

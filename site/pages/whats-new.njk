@@ -1,0 +1,32 @@
+---
+permalink: /whats-new/
+title: What’s New
+kicker: Fresh off the stove
+description: Fresh off the stove, newest first. Old favorites come back when we change how they’re made.
+---
+{% extends "listing.njk" %}
+
+{% block results %}
+{%- set feedAddress = site.url + "/feed.xml" %}
+<div class="about-body wa-stack">
+  <div class="about-prose wa-stack">
+    {%- for day, dayEntries in collections.feedEntries | groupby("date") %}
+    <section class="prose-section wa-stack">
+      <h2 class="section-head"><time datetime="{{ day }}">{{ day | dayName }}</time></h2>
+      <dl class="day-entries wa-stack wa-text-pretty">
+        {%- for entry in dayEntries %}
+        <div><dt class="wa-cluster wa-gap-xs"><a href="{{ entry.url }}">{{ entry.recipe.data.title }}</a>{% if entry.kind == "update" %}<wa-badge class="update-badge">Updated</wa-badge>{% endif %}</dt><dd>{{ entry.note if entry.kind == "update" else entry.recipe.data.description }}</dd></div>
+        {%- endfor %}
+      </dl>
+    </section>
+    {%- endfor %}
+  </div>
+  <div class="about-data wa-stack">
+    <section class="prose-section wa-stack">
+      <h2 class="section-head">Standing Order</h2>
+      <p class="wa-text-pretty">Put in a standing order. A feed reader app brings each new recipe to you, so you don’t have to keep checking. Paste this address into one:</p>
+      <wa-input readonly value="{{ feedAddress }}" label="Feed address"><wa-copy-button slot="end" value="{{ feedAddress }}" copy-label="Copy Address"></wa-copy-button></wa-input>
+    </section>
+  </div>
+</div>
+{% endblock %}

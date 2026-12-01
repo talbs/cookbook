@@ -175,6 +175,20 @@ test('feed.xml lists at most 20 recipes, newest first, each linking to a page th
   }
 });
 
+test("What's New links to the same recipes as feed.xml, in the same order", () => {
+  const feedPage = builtPages.find(page => page.url === '/feed.xml');
+  const whatsNewPage = builtPages.find(page => page.url === '/whats-new/');
+  assert.ok(whatsNewPage, 'no /whats-new/');
+
+  const feedLinks = [...feedPage.content.matchAll(/<entry>[\s\S]*?<link href="https:\/\/cookbook\.talbs\.me([^"]+)"\/>/g)];
+  const pageLinks = [...whatsNewPage.content.matchAll(/href="(\/recipes\/[^"]+)"/g)];
+  assert.ok(feedLinks.length > 0);
+  assert.deepEqual(
+    pageLinks.map(match => match[1]),
+    feedLinks.map(match => match[1])
+  );
+});
+
 test('a recipe whose time is a range tells search engines the long end', () => {
   const expectedTotalTimes = [
     ['/recipes/chocolate-pot-de-creme/', 'PT18H'],
