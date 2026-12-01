@@ -7,8 +7,9 @@ export function data() {
   return { permalink: '/feed.xml', layout: false, eleventyExcludeFromCollections: true };
 }
 
+// Noon UTC falls on the same calendar day from UTC−11 to UTC+11, so readers show the day the recipe was added.
 function toTimestamp(day) {
-  return `${day}T00:00:00Z`;
+  return `${day}T12:00:00Z`;
 }
 
 // collections.recipes is already in title order, and sort keeps that order among recipes added the same day.
