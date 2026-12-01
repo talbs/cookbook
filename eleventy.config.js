@@ -6,6 +6,7 @@ import { minutesToIsoDuration } from './lib/json-ld.js';
 import { loadRecipe } from './lib/recipe.js';
 import { writeWebAwesomeBundle, writeWebAwesomeStylesheet } from './lib/webawesome-bundle.js';
 import { CARD_HEIGHT, CARD_WIDTH, describeShareCard, nameShareCard, writeShareCards } from './lib/share-card.js';
+import { withRecipeCount, withoutRecipeCount } from './lib/site-description.js';
 import { showPlainLetters, keepHyphenatedWordsWhole, keepLastWordsTogether, typesetText } from './lib/typeset.js';
 import { COURSES, SEASON_NAMES, labelCourse, listTagNames } from './lib/validate-recipe.js';
 import site from './site/_data/site.json' with { type: 'json' };
@@ -209,6 +210,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter('recipeNamed', findRecipeNamed);
   eleventyConfig.addFilter('recipesThatUse', listRecipesThatUse);
   eleventyConfig.addFilter('recipeSources', countRecipeSources);
+  eleventyConfig.addFilter('withRecipeCount', withRecipeCount);
+  eleventyConfig.addFilter('withoutRecipeCount', withoutRecipeCount);
 
   eleventyConfig.addCollection('recipes', collectionApi =>
     sortByTitle(collectionApi.getFilteredByGlob('recipes/*.cook'))

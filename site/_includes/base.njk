@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    {%- set pageDescription = description or site.description %}
+    {%- set pageDescription = description or (site.description | withoutRecipeCount) %}
     {%- set isNotFoundPage = page.url == "/404.html" %}
     {%- set pageUrl = site.url + page.url %}
     {%- if page.url == "/" %}
