@@ -1538,6 +1538,11 @@ wa-intersection-observer {
   content: '.';
 }
 
+.empty-tags > :nth-last-child(1 of :not([hidden]))::before {
+  display: inline-block;
+  content: 'or\a0';
+}
+
 @media (min-width: 48rem) {
   .colophon > div {
     display: grid;
