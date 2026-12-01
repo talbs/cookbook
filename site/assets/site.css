@@ -1581,12 +1581,13 @@ wa-intersection-observer {
   font: inherit;
   cursor: pointer;
 
+  /* Web Awesome pads an icon that leads a button's label. The gap above already spaces them. */
+  & wa-icon {
+    margin-inline-end: 0;
+  }
+
   @container (width < 45.5rem) {
     inline-size: var(--bar-switch-height);
-
-    & wa-icon {
-      margin-inline-end: 0;
-    }
 
     & .switch-text {
       position: absolute;
