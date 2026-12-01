@@ -263,10 +263,10 @@ wa-tooltip {
   --wa-tooltip-border-radius: var(--wa-border-radius-s);
   --wa-tooltip-font-size: var(--wa-font-size-xs);
   font-family: var(--wa-font-family-body);
-}
 
-wa-tooltip::part(body) {
-  white-space: nowrap;
+  &::part(body) {
+    white-space: nowrap;
+  }
 }
 
 /* Keys stay quiet beside the words around them: a faint tint of the text color instead of Web Awesome's keycap edge and shadow. */
@@ -846,24 +846,35 @@ wa-scroller[hidden] {
     outline: var(--wa-focus-ring);
     outline-offset: var(--wa-focus-ring-offset);
   }
-}
 
-.mode-switch::part(form-control-input) {
-  display: grid;
-  /* A bare 1fr never shrinks below its label, so the wider label took more than the half the hatch covers. */
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 0;
+  &::part(form-control-input) {
+    display: grid;
+    /* A bare 1fr never shrinks below its label, so the wider label took more than the half the hatch covers. */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0;
+  }
+
+  /* One hatched block behind both radios, so the chosen state can slide from one to the other. */
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: var(--switch-inset) auto var(--switch-inset) var(--switch-inset);
+    inline-size: calc(50% - var(--switch-inset));
+    border-radius: var(--wa-form-control-border-radius);
+    background: var(--hatch);
+  }
 }
 
 /* Free Lunch has no ñ, and the sans fallback's is half again as wide. So a title's ñ stays in the markup at no size,
    for readers and copying, and the page shows the font's own n in its place. */
 .plain-letter {
   font-size: 0;
-}
 
-.plain-letter::before {
-  content: attr(data-base);
-  font-size: var(--title-size);
+  &::before {
+    content: attr(data-base);
+    font-size: var(--title-size);
+  }
 }
 
 /* In the site bar the inset comes off both sides, so the gaps between icons and the hat measure the same as the gaps between nav words. */
@@ -977,12 +988,12 @@ button.shortcut {
   &:focus-visible {
     outline: 0;
   }
-}
 
-.mode-switch wa-radio::part(label) {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--wa-space-xs);
+  &::part(label) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--wa-space-xs);
+  }
 }
 
 .mode-switch wa-radio,
@@ -1022,17 +1033,6 @@ button.shortcut {
   .switch-tip {
     display: none;
   }
-}
-
-/* One hatched block behind both radios, so the chosen state can slide from one to the other. */
-.mode-switch::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: var(--switch-inset) auto var(--switch-inset) var(--switch-inset);
-  inline-size: calc(50% - var(--switch-inset));
-  border-radius: var(--wa-form-control-border-radius);
-  background: var(--hatch);
 }
 
 [data-mode='cook'] .mode-switch::before,
@@ -1169,23 +1169,23 @@ button.shortcut {
   line-height: inherit;
   -webkit-user-select: text;
   user-select: text;
-}
 
-/* WA's box goes invisible but keeps its place, its hidden input and its focus ring; the duotone icon draws over it. */
-.checklist wa-checkbox::part(control) {
-  margin-block-start: 0.125rem;
-  margin-inline-end: var(--wa-space-s);
-  border: 0;
-  background: none;
-}
+  /* WA's box goes invisible but keeps its place, its hidden input and its focus ring; the duotone icon draws over it. */
+  &::part(control) {
+    margin-block-start: 0.125rem;
+    margin-inline-end: var(--wa-space-s);
+    border: 0;
+    background: none;
+  }
 
-.checklist wa-checkbox::part(checked-icon) {
-  display: none;
-}
+  &::part(checked-icon) {
+    display: none;
+  }
 
-.checklist wa-checkbox::part(label) {
-  flex: 1;
-  min-inline-size: 0;
+  &::part(label) {
+    flex: 1;
+    min-inline-size: 0;
+  }
 }
 
 .box-unchecked,
@@ -1682,6 +1682,15 @@ wa-intersection-observer {
 .empty-state {
   position: relative;
   padding: clamp(var(--wa-space-3xl), 7vw, 5rem) clamp(var(--wa-space-l), 6vw, var(--wa-space-4xl));
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--wa-border-radius-l);
+    background: var(--hatch);
+    opacity: 0.35;
+  }
 }
 
 /* The results area runs down to the footer, like the 404's. */
@@ -1693,15 +1702,6 @@ wa-intersection-observer {
 /* The first course gets the same room above its heading as the courses after a divider. */
 .course-bar ~ .listing-results {
   margin-block-start: calc(var(--wa-space-2xl) - var(--stack-gap));
-}
-
-.empty-state::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: var(--wa-border-radius-l);
-  background: var(--hatch);
-  opacity: 0.35;
 }
 
 .empty-state > * {
@@ -2301,20 +2301,36 @@ wa-button.special::part(base) {
 
 .step-note {
   --spacing: 0;
-}
 
-/* The toggle hugs its icon and label, so the focus ring wraps the words, not the whole row. */
-.step-note::part(header) {
-  justify-content: start;
-  gap: var(--wa-space-xs);
-  inline-size: fit-content;
-  max-inline-size: 100%;
-  padding-block: var(--wa-space-3xs);
-  border-radius: var(--wa-border-radius-s);
-  font-family: var(--wa-font-family-body);
-  font-size: var(--list-size);
-  line-height: 1.5;
-  color: var(--note-ink);
+  /* The toggle hugs its icon and label, so the focus ring wraps the words, not the whole row. */
+  &::part(header) {
+    justify-content: start;
+    gap: var(--wa-space-xs);
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    padding-block: var(--wa-space-3xs);
+    border-radius: var(--wa-border-radius-s);
+    font-family: var(--wa-font-family-body);
+    font-size: var(--list-size);
+    line-height: 1.5;
+    color: var(--note-ink);
+  }
+
+  &::part(header):focus-visible {
+    outline: var(--wa-focus-ring);
+    outline-offset: var(--wa-focus-ring-offset);
+  }
+
+  /* The note's own icon is the toggle, in the details' expand and collapse slots: outlined when folded, tinted when open.
+     WA turns its chevron a quarter turn on open and grays it; a note icon should do neither. */
+  &::part(icon) {
+    rotate: none;
+    color: inherit;
+  }
+
+  &::part(content) {
+    padding-block-start: var(--wa-space-s);
+  }
 }
 
 .step-note[open]::part(header) {
@@ -2330,23 +2346,11 @@ wa-button.special::part(base) {
   color: var(--accent);
 }
 
-.step-note::part(header):focus-visible {
-  outline: var(--wa-focus-ring);
-  outline-offset: var(--wa-focus-ring-offset);
-}
-
 /* A note opens over a settle and folds on a press. The easing is crisp with no overshoot, so the steps below never bounce. */
 wa-details {
   --show-duration: var(--settle);
   --hide-duration: var(--press);
   --wa-transition-easing: var(--ease-swift);
-}
-
-/* The note's own icon is the toggle, in the details' expand and collapse slots: outlined when folded, tinted when open.
-   WA turns its chevron a quarter turn on open and grays it; a note icon should do neither. */
-.step-note::part(icon) {
-  rotate: none;
-  color: inherit;
 }
 
 .step-note > .note-icon {
@@ -2358,10 +2362,6 @@ wa-details {
     --secondary-color: currentColor;
     --secondary-opacity: var(--icon-fill);
   }
-}
-
-.step-note::part(content) {
-  padding-block-start: var(--wa-space-s);
 }
 
 /* An open note's body sits closer to its own title than to the next note's. */
@@ -2379,16 +2379,16 @@ wa-details {
   /* The icon's box is 1.25em of the title's size, and the title's words start half an em past it. */
   --note-icon-box: calc(var(--list-size) * 1.25);
   padding-inline-start: calc(var(--note-icon-box) + var(--list-size) * 0.5);
-}
 
-/* A column of the page's dots runs down from the note's icon, so the open body reads as hanging off its title. */
-.step-note .recipe-note::before {
-  content: '';
-  position: absolute;
-  inset: 0.25em auto 0.25em calc((var(--note-icon-box) - var(--dot-pitch)) / 2);
-  inline-size: var(--dot-pitch);
-  background: var(--divider-ink);
-  mask: var(--divider);
+  /* A column of the page's dots runs down from the note's icon, so the open body reads as hanging off its title. */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0.25em auto 0.25em calc((var(--note-icon-box) - var(--dot-pitch)) / 2);
+    inline-size: var(--dot-pitch);
+    background: var(--divider-ink);
+    mask: var(--divider);
+  }
 }
 
 /* After a step the cook walks away from, Cook draws a pause across the page: the switch's hatch, then how long. */
@@ -2453,11 +2453,16 @@ wa-progress-bar.wait-run {
   --track-color: transparent;
   --indicator-color: var(--timer-ink);
   background: none;
-}
 
-wa-progress-bar.wait-run::part(progress-bar) {
-  border-radius: var(--wa-border-radius-s);
-  background: var(--hatch);
+  &::part(progress-bar) {
+    border-radius: var(--wa-border-radius-s);
+    background: var(--hatch);
+  }
+
+  /* WA eases every change on the indicator; the fill moves only as the motion rules below say, and jumps under reduced motion. */
+  &::part(indicator) {
+    transition: none;
+  }
 }
 
 .timer-control {
@@ -2500,11 +2505,6 @@ wa-progress-bar.wait-run::part(progress-bar) {
   color: var(--timer-ink);
 }
 
-/* WA eases every change on the indicator; the fill moves only as the motion rules below say, and jumps under reduced motion. */
-wa-progress-bar.wait-run::part(indicator) {
-  transition: none;
-}
-
 .timer-square.is-flashing {
   animation: control-flash 900ms ease-out;
 }
@@ -2521,16 +2521,16 @@ wa-progress-bar.wait-run::part(indicator) {
 .step:target .step-text {
   position: relative;
   isolation: isolate;
-}
 
-.step:target .step-text::before {
-  content: '';
-  position: absolute;
-  inset: calc(-1 * var(--wa-space-s)) calc(-1 * var(--wa-space-m));
-  z-index: -1;
-  border-radius: var(--wa-border-radius-m);
-  background: var(--hatch);
-  opacity: 0;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: calc(-1 * var(--wa-space-s)) calc(-1 * var(--wa-space-m));
+    z-index: -1;
+    border-radius: var(--wa-border-radius-m);
+    background: var(--hatch);
+    opacity: 0;
+  }
 }
 
 .recipe-note {
@@ -2559,17 +2559,17 @@ wa-progress-bar.wait-run::part(indicator) {
 .recipe-note ol > li {
   margin: 0;
   counter-increment: note-step;
+
+  &::before {
+    content: counter(note-step, lower-alpha) '.';
+    margin-inline-end: 0.3em;
+    font-weight: var(--wa-font-weight-bold);
+  }
 }
 
 .recipe-note ol > li > p {
   display: inline;
   margin: 0;
-}
-
-.recipe-note ol > li::before {
-  content: counter(note-step, lower-alpha) '.';
-  margin-inline-end: 0.3em;
-  font-weight: var(--wa-font-weight-bold);
 }
 
 /* The dotted line's margin expects a 16px gap above it and the page's stack gives 24px, so this takes the difference back
@@ -2625,6 +2625,14 @@ wa-progress-bar.wait-run::part(indicator) {
 .screen-toast wa-toast-item {
   --show-duration: calc(var(--settle) * 1.5);
   --hide-duration: var(--press);
+
+  &::part(toast-item) {
+    animation-name: toast-pop;
+  }
+
+  &::part(icon) {
+    color: var(--note-ink);
+  }
 }
 
 /* Floating panels come and go the way the page's other pieces do: the fade is quick and only the movement springs.
@@ -2663,6 +2671,16 @@ wa-popover::part(popup__popup) {
 /* Wide enough that all but the longest titles stay on one line. */
 .pick-popover {
   --max-width: min(28rem, 100vw - 2 * var(--wa-space-l));
+
+  &::part(body) {
+    padding: var(--wa-space-m);
+  }
+
+  /* The arrow's edge is an inset shadow in Web Awesome's own border color, so it is repainted to match the panel. */
+  &::part(popup__arrow) {
+    background-color: var(--paper);
+    box-shadow: inset -1px -1px 0 0 var(--control-edge);
+  }
 }
 
 /* Floating surfaces wear the time select's field: paper, its edge and a soft shadow. */
@@ -2684,16 +2702,6 @@ wa-popover::part(popup__popup) {
   }
 }
 
-.pick-popover::part(body) {
-  padding: var(--wa-space-m);
-}
-
-/* The arrow's edge is an inset shadow in Web Awesome's own border color, so it is repainted to match the panel. */
-.pick-popover::part(popup__arrow) {
-  background-color: var(--paper);
-  box-shadow: inset -1px -1px 0 0 var(--control-edge);
-}
-
 .pick-label {
   display: flex;
   flex-wrap: wrap;
@@ -2709,15 +2717,15 @@ wa-popover::part(popup__popup) {
   &:empty {
     display: none;
   }
-}
 
-/* The dot hangs in the gap before the season. When the season wraps to its own line, the dot lands outside the label and is clipped. */
-.pick-season::before {
-  position: absolute;
-  inset-inline-end: 100%;
-  inline-size: 0.85em;
-  content: '·';
-  text-align: center;
+  /* The dot hangs in the gap before the season. When the season wraps to its own line, the dot lands outside the label and is clipped. */
+  &::before {
+    position: absolute;
+    inset-inline-end: 100%;
+    inline-size: 0.85em;
+    content: '·';
+    text-align: center;
+  }
 }
 
 .pick-icons {
@@ -2752,13 +2760,44 @@ wa-popover::part(popup__popup) {
   --ochre: oklch(0.82 0.12 80);
   --umber: oklch(0.76 0.07 55);
   color: var(--ink);
-}
 
-.source-dialog::part(dialog) {
-  border: var(--wa-border-width-s) solid var(--wa-color-neutral-30);
-  border-radius: var(--wa-border-radius-l);
-  background: var(--paper);
-  box-shadow: 0 var(--wa-space-s) var(--wa-space-2xl) color-mix(in oklab, var(--wa-color-neutral-05) 22%, transparent);
+  &::part(dialog) {
+    border: var(--wa-border-width-s) solid var(--wa-color-neutral-30);
+    border-radius: var(--wa-border-radius-l);
+    background: var(--paper);
+    box-shadow: 0 var(--wa-space-s) var(--wa-space-2xl) color-mix(in oklab, var(--wa-color-neutral-05) 22%, transparent);
+  }
+
+  &::part(header) {
+    position: relative;
+    align-items: center;
+    padding-block: var(--wa-space-s) calc(var(--wa-space-s) + var(--band));
+  }
+
+  &::part(header)::after {
+    content: '';
+    position: absolute;
+    inset: auto var(--spacing) 0;
+    block-size: var(--band);
+    background: var(--divider-ink);
+    mask: var(--divider);
+  }
+
+  &::part(title) {
+    min-inline-size: 0;
+    font-family: var(--mono);
+    font-size: var(--wa-font-size-s);
+    font-weight: var(--wa-font-weight-bold);
+  }
+
+  &::part(header-actions) {
+    gap: 0;
+    align-self: center;
+  }
+
+  &::part(body) {
+    padding-block: var(--wa-space-m) var(--wa-space-l);
+  }
 }
 
 .source-dialog::part(dialog)::backdrop,
@@ -2768,14 +2807,14 @@ wa-popover::part(popup__popup) {
 .search-dialog {
   --width: 38rem;
   --spacing: var(--wa-space-m);
-}
 
-.search-dialog::part(dialog) {
-  margin-block-start: max(var(--wa-space-l), 8dvh);
-  border: var(--wa-border-width-s) solid var(--wa-color-surface-border);
-  border-radius: var(--wa-border-radius-l);
-  background: var(--paper);
-  box-shadow: var(--wa-shadow-l);
+  &::part(dialog) {
+    margin-block-start: max(var(--wa-space-l), 8dvh);
+    border: var(--wa-border-width-s) solid var(--wa-color-surface-border);
+    border-radius: var(--wa-border-radius-l);
+    background: var(--paper);
+    box-shadow: var(--wa-shadow-l);
+  }
 }
 
 /* The body's padding leaves room inside the clip for a suggestion's focus ring, and the sizer's margin takes it back.
@@ -2955,14 +2994,14 @@ wa-popover::part(popup__popup) {
   flex: 1 1 0;
   min-inline-size: calc(4 * var(--dot-pitch));
   block-size: var(--band);
-}
 
-.search-dots::before {
-  display: block;
-  block-size: 100%;
-  background: var(--divider-ink);
-  mask: var(--divider);
-  content: '';
+  &::before {
+    display: block;
+    block-size: 100%;
+    background: var(--divider-ink);
+    mask: var(--divider);
+    content: '';
+  }
 }
 
 .search-time {
@@ -3073,37 +3112,6 @@ wa-popover::part(popup__popup) {
   --show-duration: 0s;
 }
 
-.source-dialog::part(header) {
-  position: relative;
-  align-items: center;
-  padding-block: var(--wa-space-s) calc(var(--wa-space-s) + var(--band));
-}
-
-.source-dialog::part(header)::after {
-  content: '';
-  position: absolute;
-  inset: auto var(--spacing) 0;
-  block-size: var(--band);
-  background: var(--divider-ink);
-  mask: var(--divider);
-}
-
-.source-dialog::part(title) {
-  min-inline-size: 0;
-  font-family: var(--mono);
-  font-size: var(--wa-font-size-s);
-  font-weight: var(--wa-font-weight-bold);
-}
-
-.source-dialog::part(header-actions) {
-  gap: 0;
-  align-self: center;
-}
-
-.source-dialog::part(body) {
-  padding-block: var(--wa-space-m) var(--wa-space-l);
-}
-
 /* One line, always: the title wraps inside one line's height, so the note drops out of sight when it no longer fits,
    and only then does the file name shorten. */
 .source-title {
@@ -3165,11 +3173,11 @@ wa-popover::part(popup__popup) {
   font-family: var(--mono);
   font-size: var(--wa-font-size-s);
   line-height: 1.7;
-}
 
-.source-dialog wa-code-highlighter::part(pre) {
-  padding: 0;
-  background: none;
+  &::part(pre) {
+    padding: 0;
+    background: none;
+  }
 }
 
 @media (width >= 30rem) {
@@ -3205,21 +3213,17 @@ wa-popover::part(popup__popup) {
   @media (width >= 48rem) {
     padding-inline: var(--text-edge);
   }
-}
 
-/* The stack spans the full width; only the toast itself should take taps. */
-.screen-toast::part(stack) {
-  pointer-events: none;
+  /* The stack spans the full width; only the toast itself should take taps. */
+  &::part(stack) {
+    pointer-events: none;
+  }
 }
 
 @media (width >= 48rem) {
   .screen-toast::part(stack) {
     align-items: start;
   }
-}
-
-.screen-toast wa-toast-item::part(toast-item) {
-  animation-name: toast-pop;
 }
 
 /* Web Awesome runs one part for arriving and leaving, so transition.js marks the leave. */
@@ -3264,10 +3268,6 @@ wa-popover::part(popup__popup) {
 .screen-toast wa-toast-item::part(icon),
 .screen-toast wa-toast-item::part(content) {
   padding-block: var(--wa-space-s);
-}
-
-.screen-toast wa-toast-item::part(icon) {
-  color: var(--note-ink);
 }
 
 /* Once the toast has landed, the slice flips over once, like toast tossed in a pan. */
