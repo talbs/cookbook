@@ -625,9 +625,8 @@ wa-scroller[hidden] {
   align-items: last baseline;
 }
 
-/* A title that reaches within a column gap of the lede's edge drops the lede under it, so the two never sit closer than that.
-   About's columns leave it out: there the title and lede fill the row exactly, and the title already stops a column gap short. */
-.listing:not(:has(.about-body)) .listing-head {
+/* A title that reaches within a column gap of the lede's edge drops the lede under it, so the two never sit closer than that. */
+.listing-head {
   column-gap: var(--column-gap);
 }
 
@@ -4003,15 +4002,6 @@ wa-copy-button::part(button) {
   .listing:has(.about-body) .listing-head .description {
     flex: 0 0 calc(100% - var(--side-column) - var(--column-gap));
     max-inline-size: none;
-  }
-
-  /* The title keeps to the side column, breaking between words, so the lede beside it can start on the prose's edge.
-     Its longest word is sized to fit that column. --side-column is a percentage, which font-size can't use, so the width is rebuilt from the page's.
-     Free Lunch’s capitals run up to 0.48 of the size wide. */
-  .listing:has(.about-body) .listing-head h1 {
-    --side-room: calc(4 / 11 * (var(--title-room) - var(--column-gap)));
-    --title-size: clamp(2.5rem, var(--side-room) / (var(--longest-word) * 0.48), 8rem);
-    max-inline-size: var(--side-column);
   }
 
   /* The title has the full row here, so titles up to 50 characters keep the top size in two lines and only the longest step down. */
