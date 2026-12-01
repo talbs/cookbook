@@ -2755,7 +2755,7 @@ wa-popover::part(popup__popup) {
 
 .search-rule {
   display: none;
-  margin-block-start: var(--wa-space-s);
+  margin-block-start: var(--wa-space-m);
 }
 
 .search-body:has(
@@ -2768,7 +2768,7 @@ wa-popover::part(popup__popup) {
 }
 
 .search-try {
-  margin: var(--wa-space-s) 0 0;
+  margin: var(--wa-space-xs) 0 0;
   padding-inline: var(--wa-space-s);
   color: var(--note-ink);
 }
