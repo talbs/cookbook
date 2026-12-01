@@ -1458,6 +1458,7 @@ wa-checkbox.is-touched:state(checked) .box-checked {
   position: relative;
   flex: 1;
   min-inline-size: 0;
+  container-type: inline-size;
 }
 
 /* Room for the arrow and the row's gap. */
@@ -1500,6 +1501,17 @@ wa-intersection-observer {
   opacity: 1;
   translate: 0 0;
   scale: 1;
+}
+
+/* A rail under 120px would leave its links less room than one link needs, so the arrow stays out. */
+@container (width < 7.5rem) {
+  .to-top {
+    display: none;
+  }
+
+  .listing:has(.stuck-marker.is-scrolled-past) .course-rail > wa-scroller {
+    margin-inline-end: 0;
+  }
 }
 
 .untimed-note {
@@ -1577,11 +1589,30 @@ wa-intersection-observer {
   opacity: 1;
 }
 
-@media (width < 48rem) {
+/* Under 728px of bar the course links need every pixel, so Quick folds to its clock, a 40px square. */
+.course-bar {
+  container-type: inline-size;
+}
+
+@container (width < 45.5rem) {
   .quick-toggle {
-    display: none;
+    inline-size: var(--bar-switch-height);
   }
 
+  .quick-toggle wa-icon {
+    margin-inline-end: 0;
+  }
+
+  .quick-toggle .switch-text {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@media (width < 48rem) {
   /* The footer's dotted line expects a 24px gap above it. On a phone the page ends on exactly that,
      so the dots sit as far from the page's last line as from the credit under them. */
   .listing,
