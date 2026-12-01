@@ -590,19 +590,19 @@ wa-scroller[hidden] {
     --title-hop-start var(--wa-transition-normal) var(--ease-swift),
     --title-hop-end var(--wa-transition-normal) var(--ease-swift),
     var(--lift-move);
+
+  @media screen and (hover: hover) and (forced-colors: none) and (prefers-contrast: no-preference) {
+    --title-hop-start: var(--wa-color-text-normal);
+    --title-hop-end: var(--wa-color-text-normal);
+    --hop-start: var(--title-hop-start);
+    --hop-end: var(--title-hop-end);
+  }
 }
 
 @property --title-hop-start { syntax: '<color>'; inherits: true; initial-value: black; }
 @property --title-hop-end { syntax: '<color>'; inherits: true; initial-value: black; }
 
 @media screen and (hover: hover) and (forced-colors: none) and (prefers-contrast: no-preference) {
-  .title-letter {
-    --title-hop-start: var(--wa-color-text-normal);
-    --title-hop-end: var(--wa-color-text-normal);
-    --hop-start: var(--title-hop-start);
-    --hop-end: var(--title-hop-end);
-  }
-
   .title-letter:hover {
     --title-hop-start: light-dark(oklch(64% .15 65), oklch(86% .14 82));
     --title-hop-end: var(--accent);
@@ -630,11 +630,9 @@ wa-scroller[hidden] {
   max-inline-size: 24em;
   font-size: clamp(1.25rem, 1.05rem + 0.5vw, 1.375rem);
   line-height: 1.4;
-}
 
-/* Later than the desktop layout's 60rem: under 64rem the lede has no room beside the title, and half a column under it runs to four lines. */
-@media (width >= 64rem) {
-  .listing-head .description {
+  /* Later than the desktop layout's 60rem: under 64rem the lede has no room beside the title, and half a column under it runs to four lines. */
+  @media (width >= 64rem) {
     flex: 0 0 calc(50% - var(--column-gap) / 2);
     max-inline-size: none;
   }
@@ -661,17 +659,17 @@ wa-scroller[hidden] {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   font-size: var(--list-size);
   line-height: var(--wa-line-height-condensed);
+
+  @media screen and (width >= 33rem) {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--wa-space-2xl);
+  }
 }
 
 /* Two columns until every recipe's facts fit on one line (the widest, pancakes, measures 466px);
    past that each fact takes its own width with even gaps. */
 @media screen and (width >= 33rem) {
-  .facts {
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: var(--wa-space-2xl);
-  }
-
   .facts > div {
     flex: none;
   }
@@ -715,14 +713,14 @@ wa-scroller[hidden] {
 .recipe-icons {
   margin-inline: calc(3 * var(--dot-pitch));
   font-size: var(--ornament-size);
-}
 
-/* Once the page has columns, the set ends the line at the right edge, so it shares an edge with the columns. */
-@media print, screen and (width >= 48rem) {
-  .recipe-icons {
+  /* Once the page has columns, the set ends the line at the right edge, so it shares an edge with the columns. */
+  @media print, screen and (width >= 48rem) {
     margin-inline-end: 0;
   }
+}
 
+@media print, screen and (width >= 48rem) {
   .recipe-icons + .rule-run {
     display: none;
   }
@@ -1065,6 +1063,12 @@ button.shortcut {
   color: var(--note-ink);
   text-decoration: none;
   opacity: 0;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      opacity var(--wa-transition-fast) var(--wa-transition-easing),
+      color var(--wa-transition-fast) var(--wa-transition-easing);
+  }
 }
 
 .heading-anchor wa-icon {
@@ -1078,14 +1082,6 @@ button.shortcut {
 .section-head > .heading-anchor:is(:hover, :focus-visible) {
   opacity: 1;
   color: var(--accent);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .heading-anchor {
-    transition:
-      opacity var(--wa-transition-fast) var(--wa-transition-easing),
-      color var(--wa-transition-fast) var(--wa-transition-easing);
-  }
 }
 
 .course,
@@ -1124,6 +1120,16 @@ button.shortcut {
 .needs {
   gap: var(--gap-subsection);
   max-inline-size: 34rem;
+
+  /* Tablets have room for two columns before the page splits into its desktop grid:
+     ingredients on the left, equipment, notes and timing on the right, instead of one capped column with empty space beside it. */
+  @media screen and (48rem <= width < 60rem) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    column-gap: var(--column-gap);
+    max-inline-size: none;
+  }
 }
 
 /* A size under Ingredients, so the sections stacked below it read as its children. */
@@ -1139,17 +1145,7 @@ button.shortcut {
   }
 }
 
-/* Tablets have room for two columns before the page splits into its desktop grid:
-   ingredients on the left, equipment, notes and timing on the right, instead of one capped column with empty space beside it. */
 @media screen and (48rem <= width < 60rem) {
-  .needs {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: start;
-    column-gap: var(--column-gap);
-    max-inline-size: none;
-  }
-
   /* Equipment tops the second column level with Ingredients, so it takes the same size. */
   .needs-subhead {
     --section-head-size: 1.5rem;
@@ -1885,6 +1881,10 @@ wa-button.special::part(base) {
 
 .special wa-icon {
   margin-inline-end: var(--wa-space-xs);
+
+  @media (width < 30rem) {
+    margin-inline-end: 0;
+  }
 }
 
 /* Below 480px the words no longer fit beside the nav, so the button folds to its hat and keeps the words for screen readers. */
@@ -1892,10 +1892,6 @@ wa-button.special::part(base) {
   wa-button.special::part(base) {
     inline-size: var(--shortcut-size);
     padding-inline: 0;
-  }
-
-  .special wa-icon {
-    margin-inline-end: 0;
   }
 
   .special-label {
@@ -1923,6 +1919,16 @@ wa-button.special::part(base) {
 
 .not-found > .wa-split {
   row-gap: var(--gap-group);
+
+  @container (width < 47.5rem) {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  @container (width >= 47.5rem) {
+    flex-wrap: nowrap;
+  }
 }
 
 /* Under 47.5rem of card the words and the ways out can't share a row without squeezing the words below a readable line,
@@ -1930,25 +1936,25 @@ wa-button.special::part(base) {
    Any higher and the row turns back into a stack at 60rem, where the page gutter doubles and the card drops to 47.8rem. */
 .not-found {
   container-type: inline-size;
+
+  /* At full size the page needs 48.6rem of height: header, footer, paddings, the number and the text under it.
+     In a shorter window the number gives up half of the shortfall, each padding a fifth and the gap a tenth, so the page still fits one screen
+     and the padding stays wider than the gap inside it. The figures are 0.72em tall, so half the shortfall in height is 0.7 of it in font size. */
+  @media (width >= 48rem) {
+    --short-by: max(0px, 48.6rem - 100dvh);
+    --stat-size: max(7rem, min(30vw, 18rem) - 0.7 * var(--short-by));
+    gap: max(var(--wa-space-l), var(--gap-subsection) - 0.1 * var(--short-by));
+    padding-block: max(var(--wa-space-xl), clamp(var(--wa-space-3xl), 7vw, 5rem) - 0.2 * var(--short-by));
+  }
 }
 
 @container (width < 47.5rem) {
-  .not-found > .wa-split {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-
   .not-found .empty-ways-out {
     justify-content: center;
   }
 }
 
 @container (width >= 47.5rem) {
-  .not-found > .wa-split {
-    flex-wrap: nowrap;
-  }
-
   .not-found .empty-ways-out {
     flex: none;
   }
@@ -1957,16 +1963,6 @@ wa-button.special::part(base) {
 @media (width >= 48rem) {
   .not-found-page main {
     padding-block-end: var(--wa-space-2xl);
-  }
-
-  /* At full size the page needs 48.6rem of height: header, footer, paddings, the number and the text under it.
-     In a shorter window the number gives up half of the shortfall, each padding a fifth and the gap a tenth, so the page still fits one screen
-     and the padding stays wider than the gap inside it. The figures are 0.72em tall, so half the shortfall in height is 0.7 of it in font size. */
-  .not-found {
-    --short-by: max(0px, 48.6rem - 100dvh);
-    --stat-size: max(7rem, min(30vw, 18rem) - 0.7 * var(--short-by));
-    gap: max(var(--wa-space-l), var(--gap-subsection) - 0.1 * var(--short-by));
-    padding-block: max(var(--wa-space-xl), clamp(var(--wa-space-3xl), 7vw, 5rem) - 0.2 * var(--short-by));
   }
 }
 
@@ -2205,10 +2201,8 @@ wa-button.special::part(base) {
 .listing-rows {
   margin: 0;
   column-gap: var(--column-gap);
-}
 
-@media (width >= 48rem) {
-  .listing-rows {
+  @media (width >= 48rem) {
     column-count: 2;
   }
 }
@@ -2789,6 +2783,10 @@ wa-popover::part(popup__popup) {
 .search-sizer {
   overflow: clip;
   margin-block-end: calc(-1 * var(--wa-space-s));
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: block-size 200ms var(--ease-swift);
+  }
 }
 
 .search-body {
@@ -2836,6 +2834,18 @@ wa-popover::part(popup__popup) {
   container: search-results / inline-size;
   --search-fade: 2rem;
   mask-image: linear-gradient(to bottom, black calc(100% - var(--search-fade)), transparent);
+
+  @supports (animation-timeline: scroll()) {
+    --search-fade: 0px;
+    animation-name: search-fade-out;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(self);
+  }
+
+  @media (height < 50rem) {
+    max-block-size: min(26rem, 32svh);
+  }
 }
 
 /* The fade says there is more below, so it shows only on a list that scrolls and melts away at the end. */
@@ -2853,16 +2863,6 @@ wa-popover::part(popup__popup) {
 
   100% {
     --search-fade: 0px;
-  }
-}
-
-@supports (animation-timeline: scroll()) {
-  .search-results {
-    --search-fade: 0px;
-    animation-name: search-fade-out;
-    animation-timing-function: linear;
-    animation-fill-mode: both;
-    animation-timeline: scroll(self);
   }
 }
 
@@ -3055,19 +3055,11 @@ wa-popover::part(popup__popup) {
   .search-dialog::part(dialog) {
     margin-block-start: var(--wa-space-l);
   }
-
-  .search-results {
-    max-block-size: min(26rem, 32svh);
-  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .search-dialog.is-arriving[open]::part(dialog) {
     animation-duration: 0s;
-  }
-
-  .search-sizer {
-    transition: block-size 200ms var(--ease-swift);
   }
 
   .search-glider.can-glide {
@@ -3135,6 +3127,10 @@ wa-popover::part(popup__popup) {
   display: none;
   font-weight: var(--wa-font-weight-normal);
   color: var(--note-ink);
+
+  @media (width >= 30rem) {
+    display: inline;
+  }
 }
 
 .source-note {
@@ -3180,10 +3176,6 @@ wa-popover::part(popup__popup) {
   .source-dialog::part(title) {
     font-size: var(--list-size);
   }
-
-  .source-prompt {
-    display: inline;
-  }
 }
 
 @media (width >= 48rem) {
@@ -3209,6 +3201,10 @@ wa-popover::part(popup__popup) {
   padding-block: 0 var(--float-gap);
   padding-inline: var(--page-gutter);
   overflow: hidden;
+
+  @media (width >= 48rem) {
+    padding-inline: var(--text-edge);
+  }
 }
 
 /* The stack spans the full width; only the toast itself should take taps. */
@@ -3217,10 +3213,6 @@ wa-popover::part(popup__popup) {
 }
 
 @media (width >= 48rem) {
-  .screen-toast {
-    padding-inline: var(--text-edge);
-  }
-
   .screen-toast::part(stack) {
     align-items: start;
   }
