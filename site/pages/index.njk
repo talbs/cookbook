@@ -1,7 +1,7 @@
 ---
 permalink: /
 eleventyComputed:
-  lede: "{{ collections.recipes.length }} recipes, personally approved. Culled from books, shows, and the Internet, then changed until we liked them better. (The notes say what we changed.)"
+  lede: "{{ site.description | withRecipeCount(collections.recipes.length) }}"
 ---
 {% extends "listing.njk" %}
 {% from "recipe-list.njk" import recipeCards, recipeRows %}

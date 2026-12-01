@@ -196,3 +196,10 @@ test("a step's note reaches search engines as a plain-text tip on that step", ()
   assert.ok(tip.includes('Turn one-quarter more then stop.'), tip);
   assert.doesNotMatch(tip, /[<>*]|&\w+;/);
 });
+
+test("the site description's recipe count marker never reaches a built page unfilled", () => {
+  const unfilledMarker = /(?<!\$)\{count\}/;
+  for (const page of builtPages) {
+    assert.ok(!unfilledMarker.test(page.content), `${page.url} still has {count} in it`);
+  }
+});

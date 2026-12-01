@@ -1,3 +1,4 @@
+import { withoutRecipeCount } from '../../lib/site-description.js';
 import { escapeHtml } from '../../lib/typeset.js';
 
 const LAUNCH_DAY = '2026-11-20';
@@ -42,7 +43,7 @@ export function render({ collections, site }) {
   return `<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>${escapeHtml(site.title)}</title>
-  <subtitle>${escapeHtml(site.description)}</subtitle>
+  <subtitle>${escapeHtml(withoutRecipeCount(site.description))}</subtitle>
   <link href="${site.url}/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="${site.url}/"/>
   <id>${site.url}/</id>

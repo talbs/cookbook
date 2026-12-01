@@ -1,6 +1,6 @@
 # Cookbook
 
-Recipes, personally approved. Culled from books, shows, and the Internet, then changed until we liked them better.
+The recipes we make again and again. Borrowed from books, shows, and the Internet, then tweaked to taste.
 
 Each recipe is one plain text file written in [Cooklang](https://cooklang.org). [Eleventy](https://www.11ty.dev) turns those files into a static site with an index, a page per tag and a search dialog on every page. Each recipe page has an Overview mode for reading, a Cook mode with countdown timers, and its own print layout.
 
