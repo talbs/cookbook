@@ -1538,6 +1538,11 @@ wa-intersection-observer {
   content: '.';
 }
 
+.empty-tags > :nth-last-child(1 of :not([hidden]))::before {
+  display: inline-block;
+  content: 'or\a0';
+}
+
 @media (min-width: 48rem) {
   .colophon > div {
     display: grid;
@@ -2748,14 +2753,20 @@ wa-popover::part(popup__popup) {
   box-shadow: var(--wa-shadow-l);
 }
 
+/* The body's padding leaves room inside the clip for a suggestion's focus ring, and the sizer's margin takes it back.
+   overflow-clip-margin can't: Safari lacks it, and Chrome reads a calc() length, which every spacing token is, as zero. */
 .search-sizer {
   overflow: clip;
-  overflow-clip-margin: var(--wa-space-2xs);
+  margin-block-end: calc(-1 * var(--wa-space-s));
+}
+
+.search-body {
+  padding-block-end: var(--wa-space-s);
 }
 
 .search-rule {
   display: none;
-  margin-block-start: var(--wa-space-s);
+  margin-block-start: var(--wa-space-m);
 }
 
 .search-body:has(
@@ -2767,10 +2778,16 @@ wa-popover::part(popup__popup) {
   display: block;
 }
 
+/* The tap padding makes the row taller, so its margins give that height back. */
 .search-try {
-  margin: var(--wa-space-s) 0 0;
+  margin: var(--wa-space-2xs) 0 calc(-1 * var(--wa-space-2xs));
   padding-inline: var(--wa-space-s);
   color: var(--note-ink);
+  font-size: var(--wa-font-size-s);
+}
+
+.search-try .link-button {
+  padding-block: var(--wa-space-2xs);
 }
 
 .search-dialog .empty-state {
