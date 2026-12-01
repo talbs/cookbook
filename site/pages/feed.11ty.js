@@ -30,6 +30,7 @@ function renderEntry(item, site, courseLabel) {
     <title>${escapeHtml(item.data.title)}</title>
     <link href="${escapeHtml(pageUrl)}"/>
     <id>${escapeHtml(pageUrl)}</id>
+    <published>${toTimestamp(item.data.added)}</published>
     <updated>${toTimestamp(item.data.added)}</updated>
     <summary>${escapeHtml(summarize(item, courseLabel))}</summary>
   </entry>`;
@@ -43,11 +44,12 @@ export function render({ collections, site }) {
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>${escapeHtml(site.title)}</title>
   <subtitle>${escapeHtml(site.description)}</subtitle>
-  <link href="${site.url}/feed.xml" rel="self"/>
+  <link href="${site.url}/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="${site.url}/"/>
   <id>${site.url}/</id>
   <updated>${toTimestamp(newestDay)}</updated>
   <author><name>${escapeHtml(site.title)}</name></author>
+  <icon>${site.url}/apple-touch-icon.png</icon>
 ${entries.join('\n')}
 </feed>
 `;
