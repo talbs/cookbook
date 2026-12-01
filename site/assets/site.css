@@ -584,6 +584,9 @@ wa-scroller[hidden] {
   white-space: nowrap;
 }
 
+@property --title-hop-start { syntax: '<color>'; inherits: true; initial-value: black; }
+@property --title-hop-end { syntax: '<color>'; inherits: true; initial-value: black; }
+
 .title-letter {
   display: inline-block;
   transition:
@@ -596,16 +599,11 @@ wa-scroller[hidden] {
     --title-hop-end: var(--wa-color-text-normal);
     --hop-start: var(--title-hop-start);
     --hop-end: var(--title-hop-end);
-  }
-}
 
-@property --title-hop-start { syntax: '<color>'; inherits: true; initial-value: black; }
-@property --title-hop-end { syntax: '<color>'; inherits: true; initial-value: black; }
-
-@media screen and (hover: hover) and (forced-colors: none) and (prefers-contrast: no-preference) {
-  .title-letter:hover {
-    --title-hop-start: light-dark(oklch(64% .15 65), oklch(86% .14 82));
-    --title-hop-end: var(--accent);
+    &:hover {
+      --title-hop-start: light-dark(oklch(64% .15 65), oklch(86% .14 82));
+      --title-hop-end: var(--accent);
+    }
   }
 }
 
@@ -660,18 +658,16 @@ wa-scroller[hidden] {
   font-size: var(--list-size);
   line-height: var(--wa-line-height-condensed);
 
+  /* Two columns until every recipe's facts fit on one line (the widest, pancakes, measures 466px);
+     past that each fact takes its own width with even gaps. */
   @media screen and (width >= 33rem) {
     display: flex;
     flex-wrap: wrap;
     column-gap: var(--wa-space-2xl);
-  }
-}
 
-/* Two columns until every recipe's facts fit on one line (the widest, pancakes, measures 466px);
-   past that each fact takes its own width with even gaps. */
-@media screen and (width >= 33rem) {
-  .facts > div {
-    flex: none;
+    & > div {
+      flex: none;
+    }
   }
 }
 
@@ -717,12 +713,10 @@ wa-scroller[hidden] {
   /* Once the page has columns, the set ends the line at the right edge, so it shares an edge with the columns. */
   @media print, screen and (width >= 48rem) {
     margin-inline-end: 0;
-  }
-}
 
-@media print, screen and (width >= 48rem) {
-  .recipe-icons + .rule-run {
-    display: none;
+    & + .rule-run {
+      display: none;
+    }
   }
 }
 
@@ -1917,6 +1911,9 @@ wa-button.special::part(base) {
   gap: var(--gap-subsection);
 }
 
+/* Under 47.5rem of card the words and the ways out can't share a row without squeezing the words below a readable line,
+   so they stack, centered under the number. From there up the row never wraps: left to wrap, it held at 1200px and broke at 1440px.
+   Any higher and the row turns back into a stack at 60rem, where the page gutter doubles and the card drops to 47.8rem. */
 .not-found > .wa-split {
   row-gap: var(--gap-group);
 
@@ -1931,9 +1928,6 @@ wa-button.special::part(base) {
   }
 }
 
-/* Under 47.5rem of card the words and the ways out can't share a row without squeezing the words below a readable line,
-   so they stack, centered under the number. From there up the row never wraps: left to wrap, it held at 1200px and broke at 1440px.
-   Any higher and the row turns back into a stack at 60rem, where the page gutter doubles and the card drops to 47.8rem. */
 .not-found {
   container-type: inline-size;
 
@@ -1946,17 +1940,15 @@ wa-button.special::part(base) {
     gap: max(var(--wa-space-l), var(--gap-subsection) - 0.1 * var(--short-by));
     padding-block: max(var(--wa-space-xl), clamp(var(--wa-space-3xl), 7vw, 5rem) - 0.2 * var(--short-by));
   }
-}
 
-@container (width < 47.5rem) {
-  .not-found .empty-ways-out {
-    justify-content: center;
-  }
-}
+  & .empty-ways-out {
+    @container (width < 47.5rem) {
+      justify-content: center;
+    }
 
-@container (width >= 47.5rem) {
-  .not-found .empty-ways-out {
-    flex: none;
+    @container (width >= 47.5rem) {
+      flex: none;
+    }
   }
 }
 
@@ -3212,17 +3204,15 @@ wa-popover::part(popup__popup) {
 
   @media (width >= 48rem) {
     padding-inline: var(--text-edge);
+
+    &::part(stack) {
+      align-items: start;
+    }
   }
 
   /* The stack spans the full width; only the toast itself should take taps. */
   &::part(stack) {
     pointer-events: none;
-  }
-}
-
-@media (width >= 48rem) {
-  .screen-toast::part(stack) {
-    align-items: start;
   }
 }
 
