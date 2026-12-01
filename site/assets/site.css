@@ -1578,6 +1578,22 @@ wa-intersection-observer {
   color: var(--note-ink);
   font: inherit;
   cursor: pointer;
+
+  @container (width < 45.5rem) {
+    inline-size: var(--bar-switch-height);
+
+    & wa-icon {
+      margin-inline-end: 0;
+    }
+
+    & .switch-text {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
 }
 
 .quick-toggle[aria-pressed='true']::before {
@@ -1587,24 +1603,6 @@ wa-intersection-observer {
 /* Under 728px of bar the course links need every pixel, so Quick folds to its clock, a 40px square. */
 .course-bar {
   container-type: inline-size;
-}
-
-@container (width < 45.5rem) {
-  .quick-toggle {
-    inline-size: var(--bar-switch-height);
-  }
-
-  .quick-toggle wa-icon {
-    margin-inline-end: 0;
-  }
-
-  .quick-toggle .switch-text {
-    position: absolute;
-    inline-size: 1px;
-    block-size: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
 }
 
 @media (width < 48rem) {
