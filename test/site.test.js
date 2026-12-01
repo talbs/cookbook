@@ -159,6 +159,22 @@ test('sitemap.xml lists every page the build wrote that has a canonical address,
   assert.deepEqual([...listedAddresses].sort(), [...pageAddresses].sort());
 });
 
+test('feed.xml lists at most 20 recipes, newest first, each linking to a page the build wrote', () => {
+  const feedPage = builtPages.find(page => page.url === '/feed.xml');
+  assert.ok(feedPage, 'no /feed.xml');
+
+  const entries = [...feedPage.content.matchAll(/<entry>[\s\S]*?<link href="([^"]+)"\/>[\s\S]*?<updated>([^<]+)<\/updated>/g)];
+  assert.ok(entries.length > 0 && entries.length <= 20, `feed has ${entries.length} entries`);
+
+  const updatedTimes = entries.map(match => match[2]);
+  assert.deepEqual(updatedTimes, [...updatedTimes].sort().reverse(), 'entries are not newest first');
+
+  const pageAddresses = new Set(listHtmlPages().map(page => `https://cookbook.talbs.me${page.url}`));
+  for (const [, link] of entries) {
+    assert.ok(pageAddresses.has(link), `${link} isn't a page the build wrote`);
+  }
+});
+
 test('a recipe whose time is a range tells search engines the long end', () => {
   const expectedTotalTimes = [
     ['/recipes/chocolate-pot-de-creme/', 'PT18H'],
