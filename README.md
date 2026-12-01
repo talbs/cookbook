@@ -70,6 +70,7 @@ site/                 Everything that turns recipes into a website
     index.njk         Home: all recipes, with Chef's Pick, a time filter and a cards/list switch
     tags.njk          /tags/, every tag grouped as dishes, methods and seasons
     tag.njk           /tags/<tag>/, one page per tag
+    source.njk        /sources/<source>/, one page per source with two or more recipes
     about.njk         /about/
     whats-new.njk     /whats-new/, the feed's entries as a page, with the feed's address to copy
     404.njk
