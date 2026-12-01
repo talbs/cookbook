@@ -3,6 +3,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { transform } from 'lightningcss';
 import { writeIconBundle } from './lib/icons.js';
 import { minutesToIsoDuration } from './lib/json-ld.js';
+import { listFeedEntries, nameDay } from './lib/feed.js';
 import { loadRecipe } from './lib/recipe.js';
 import { writeWebAwesomeBundle, writeWebAwesomeStylesheet } from './lib/webawesome-bundle.js';
 import { CARD_HEIGHT, CARD_WIDTH, describeShareCard, nameShareCard, writeShareCards } from './lib/share-card.js';
@@ -41,6 +42,7 @@ const FAMILY_TAG_NAMES = {
   mimi: 'Mimi',
 };
 const RECIPE_PATH_PATTERN = /^\.\/recipes\/[^/]+\.cook$/;
+const RECIPE_FILES = 'recipes/*.cook';
 
 // A title as words of single letters, so each letter can move on its own without a word ever breaking in two.
 // A hyphen ends a word with no space after it, which lets a long compound still wrap at its hyphen.
@@ -212,9 +214,13 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter('recipeSources', countRecipeSources);
   eleventyConfig.addFilter('withRecipeCount', withRecipeCount);
   eleventyConfig.addFilter('withoutRecipeCount', withoutRecipeCount);
+  eleventyConfig.addFilter('dayName', nameDay);
 
   eleventyConfig.addCollection('recipes', collectionApi =>
-    sortByTitle(collectionApi.getFilteredByGlob('recipes/*.cook'))
+    sortByTitle(collectionApi.getFilteredByGlob(RECIPE_FILES))
+  );
+  eleventyConfig.addCollection('feedEntries', collectionApi =>
+    listFeedEntries(collectionApi.getFilteredByGlob(RECIPE_FILES))
   );
 
   // Each page's layout asks for its card's address, which is how the build learns which cards to draw once the pages are written.

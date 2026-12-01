@@ -24,5 +24,6 @@ The file name is the page's address (`recipes/pot-roast.cook` becomes `/recipes/
 - [ ] Repeated ingredients use `@&`, and every timer has a name. ([Marks](docs/recipe-format.md#marks))
 - [ ] Sections and notes follow the rules for when to use them. ([Sections](docs/style-guide.md#sections), [Notes](docs/style-guide.md#notes))
 - [ ] `added` is the day you added the recipe, as `YYYY-MM-DD`. ([Front matter keys](docs/recipe-format.md#front-matter-keys))
+- [ ] If you changed how it's made, add an `updates` entry. ([Front matter keys](docs/recipe-format.md#front-matter-keys))
 - [ ] Amounts, times and temperatures match the source. ([Copy rules](docs/style-guide.md#copy-rules))
 - [ ] `npm test` passes. ([When the build fails](docs/recipe-format.md#when-the-build-fails))

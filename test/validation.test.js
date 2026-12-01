@@ -48,6 +48,10 @@ const malformedRecipes = [
   ['missing-icons.cook', /missing icons/],
   ['missing-added.cook', /missing added/],
   ['bad-added.cook', /added "2026-02-30" must be the day the recipe was added, written YYYY-MM-DD/],
+  ['updates-text.cook', /updates must be a list of \{ date, note \}/],
+  ['update-on-added.cook', /update "2026-11-20" must be a day after added, written YYYY-MM-DD/],
+  ['update-without-note.cook', /update on 2026-11-25 needs a note/],
+  ['two-updates-same-day.cook', /two updates on 2026-11-25/],
   ['untitled-note.cook', /note "Soft butter means it dents when pressed\." needs a title and a body/],
   ['untitled-note-beside-titled.cook', /note "Soft butter dents when pressed\. Cold butter cracks\." needs a title and a body/],
 ];

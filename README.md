@@ -54,7 +54,7 @@ Two things to know on a fresh clone:
 3. `lib/validate-recipe.js` checks the recipe against this site's rules. One bad recipe stops the build with exit code 1 and names the file. [When the build fails](docs/recipe-format.md#when-the-build-fails) lists each message.
 4. `site/_includes/recipe.njk` lays the recipe out as a page at `/recipes/<file name>/`. It also writes [schema.org Recipe](https://schema.org/Recipe) data into the page for search engines.
 5. The templates in `site/pages/` build everything else from the same recipes: the index, the tag pages and the About page. They also write `search.json`, which the search dialog and the 404's Today's Special read.
-6. The build also publishes each recipe's `.cook` file as plain text at `/recipes/<file name>.txt` and writes `/llms.txt`, a list of every recipe for AI agents. `/sitemap.xml` lists every page for search engines, and `/robots.txt` points them to it. `/feed.xml` lists the 20 newest recipes for feed readers, leaving out the ones added on launch day. On a recipe page, the File link in the footer shows the file.
+6. The build also publishes each recipe's `.cook` file as plain text at `/recipes/<file name>.txt` and writes `/llms.txt`, a list of every recipe for AI agents. `/sitemap.xml` lists every page for search engines, and `/robots.txt` points them to it. `/feed.xml` lists the 20 newest recipes and updates for feed readers, leaving out the recipes added on launch day. On a recipe page, the File link in the footer shows the file.
 7. Once the pages are written, `lib/icons.js` writes every icon they use into `/assets/icons.js`, and `lib/webawesome-bundle.js` bundles the Web Awesome components they use into `/assets/webawesome.js` and its stylesheets into `/assets/webawesome.css`. Then `lib/share-card.js` draws each page's link preview image into `/share/`.
 8. `npm run build` then minifies the published `site.css` with [Lightning CSS](https://lightningcss.dev), which drops the comments and halves its download. `npm start` serves the file as written.
 
@@ -71,13 +71,14 @@ site/                 Everything that turns recipes into a website
     tags.njk          /tags/, every tag grouped as dishes, methods and seasons
     tag.njk           /tags/<tag>/, one page per tag
     about.njk         /about/
+    whats-new.njk     /whats-new/, the feed's entries as a page, with the feed's address to copy
     404.njk
     search.11ty.js    /search.json, what search and the 404 read
     raw-recipe.11ty.js /recipes/<file name>.txt, each recipe's .cook file as plain text
     llms.11ty.js      /llms.txt, every recipe's file, grouped by course
     sitemap.11ty.js   /sitemap.xml, every page's address for search engines
     robots.11ty.js    /robots.txt, which points crawlers to the sitemap
-    feed.11ty.js      /feed.xml, an Atom feed of the newest recipes
+    feed.11ty.js      /feed.xml, an Atom feed of the newest recipes and updates
   _includes/          Layouts and partials
     base.njk          The HTML shell, Web Awesome links, font preloads and color scheme
     recipe.njk        The recipe page
@@ -116,8 +117,10 @@ lib/                  Build-time code (Node)
   icons.js            Fetches every icon the pages use and writes them to /assets/icons.js
   webawesome-bundle.js  Bundles the Web Awesome components and stylesheets the pages use
   share-card.js       Draws each page's link preview image
+  feed.js             The newest recipes and updates, shared by the feed and What's New
 test/                 Node's built-in test runner
   fixtures/           Sample recipes, most of them broken on purpose, one per rule
+  feed.test.js        What the feed lists, and in what order
 scripts/
   make-fonts.js       What npm run font runs. Trims each font to the characters the site uses
 docs/                 How to write a recipe
@@ -130,14 +133,15 @@ AGENTS.md             Notes for coding agents
 
 ## Tests and CI
 
-`npm test` runs six files with Node's built-in test runner. Nothing else to install.
+`npm test` runs seven files with Node's built-in test runner. Nothing else to install.
 
 - `test/validation.test.js` loads each broken recipe in `test/fixtures/` and expects the build to refuse it and name the file.
 - `test/recipe.test.js` covers how a recipe is shaped: notes, timing totals, timers, ingredient totals and the search engine data.
-- `test/site.test.js` builds the whole site in memory. It checks that every recipe has a page and the home page links to all of them. It also checks `search.json`, that each recipe page carries search engine data, and that every link on the site leads to a page. Each recipe's `.cook` file must be published unchanged, `llms.txt` must list every recipe, and `sitemap.xml` every page.
+- `test/site.test.js` builds the whole site in memory. It checks that every recipe has a page and the home page links to all of them. It also checks `search.json`, that each recipe page carries search engine data, and that every link on the site leads to a page. Each recipe's `.cook` file must be published unchanged, `llms.txt` must list every recipe, and `sitemap.xml` every page. What's New must link to the same recipes as the feed, in the same order.
 - `test/timer-phase.test.js` covers the timer math.
 - `test/pick.test.js` covers how Chef's Pick chooses a recipe by hour and season.
 - `test/search-match.test.js` covers how a search matches and orders recipes.
+- `test/feed.test.js` covers which entries the feed keeps: the newest 20, launch day left out, each update on its own.
 
 GitHub Actions (`.github/workflows/ci.yml`) runs `npm ci`, `npm test` and `npm run build` on every pull request. It doesn't deploy anything. Both workflows keep `.cache/` between runs, so a build only asks Font Awesome for icons it hasn't fetched before, and the deploy only draws share cards that changed.
 
