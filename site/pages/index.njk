@@ -26,8 +26,6 @@ eleventyComputed:
       <span class="stuck-marker" aria-hidden="true"></span>
     </wa-intersection-observer>
     <div class="course-bar wa-cluster wa-flex-nowrap wa-gap-m">
-      <button class="quick-toggle" id="quick-toggle" type="button" aria-pressed="false" hidden><wa-icon name="clock" variant="regular"></wa-icon>Quick</button>
-      <wa-tooltip for="quick-toggle" placement="bottom">30 Minutes or Less</wa-tooltip>
       <div class="course-rail">
         <wa-scroller without-scrollbar>
           <nav class="course-links wa-cluster wa-flex-nowrap wa-gap-m" aria-label="Courses">
@@ -39,7 +37,9 @@ eleventyComputed:
         <a class="to-top shortcut wa-border-radius-s" id="listing-top" href="#top"><wa-icon name="arrow-up" variant="regular" label="Back to Top"></wa-icon></a>
         <wa-tooltip for="listing-top" placement="bottom">Back to Top</wa-tooltip>
       </div>
-      <div class="view-rest" hidden>
+      <div class="view-rest wa-cluster wa-flex-nowrap wa-gap-s" hidden>
+        <button class="quick-toggle" id="quick-toggle" type="button" aria-label="Quick, 30 Minutes or Less" aria-pressed="false" hidden><wa-icon name="clock" variant="regular"></wa-icon><span class="switch-text">Quick</span></button>
+        <wa-tooltip for="quick-toggle" placement="bottom">30 Minutes or Less</wa-tooltip>
         <wa-radio-group class="view-switch mode-switch wa-visually-hidden-label" label="Show recipes as" orientation="horizontal" value="cards">
           <wa-radio appearance="button" value="cards" id="view-cards"><wa-icon name="grid-2" variant="regular" label="Cards"></wa-icon></wa-radio>
           <wa-radio appearance="button" value="list" id="view-list"><wa-icon name="list" variant="regular" label="List"></wa-icon></wa-radio>
