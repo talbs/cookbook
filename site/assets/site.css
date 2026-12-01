@@ -413,7 +413,7 @@ wa-page > main {
 
 /* A recipe already ends on its own dotted line, a few rows up; beside the credits' columns a second one would box them in.
    On a phone the credits stack, and without the line the site's credit reads as one more row of them, so it stays. */
-@media (min-width: 48rem) {
+@media (width >= 48rem) {
   .recipe-page .site-footer .header-rule {
     display: none;
   }
@@ -633,7 +633,7 @@ wa-scroller[hidden] {
 }
 
 /* Later than the desktop layout's 60rem: under 64rem the lede has no room beside the title, and half a column under it runs to four lines. */
-@media (min-width: 64rem) {
+@media (width >= 64rem) {
   .listing-head .description {
     flex: 0 0 calc(50% - var(--column-gap) / 2);
     max-inline-size: none;
@@ -665,7 +665,7 @@ wa-scroller[hidden] {
 
 /* Two columns until every recipe's facts fit on one line (the widest, pancakes, measures 466px);
    past that each fact takes its own width with even gaps. */
-@media screen and (min-width: 33rem) {
+@media screen and (width >= 33rem) {
   .facts {
     display: flex;
     flex-wrap: wrap;
@@ -718,7 +718,7 @@ wa-scroller[hidden] {
 }
 
 /* Once the page has columns, the set ends the line at the right edge, so it shares an edge with the columns. */
-@media print, screen and (min-width: 48rem) {
+@media print, screen and (width >= 48rem) {
   .recipe-icons {
     margin-inline-end: 0;
   }
@@ -1133,7 +1133,7 @@ button.shortcut {
   }
 }
 
-@media screen and (min-width: 48rem) {
+@media screen and (width >= 48rem) {
   :root {
     scroll-padding-block-start: calc(var(--bar-height) + var(--wa-space-l));
   }
@@ -1555,7 +1555,7 @@ wa-intersection-observer {
   content: 'or\a0';
 }
 
-@media (min-width: 48rem) {
+@media (width >= 48rem) {
   .colophon > div {
     display: grid;
     grid-template-columns: 7rem minmax(0, 1fr);
@@ -1954,7 +1954,7 @@ wa-button.special::part(base) {
   }
 }
 
-@media (min-width: 48rem) {
+@media (width >= 48rem) {
   .not-found-page main {
     padding-block-end: var(--wa-space-2xl);
   }
@@ -2207,7 +2207,7 @@ wa-button.special::part(base) {
   column-gap: var(--column-gap);
 }
 
-@media (min-width: 48rem) {
+@media (width >= 48rem) {
   .listing-rows {
     column-count: 2;
   }
@@ -3176,7 +3176,7 @@ wa-popover::part(popup__popup) {
   background: none;
 }
 
-@media (min-width: 30rem) {
+@media (width >= 30rem) {
   .source-dialog::part(title) {
     font-size: var(--list-size);
   }
@@ -3186,7 +3186,7 @@ wa-popover::part(popup__popup) {
   }
 }
 
-@media (min-width: 48rem) {
+@media (width >= 48rem) {
   .source-dialog::part(dialog) {
     max-block-size: calc(100% - 8rem);
   }
@@ -3491,7 +3491,7 @@ wa-popover::part(popup__popup) {
   }
 
   /* Named too, so the row's paper strip, which moves as its own layer, can't cover the facts mid-flip. */
-  @media (min-width: 48rem) {
+  @media (width >= 48rem) {
     .facts-scroller {
       view-transition-name: recipe-facts;
     }
@@ -3797,7 +3797,7 @@ wa-popover::part(popup__popup) {
 }
 
 /* From tablets up the header is one two-track grid. The facts, and the row's title once it sticks, take the first track; print, share and the switch take the second at their desktop sizes. */
-@media screen and (min-width: 48rem) {
+@media screen and (width >= 48rem) {
   .recipe {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -3944,7 +3944,7 @@ wa-popover::part(popup__popup) {
 }
 
 /* Two columns need about 300px for the ingredients; below 60rem that column would wrap most names. */
-@media screen and (min-width: 60rem) {
+@media screen and (width >= 60rem) {
   :root {
     --header-inset: var(--wa-space-xl);
     --page-gutter: clamp(var(--wa-space-2xl), 4vw, var(--wa-space-4xl));
@@ -3988,7 +3988,7 @@ wa-popover::part(popup__popup) {
   }
 }
 
-@media screen and (min-width: 60rem) {
+@media screen and (width >= 60rem) {
   .attribution {
     grid-template-columns: var(--side-column) minmax(0, 1fr);
     column-gap: var(--column-gap);
