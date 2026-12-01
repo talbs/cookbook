@@ -524,10 +524,10 @@ wa-scroller[hidden] {
   color: var(--ink);
   text-decoration-line: none;
   transition: color var(--fade);
-}
 
-.site-name:hover {
-  color: var(--accent);
+  &:hover {
+    color: var(--accent);
+  }
 }
 
 /* Free Lunch ships one weight; without this the browser fakes a bold. Weight 800 is for the sans fallback. */
@@ -825,10 +825,10 @@ wa-scroller[hidden] {
   block-size: var(--rest-switch-height);
   border: var(--wa-border-width-s) solid var(--control-edge);
   border-radius: var(--wa-border-radius-m);
-}
 
-.mode-row .page-action:hover {
-  border-color: var(--accent);
+  &:hover {
+    border-color: var(--accent);
+  }
 }
 
 /* The switch is a wa-radio-group of button radios. The group draws the frame; the radios lose their own fill and border. */
@@ -841,6 +841,11 @@ wa-scroller[hidden] {
   border-radius: var(--wa-border-radius-m);
   /* Inner radius is the outer one minus the inset and the 1px border, so the corners stay concentric. */
   --wa-form-control-border-radius: calc(var(--wa-border-radius-m) - var(--switch-inset) - 1px);
+
+  &:has(wa-radio:focus-visible) {
+    outline: var(--wa-focus-ring);
+    outline-offset: var(--wa-focus-ring-offset);
+  }
 }
 
 .mode-switch::part(form-control-input) {
@@ -966,6 +971,12 @@ button.shortcut {
   border: 0;
   background: transparent;
   color: var(--note-ink);
+
+  /* Web Awesome rings the focused radio, which lands on top of the group's frame, so the group wears the ring instead.
+     Focus always sits on the chosen radio, which the hatch already marks. */
+  &:focus-visible {
+    outline: 0;
+  }
 }
 
 .mode-switch wa-radio::part(label) {
@@ -1011,17 +1022,6 @@ button.shortcut {
   .switch-tip {
     display: none;
   }
-}
-
-/* Web Awesome rings the focused radio, which lands on top of the group's frame, so the group wears the ring instead.
-   Focus always sits on the chosen radio, which the hatch already marks. */
-.mode-switch wa-radio:focus-visible {
-  outline: 0;
-}
-
-.mode-switch:has(wa-radio:focus-visible) {
-  outline: var(--wa-focus-ring);
-  outline-offset: var(--wa-focus-ring-offset);
 }
 
 /* One hatched block behind both radios, so the chosen state can slide from one to the other. */
@@ -2110,13 +2110,6 @@ wa-button.special::part(base) {
   text-decoration: none;
 }
 
-/* Until Web Awesome's script arrives a wa-card is an unknown element; this lays its three parts out the same way in the meantime. */
-.recipe-card wa-card:not(:defined) {
-  display: flex;
-  flex-direction: column;
-  gap: var(--wa-space-xs);
-}
-
 .recipe-card wa-card:not(:defined) .card-foot {
   margin-block-start: auto;
   padding-block-start: var(--wa-space-xs);
@@ -2144,6 +2137,13 @@ wa-button.special::part(base) {
   block-size: 100%;
   border: 0;
   border-radius: 0;
+
+  /* Until Web Awesome's script arrives a wa-card is an unknown element; this lays its three parts out the same way in the meantime. */
+  &:not(:defined) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--wa-space-xs);
+  }
 }
 
 .recipe-card wa-card::part(header),
@@ -2227,16 +2227,16 @@ wa-button.special::part(base) {
 /* At this size the site's hover underline lands on the label below, so the number takes the accent instead. */
 .stats dd a {
   text-decoration-line: none;
+
+  &:hover {
+    color: var(--accent);
+  }
 }
 
 /* Holds the final number's width while it counts up from fewer digits, so the labels beside it stay put. */
 .stats wa-number-ticker {
   display: inline-block;
   min-inline-size: calc(var(--digits) * 1ch);
-}
-
-.stats dd a:hover {
-  color: var(--accent);
 }
 
 /* About's sources sit in a side column, too narrow for two columns of rows. */
@@ -2351,13 +2351,13 @@ wa-details {
 
 .step-note > .note-icon {
   margin: 0;
-}
 
-/* The open note's icon takes the fill the recipe's icons get on hover. Both layers follow the title's color, so a hovered note tints whole. */
-.step-note > .note-icon[slot='collapse-icon'] {
-  --primary-color: currentColor;
-  --secondary-color: currentColor;
-  --secondary-opacity: var(--icon-fill);
+  /* The open note's icon takes the fill the recipe's icons get on hover. Both layers follow the title's color, so a hovered note tints whole. */
+  &[slot='collapse-icon'] {
+    --primary-color: currentColor;
+    --secondary-color: currentColor;
+    --secondary-opacity: var(--icon-fill);
+  }
 }
 
 .step-note::part(content) {
@@ -2705,10 +2705,10 @@ wa-popover::part(popup__popup) {
 
 .pick-season {
   position: relative;
-}
 
-.pick-season:empty {
-  display: none;
+  &:empty {
+    display: none;
+  }
 }
 
 /* The dot hangs in the gap before the season. When the season wraps to its own line, the dot lands outside the label and is clipped. */
@@ -2880,10 +2880,6 @@ wa-popover::part(popup__popup) {
   position: relative;
 }
 
-.search-row:focus-visible {
-  border-radius: var(--wa-border-radius-m);
-}
-
 /* The list scrolls, so it would clip a ring drawn outside the row; the ring sits inside, on the highlight's corners. */
 .search-row {
   --wa-focus-ring-offset: calc(-1 * var(--wa-focus-ring-width));
@@ -2894,6 +2890,10 @@ wa-popover::part(popup__popup) {
   padding: var(--wa-space-s);
   color: var(--ink);
   text-decoration: none;
+
+  &:focus-visible {
+    border-radius: var(--wa-border-radius-m);
+  }
 }
 
 /* The icon gets a wider gap than the row's other pieces, so it reads as its own column. */
