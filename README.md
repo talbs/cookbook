@@ -54,7 +54,7 @@ Two things to know on a fresh clone:
 3. `lib/validate-recipe.js` checks the recipe against this site's rules. One bad recipe stops the build with exit code 1 and names the file. [When the build fails](docs/recipe-format.md#when-the-build-fails) lists each message.
 4. `site/_includes/recipe.njk` lays the recipe out as a page at `/recipes/<file name>/`. It also writes [schema.org Recipe](https://schema.org/Recipe) data into the page for search engines.
 5. The templates in `site/pages/` build everything else from the same recipes: the index, the tag pages and the About page. They also write `search.json`, which the search dialog and the 404's Today's Special read.
-6. The build also publishes each recipe's `.cook` file as plain text at `/recipes/<file name>.txt` and writes `/llms.txt`, a list of every recipe for AI agents. `/sitemap.xml` lists every page for search engines, and `/robots.txt` points them to it. On a recipe page, the File link in the footer shows the file.
+6. The build also publishes each recipe's `.cook` file as plain text at `/recipes/<file name>.txt` and writes `/llms.txt`, a list of every recipe for AI agents. `/sitemap.xml` lists every page for search engines, and `/robots.txt` points them to it. `/feed.xml` lists the 20 newest recipes for feed readers, leaving out the ones added on launch day. On a recipe page, the File link in the footer shows the file.
 7. Once the pages are written, `lib/icons.js` writes every icon they use into `/assets/icons.js`, and `lib/webawesome-bundle.js` bundles the Web Awesome components they use into `/assets/webawesome.js` and its stylesheets into `/assets/webawesome.css`. Then `lib/share-card.js` draws each page's link preview image into `/share/`.
 8. `npm run build` then minifies the published `site.css` with [Lightning CSS](https://lightningcss.dev), which drops the comments and halves its download. `npm start` serves the file as written.
 
@@ -77,6 +77,7 @@ site/                 Everything that turns recipes into a website
     llms.11ty.js      /llms.txt, every recipe's file, grouped by course
     sitemap.11ty.js   /sitemap.xml, every page's address for search engines
     robots.11ty.js    /robots.txt, which points crawlers to the sitemap
+    feed.11ty.js      /feed.xml, an Atom feed of the newest recipes
   _includes/          Layouts and partials
     base.njk          The HTML shell, Web Awesome links, font preloads and color scheme
     recipe.njk        The recipe page
