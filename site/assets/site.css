@@ -2767,10 +2767,16 @@ wa-popover::part(popup__popup) {
   display: block;
 }
 
+/* The tap padding makes the row taller, so its margins give that height back. */
 .search-try {
-  margin: var(--wa-space-xs) 0 0;
+  margin: var(--wa-space-2xs) 0 calc(-1 * var(--wa-space-2xs));
   padding-inline: var(--wa-space-s);
   color: var(--note-ink);
+  font-size: var(--wa-font-size-s);
+}
+
+.search-try .link-button {
+  padding-block: var(--wa-space-2xs);
 }
 
 .search-dialog .empty-state {
