@@ -3781,12 +3781,15 @@ wa-popover::part(popup__popup) {
     grid-row: 3;
   }
 
-  /* Above the mode row's paper, which runs the full width. Only as wide as its facts, so it never covers print and share. */
+  /* Above the mode row's paper, which runs the full width. Only as wide as its facts, so it never covers print and share.
+     It clips at its edges, which would cut the Course link's underline and ring, so the facts get room inside it, taken back outside. */
   .facts-scroller {
     position: relative;
     z-index: 3;
     grid-area: 4 / 1;
     justify-self: start;
+    margin-block-end: calc(-1 * var(--wa-space-xs));
+    margin-inline-end: calc(-1 * var(--wa-space-xs));
   }
 
   .facts-scroller,
@@ -3798,6 +3801,8 @@ wa-popover::part(popup__popup) {
 
   .facts {
     flex-wrap: nowrap;
+    padding-block-end: var(--wa-space-xs);
+    padding-inline-end: var(--wa-space-xs);
   }
 
   /* Without a zero content share, WebKit gives the title half the row at 48rem and pushes the switch off the edge.

@@ -120,7 +120,7 @@
           <div><dt>Difficulty</dt><dd>{{ difficulty | capitalize }}</dd></div>
           {%- endif %}
           {%- if course %}
-          <div><dt>Course</dt><dd>{{ course | courseLabel }}</dd></div>
+          <div><dt>Course</dt><dd><a href="/#{{ course }}-heading">{{ course | courseLabel }}</a></dd></div>
           {%- endif %}
           {%- if cuisine %}
           <div class="print-fact"><dt>Cuisine</dt><dd>{{ cuisine }}</dd></div>
