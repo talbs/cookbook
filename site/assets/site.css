@@ -2836,8 +2836,7 @@ wa-popover::part(popup__popup) {
   border-radius: var(--wa-border-radius-m);
 }
 
-/* First baseline keeps the time on the name's line, in one column down the list, when the note drops under the name.
-   The list scrolls, so it would clip a ring drawn outside the row; the ring sits inside, on the highlight's corners. */
+/* The list scrolls, so it would clip a ring drawn outside the row; the ring sits inside, on the highlight's corners. */
 .search-row {
   --wa-focus-ring-offset: calc(-1 * var(--wa-focus-ring-width));
   border-radius: var(--wa-border-radius-m);
@@ -2873,52 +2872,49 @@ wa-popover::part(popup__popup) {
   --secondary-opacity: var(--icon-fill);
 }
 
-/* The space between the name and the note is widened to match the row's other gaps.
-   A space, not a margin, because a space disappears when the note drops to its own line. */
+/* Every row is one line, so names and times each run in a straight column down the list.
+   When a row is too full, the note gives way first, then the name; both end in an ellipsis. */
 .search-label {
+  display: flex;
+  flex: 0 1 auto;
+  gap: var(--wa-space-s);
+  align-items: baseline;
+  min-inline-size: 0;
+}
+
+/* Clip, not hidden, on the name and the note, so each box keeps its text baseline and still lines up with the time. */
+.search-name {
+  flex: none;
+  max-inline-size: 100%;
+  overflow: clip;
+  font-weight: var(--wa-font-weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-why {
   flex: 0 1 auto;
   min-inline-size: 0;
-  word-spacing: var(--wa-space-xs);
-}
-
-.search-name {
-  font-weight: var(--wa-font-weight-semibold);
-  word-spacing: normal;
-}
-
-/* The note stays in one piece: it drops under the name whole when it can't fit beside it, and ends in an ellipsis if it is wider than the row.
-   Clip, not hidden, so the box keeps its text baseline and still lines up with the name and the time. */
-.search-why {
-  display: inline-block;
-  max-inline-size: 100%;
   overflow: clip;
   font-size: var(--note-size);
   color: var(--note-ink);
   text-overflow: ellipsis;
   white-space: nowrap;
-  word-spacing: normal;
 }
 
-/* The dots only take room left over, and draw only when that room fits a few, so a long name never leaves a lone dot. */
+/* The dots keep room for a few even in a full row, so every row has a leader and none ends in a lone dot. */
 .search-dots {
   flex: 1 1 0;
-  min-inline-size: 0;
+  min-inline-size: calc(4 * var(--dot-pitch));
   block-size: var(--band);
-  container-type: inline-size;
 }
 
 .search-dots::before {
-  display: none;
+  display: block;
   block-size: 100%;
   background: var(--divider-ink);
   mask: var(--divider);
   content: '';
-}
-
-@container (min-width: 1.5rem) {
-  .search-dots::before {
-    display: block;
-  }
 }
 
 .search-time {
@@ -2930,8 +2926,8 @@ wa-popover::part(popup__popup) {
   white-space: nowrap;
 }
 
-/* On a narrow sheet the name takes the whole row. The time and why-note flow under it as one line;
-   the note never wraps, so it moves below the time when it doesn't fit whole beside it.
+/* On a narrow sheet the name takes the whole row. The time and why-note share one line under it;
+   the note takes what the time leaves and ends in an ellipsis, so every row is the name plus one line.
    34rem is measured: side by side, a list narrower than that dropped a third of its notes and wrapped names. */
 @container search-results (width < 34rem) {
   .search-row {
@@ -2963,22 +2959,25 @@ wa-popover::part(popup__popup) {
     display: -webkit-box;
     flex-basis: 100%;
     overflow: hidden;
+    white-space: normal;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
   }
 
-  /* The time takes the line's spare room, which pushes a note beside it to the right edge.
-     A note on its own line has no time beside it, so it starts at the left, under the name. */
   .search-time {
-    flex-grow: 1;
     order: 1;
     margin-inline-start: 0;
   }
 
+  /* A basis of zero keeps the note on the time's line; with its own width as the basis it would wrap below instead of shrinking. */
   .search-why {
-    flex: 0 1 auto;
+    flex: 1 1 0;
     order: 2;
-    min-inline-size: 0;
+  }
+
+  /* Beside a time the note sits at the right edge. With no time it starts at the left, under the name. */
+  .search-row:has(.search-time) .search-why {
+    text-align: end;
   }
 
   .search-dots {
