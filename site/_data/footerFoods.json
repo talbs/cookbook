@@ -9,5 +9,5 @@
   {"icon": "cake-slice", "label": "Cake", "tag": "cake"},
   {"icon": "jar", "label": "Pickles", "tag": "pickles"},
   {"icon": "leafy-green", "label": "Salad", "tag": "salad"},
-  {"icon": "bowl-hot", "label": "Pasta", "tag": "pasta"}
+  {"icon": "bowl-food", "label": "Pasta", "tag": "pasta"}
 ]
