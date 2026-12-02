@@ -2,6 +2,7 @@ import { before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import Eleventy from '@11ty/eleventy';
+import { loadRecipe } from '../lib/recipe.js';
 
 let builtPages = [];
 
@@ -46,6 +47,38 @@ test('the home page links to every recipe page', () => {
   for (const page of listRecipePages()) {
     assert.ok(homePage.content.includes(`href="${page.url}"`), `the home page has no link to ${page.url}`);
   }
+});
+
+function listRecipeLinks(page) {
+  const recipeUrls = new Set();
+  for (const match of page.content.matchAll(/href="(\/recipes\/[^/"]+\/)"/g)) recipeUrls.add(match[1]);
+  return [...recipeUrls].sort();
+}
+
+test('About links each source to its page once it has two recipes, and to its only recipe before that', () => {
+  const recipeUrlsBySource = new Map();
+  for (const page of listRecipePages()) {
+    const sourceName = loadRecipe(page.inputPath).source?.name;
+    if (!sourceName) continue;
+    if (!recipeUrlsBySource.has(sourceName)) recipeUrlsBySource.set(sourceName, []);
+    recipeUrlsBySource.get(sourceName).push(page.url);
+  }
+  const aboutPage = builtPages.find(page => page.url === '/about/');
+  const sourcePages = builtPages.filter(page => page.url.startsWith('/sources/'));
+  const sourcePageUrlsByRecipeList = new Map(sourcePages.map(page => [listRecipeLinks(page).join(), page.url]));
+
+  let multiRecipeSourceCount = 0;
+  for (const [sourceName, recipeUrls] of recipeUrlsBySource) {
+    if (recipeUrls.length === 1) {
+      assert.ok(aboutPage.content.includes(`href="${recipeUrls[0]}"`), `About has no link from ${sourceName} to ${recipeUrls[0]}`);
+      continue;
+    }
+    multiRecipeSourceCount += 1;
+    const sourcePageUrl = sourcePageUrlsByRecipeList.get(recipeUrls.toSorted().join());
+    assert.ok(sourcePageUrl, `no source page lists exactly the ${recipeUrls.length} recipes from ${sourceName}`);
+    assert.ok(aboutPage.content.includes(`href="${sourcePageUrl}"`), `About has no link to ${sourcePageUrl}`);
+  }
+  assert.equal(sourcePages.length, multiRecipeSourceCount);
 });
 
 test('every recipe page carries search engine data that parses as a Recipe', () => {

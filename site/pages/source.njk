@@ -1,0 +1,24 @@
+---
+pagination:
+  data: collections.sources
+  size: 1
+  # Not `source`: every recipe page already has a `source` of its own.
+  alias: publication
+  addAllPagesToCollections: true
+permalink: "{{ publication.url }}"
+kicker: Source
+eleventyComputed:
+  title: "{{ publication.name }}"
+  description: >-
+    {{ publication.count }} recipes from {{ publication.name }}
+    {%- if publication.count > 3 %}, including {% else %}: {% endif -%}
+    {%- for recipe in publication.recipes.slice(0, 3) %}{{ recipe.data.title | safe }}{% if not loop.last %}{{ " and " if loop.revindex0 == 1 else ", " }}{% endif %}{% endfor %}.
+---
+{% extends "listing.njk" %}
+{% from "recipe-list.njk" import recipeRows %}
+
+{% block lede %}{{ publication.count }} recipes.{% endblock %}
+
+{% block results %}
+{{ recipeRows(publication.recipes, false) }}
+{% endblock %}
