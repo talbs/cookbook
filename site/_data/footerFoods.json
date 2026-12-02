@@ -4,10 +4,10 @@
   {"icon": "bowl-chopsticks-noodles", "label": "Noodles", "tag": "noodles"},
   {"icon": "pepper-hot", "label": "Hot sauce", "tag": "hot-sauce"},
   {"icon": "cookie", "label": "Cookies", "tag": "cookies"},
-  {"icon": "bread-slice", "label": "Bread", "tag": "bread"},
+  {"icon": "bread-loaf", "label": "Bread", "tag": "bread"},
   {"icon": "pancakes", "label": "Pancakes", "tag": "pancakes"},
-  {"icon": "cake-candles", "label": "Cake", "tag": "cake"},
+  {"icon": "cake-slice", "label": "Cake", "tag": "cake"},
   {"icon": "jar", "label": "Pickles", "tag": "pickles"},
-  {"icon": "salad", "label": "Salad", "tag": "salad"},
+  {"icon": "leafy-green", "label": "Salad", "tag": "salad"},
   {"icon": "bowl-food", "label": "Pasta", "tag": "pasta"}
 ]

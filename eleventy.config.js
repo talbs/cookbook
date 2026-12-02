@@ -45,6 +45,7 @@ const FAMILY_TAG_NAMES = {
 };
 const RECIPE_PATH_PATTERN = /^\.\/recipes\/[^/]+\.cook$/;
 const RECIPE_FILES = 'recipes/*.cook';
+const FOOTER_FOOD_RECIPE_FLOOR = 2;
 
 // A title as words of single letters, so each letter can move on its own without a word ever breaking in two.
 // A hyphen ends a word with no space after it, which lets a long compound still wrap at its hyphen.
@@ -161,6 +162,14 @@ function groupTagsByKind(collections) {
   return groups;
 }
 
+function keepFoodsWithEnoughRecipes(foods, collections) {
+  return foods.filter(food => {
+    if (!food.tag) return true;
+    const recipeCount = collections[food.tag]?.length ?? 0;
+    return recipeCount >= FOOTER_FOOD_RECIPE_FLOOR;
+  });
+}
+
 function findRecipeNamed(recipes, recipeName) {
   return recipes.find(item => item.fileSlug === recipeName);
 }
@@ -224,6 +233,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter('tagsOtherThanFamily', listTagsOtherThanFamily);
   eleventyConfig.addFilter('tagLabel', labelTag);
   eleventyConfig.addFilter('groupTagsByKind', groupTagsByKind);
+  eleventyConfig.addFilter('foodsWithEnoughRecipes', keepFoodsWithEnoughRecipes);
   eleventyConfig.addFilter('recipeNamed', findRecipeNamed);
   eleventyConfig.addFilter('recipesThatUse', listRecipesThatUse);
   const slugify = eleventyConfig.getFilter('slugify');
