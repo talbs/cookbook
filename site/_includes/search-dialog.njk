@@ -1,6 +1,6 @@
 {%- set tagSuggestions -%}
 <wa-random-content class="empty-tags" items="3">
-  {%- for tag in collections | tagNames %}
+  {%- for tag in collections.tagNames %}
   <button type="button" class="link-button" data-search="{{ tag }}">{{ tag | tagLabel }}</button>
   {%- endfor %}
 </wa-random-content>

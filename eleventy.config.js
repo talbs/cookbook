@@ -9,7 +9,7 @@ import { writeWebAwesomeBundle, writeWebAwesomeStylesheet } from './lib/webaweso
 import { CARD_HEIGHT, CARD_WIDTH, describeShareCard, nameShareCard, writeShareCards } from './lib/share-card.js';
 import { withRecipeCount, withoutRecipeCount } from './lib/site-description.js';
 import { showPlainLetters, keepHyphenatedWordsWhole, keepLastWordsTogether, typesetText } from './lib/typeset.js';
-import { COURSES, SEASON_NAMES, labelCourse, listTagNames } from './lib/validate-recipe.js';
+import { COURSES, RESERVED_TAGS, SEASON_NAMES, labelCourse } from './lib/validate-recipe.js';
 import site from './site/_data/site.json' with { type: 'json' };
 
 const COURSE_HEADINGS = {
@@ -126,6 +126,11 @@ function nameTagKind(tag) {
   return 'Dishes';
 }
 
+function listTagNames(recipes) {
+  const tagNames = new Set(recipes.flatMap(recipe => recipe.data.tags ?? []));
+  return [...tagNames].sort();
+}
+
 function groupTagsByKind(collections) {
   const tagsByKind = new Map([
     ['Dishes', []],
@@ -133,7 +138,7 @@ function groupTagsByKind(collections) {
     ['Seasons', []],
     ['Family', []],
   ]);
-  for (const name of listTagNames(collections)) {
+  for (const name of collections.tagNames) {
     const recipes = collections[name];
     const onlyRecipe = recipes.length === 1 ? recipes[0] : null;
     tagsByKind.get(nameTagKind(name)).push({
@@ -203,7 +208,6 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter('longestWordLength', measureLongestWord);
   eleventyConfig.addFilter('relatedTags', listRelatedTags);
   eleventyConfig.addFilter('groupByCourse', groupByCourse);
-  eleventyConfig.addFilter('tagNames', listTagNames);
   eleventyConfig.addFilter('seasonTags', listSeasonTags);
   eleventyConfig.addFilter('familyTags', listFamilyTags);
   eleventyConfig.addFilter('tagsOtherThanFamily', listTagsOtherThanFamily);
@@ -222,6 +226,11 @@ export default function (eleventyConfig) {
   eleventyConfig.addCollection('feedEntries', collectionApi =>
     listFeedEntries(collectionApi.getFilteredByGlob(RECIPE_FILES))
   );
+  eleventyConfig.addCollection('tagNames', collectionApi => listTagNames(collectionApi.getFilteredByGlob(RECIPE_FILES)));
+  // A recipe tag with a collection's name would get the collection instead of its own page, so the validator refuses those names.
+  for (const name of Object.keys(eleventyConfig.getCollections())) {
+    if (!RESERVED_TAGS.includes(name)) throw new Error(`collection "${name}" needs adding to RESERVED_TAGS in lib/validate-recipe.js`);
+  }
 
   // Each page's layout asks for its card's address, which is how the build learns which cards to draw once the pages are written.
   const shareCardsByFileName = new Map();

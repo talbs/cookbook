@@ -1,11 +1,9 @@
 ---
 pagination:
-  data: collections
+  data: collections.tagNames
   size: 1
   alias: tag
   addAllPagesToCollections: true
-  # The same names as RESERVED_TAGS in lib/validate-recipe.js; YAML front matter can't import it.
-  filter: [all, recipes, feedEntries]
 permalink: /tags/{{ tag }}/
 eleventyComputed:
   title: "{{ tag | tagLabel }}"

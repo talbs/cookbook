@@ -48,7 +48,7 @@ description: Who’s cooking, where it came from, and what’s under the hood. (
       {%- endmacro %}
       <dl class="stats wa-cluster wa-gap-2xl">
         <div><dt>Recipes</dt><dd><a href="/">{{ statTicker(recipes.length) }}</a></dd></div>
-        <div><dt>Tags</dt><dd><a href="/tags/">{{ statTicker((collections | tagNames).length) }}</a></dd></div>
+        <div><dt>Tags</dt><dd><a href="/tags/">{{ statTicker(collections.tagNames.length) }}</a></dd></div>
         <div><dt>Sources</dt><dd><a href="#sources-heading">{{ statTicker(sources.length) }}</a></dd></div>
       </dl>
     </section>
