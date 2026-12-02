@@ -12,6 +12,8 @@ import { showPlainLetters, keepHyphenatedWordsWhole, keepLastWordsTogether, type
 import { COURSES, RESERVED_TAGS, SEASON_NAMES, labelCourse } from './lib/validate-recipe.js';
 import site from './site/_data/site.json' with { type: 'json' };
 
+if (existsSync('.env')) process.loadEnvFile();
+
 const COURSE_HEADINGS = {
   main: 'Mains',
   side: 'Sides',
