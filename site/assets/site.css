@@ -2264,9 +2264,31 @@ wa-button.special::part(base) {
   column-count: 1;
 }
 
-/* Each entry is a title and its description, so entries sit a group apart rather than a head apart. */
+/* Each entry is a title and its description, so entries sit further apart than a head. A step under a group, because the list runs long. */
 .day-entries {
-  gap: var(--gap-group);
+  gap: var(--wa-space-l);
+}
+
+/* The days close up by the same step as their entries. */
+.side-at-end > .about-prose {
+  gap: var(--wa-space-3xl);
+}
+
+/* The feed address is the one thing to act on here, so it sits on the no-results panel's quiet hatch. */
+.feed-box {
+  position: relative;
+  isolation: isolate;
+  padding: var(--wa-space-l);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: var(--wa-border-radius-l);
+    background: var(--hatch);
+    opacity: 0.35;
+  }
 }
 
 .day-entries dd {
@@ -3996,6 +4018,17 @@ wa-copy-button::part(button) {
 
   .about-data {
     grid-area: 1 / 1;
+  }
+
+  /* What's New has one short box for its side column, so the entries take the title's edge and the box follows them down the right. */
+  .about-body.side-at-end {
+    grid-template-columns: minmax(0, 1fr) var(--side-column);
+  }
+
+  .side-at-end > .about-data {
+    grid-area: 1 / 2;
+    position: sticky;
+    inset-block-start: var(--wa-space-l);
   }
 
   /* Other listings split their rows down the middle, so the lede starts there. About has no middle column, so its lede starts on the prose's edge. */
