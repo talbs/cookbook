@@ -126,6 +126,16 @@ function nameTagKind(tag) {
   return 'Dishes';
 }
 
+function describeListing(name, recipes, listingUrl) {
+  const onlyRecipe = recipes.length === 1 ? recipes[0] : null;
+  return {
+    name,
+    count: recipes.length,
+    url: onlyRecipe ? onlyRecipe.url : listingUrl,
+    onlyRecipeTitle: onlyRecipe ? onlyRecipe.data.title : null,
+  };
+}
+
 function groupTagsByKind(collections) {
   const tagsByKind = new Map([
     ['Dishes', []],
@@ -134,14 +144,7 @@ function groupTagsByKind(collections) {
     ['Family', []],
   ]);
   for (const name of listTagNames(collections)) {
-    const recipes = collections[name];
-    const onlyRecipe = recipes.length === 1 ? recipes[0] : null;
-    tagsByKind.get(nameTagKind(name)).push({
-      name,
-      count: recipes.length,
-      url: onlyRecipe ? onlyRecipe.url : `/tags/${name}/`,
-      onlyRecipeTitle: onlyRecipe ? onlyRecipe.data.title : null,
-    });
+    tagsByKind.get(nameTagKind(name)).push(describeListing(name, collections[name], `/tags/${name}/`));
   }
 
   const groups = [];
@@ -155,13 +158,19 @@ function findRecipeNamed(recipes, recipeName) {
   return recipes.find(item => item.fileSlug === recipeName);
 }
 
-function countRecipeSources(recipes) {
-  const countsByName = new Map();
+function groupRecipesBySource(recipes, slugify) {
+  const recipesByName = new Map();
   for (const item of recipes) {
     const name = item.data.source?.name;
-    if (name) countsByName.set(name, (countsByName.get(name) ?? 0) + 1);
+    if (!name) continue;
+    if (!recipesByName.has(name)) recipesByName.set(name, []);
+    recipesByName.get(name).push(item);
   }
-  return listMostCountedFirst(countsByName).map(([name, count]) => ({ name, count }));
+  const countsByName = new Map([...recipesByName].map(([name, sourceRecipes]) => [name, sourceRecipes.length]));
+  return listMostCountedFirst(countsByName).map(([name]) => {
+    const sourceRecipes = recipesByName.get(name);
+    return { ...describeListing(name, sourceRecipes, `/sources/${slugify(name)}/`), recipes: sourceRecipes };
+  });
 }
 
 function listRecipesThatUse(recipes, recipeName) {
@@ -211,7 +220,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter('groupTagsByKind', groupTagsByKind);
   eleventyConfig.addFilter('recipeNamed', findRecipeNamed);
   eleventyConfig.addFilter('recipesThatUse', listRecipesThatUse);
-  eleventyConfig.addFilter('recipeSources', countRecipeSources);
+  const slugify = eleventyConfig.getFilter('slugify');
+  eleventyConfig.addFilter('recipeSources', recipes => groupRecipesBySource(recipes, slugify));
   eleventyConfig.addFilter('withRecipeCount', withRecipeCount);
   eleventyConfig.addFilter('withoutRecipeCount', withoutRecipeCount);
   eleventyConfig.addFilter('dayName', nameDay);
@@ -221,6 +231,9 @@ export default function (eleventyConfig) {
   );
   eleventyConfig.addCollection('feedEntries', collectionApi =>
     listFeedEntries(collectionApi.getFilteredByGlob(RECIPE_FILES))
+  );
+  eleventyConfig.addCollection('sources', collectionApi =>
+    groupRecipesBySource(sortByTitle(collectionApi.getFilteredByGlob(RECIPE_FILES)), slugify).filter(source => source.count > 1)
   );
 
   // Each page's layout asks for its card's address, which is how the build learns which cards to draw once the pages are written.
