@@ -3716,6 +3716,10 @@ wa-copy-button::part(button) {
     transition-delay: 150ms;
   }
 
+  .checklist wa-checkbox:state(checked) .amount {
+    transition: font-weight 0s 150ms;
+  }
+
   /* Only after a tap, so ticks restored on page load don't all pop at once. */
   .checklist :is(.box-unchecked, .box-checked),
   .timer-square {
