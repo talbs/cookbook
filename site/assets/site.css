@@ -1259,7 +1259,7 @@ wa-checkbox:not(:state(checked)) .box-checked {
 
 /* A color fade moves nothing, so it stays under reduced motion. */
 wa-checkbox.is-touched:state(checked) .box-checked {
-  animation: tick-flash 900ms ease-out;
+  animation: tick-flash 450ms ease-out;
 }
 
 /* The dots run across the row's first line, behind the text (see the leader rule below), so the name and note sit above them. */
@@ -3699,12 +3699,21 @@ wa-copy-button::part(button) {
     animation-delay: 90ms;
   }
 
+  /* A ticked row waits for the tick's flash before it dims; unticking brings it back at once. */
   .checklist li {
     transition: opacity var(--wa-transition-slow) var(--wa-transition-easing);
+
+    &:has(wa-checkbox:state(checked)) {
+      transition-delay: 150ms;
+    }
   }
 
   .checklist .ingredient::after {
     transition: opacity var(--wa-transition-slow) var(--wa-transition-easing);
+  }
+
+  .checklist wa-checkbox:state(checked) .ingredient::after {
+    transition-delay: 150ms;
   }
 
   /* Only after a tap, so ticks restored on page load don't all pop at once. */
@@ -3718,15 +3727,38 @@ wa-copy-button::part(button) {
     scale: 0.8;
   }
 
+  /* On touch the tick's own squish is the only shrink, so a held press doesn't shrink twice. */
+  .checklist wa-checkbox:active :is(.box-unchecked, .box-checked) {
+    @media (pointer: coarse) {
+      scale: none;
+    }
+  }
+
+  /* A quick tap lifts before a press reaches 0.8, so on touch the box squishes itself first. */
   wa-checkbox.is-touched:state(checked) .box-checked {
     animation:
       spring-from-press var(--settle) var(--ease-spring),
-      tick-flash 900ms ease-out;
+      tick-flash 450ms ease-out;
+
+    @media (pointer: coarse) {
+      animation:
+        press-squish var(--press) ease-out,
+        spring-from-press var(--settle) var(--ease-spring) var(--press),
+        tick-flash 450ms ease-out;
+    }
   }
 
   wa-checkbox.is-touched:not(:state(checked)) .box-unchecked,
   .timer-square.is-springing {
     animation: spring-from-press var(--settle) var(--ease-spring);
+  }
+
+  wa-checkbox.is-touched:not(:state(checked)) .box-unchecked {
+    @media (pointer: coarse) {
+      animation:
+        press-squish var(--press) ease-out,
+        spring-from-press var(--settle) var(--ease-spring) var(--press);
+    }
   }
 
   /* Otherwise the focus ring's animation would replace the spring on a keyboard press. */
@@ -3806,11 +3838,18 @@ wa-copy-button::part(button) {
   }
 }
 
+@keyframes press-squish {
+  to {
+    scale: 0.8;
+  }
+}
+
 @keyframes tick-flash {
   0%,
   30% {
     --secondary-color: var(--accent);
     --secondary-opacity: 0.55;
+    color: var(--accent);
   }
 }
 
