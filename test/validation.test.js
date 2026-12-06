@@ -54,6 +54,10 @@ const malformedRecipes = [
   ['two-updates-same-day.cook', /two updates on 2026-11-25/],
   ['untitled-note.cook', /note "Soft butter means it dents when pressed\." needs a title and a body/],
   ['untitled-note-beside-titled.cook', /note "Soft butter dents when pressed\. Cold butter cracks\." needs a title and a body/],
+  ['unknown-diet.cook', /diet "gluten-free" must be vegetarian or vegan/],
+  ['both-diets.cook', /diet lists vegetarian and vegan: write diet: vegan \(vegan already counts as vegetarian\)/],
+  ['diet-as-tag.cook', /tag "veggie" is a diet, not a tag: write diet: vegetarian/],
+  ['vegan-links-unlabeled.cook', /diet is vegan, but linked recipe "good" isn't vegan/],
 ];
 
 test('a malformed recipe fails to load and names its file', () => {

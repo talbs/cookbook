@@ -122,6 +122,9 @@
           {%- if course %}
           <div><dt>Course</dt><dd><a href="/#{{ course }}-heading">{{ course | courseLabel }}</a></dd></div>
           {%- endif %}
+          {%- if diets.length %}
+          <div><dt>Diet</dt><dd><a href="/diets/{{ diets[0] }}/">{{ diets[0] | dietLabel }}</a></dd></div>
+          {%- endif %}
           {%- if cuisine %}
           <div class="print-fact"><dt>Cuisine</dt><dd>{{ cuisine }}</dd></div>
           {%- endif %}

@@ -37,6 +37,20 @@ A good one: `Instant ramen baked on a sheet pan until crisp, with hoisin-maple g
 - Tag a season only when the dish belongs to one. No season tag means any time.
 - `year-round` isn't a tag. The build stops on it.
 
+## Diet
+
+- A label describes the recipe as written. Not the version you'd make with a swap.
+- Vegetarian means no meat, poultry, fish or gelatin, and no broth or fat made from them. Vegan means vegetarian with no dairy, eggs or honey too.
+- Cheese rennet isn't checked. Neither is how sugar, wine or beer is made.
+- Every marked ingredient counts, optional (`@?`) or not.
+- Food a step tells you to put in or on the dish counts, marked or not ("top with whipped cream").
+- The named ingredient decides. `@honey{}(or agave nectar)` is honey, so the recipe is vegetarian.
+- Notes don't count, either way. A note that says how to make it vegan doesn't make it vegan.
+- A recipe that uses another recipe takes on its ingredients. The build stops when they don't fit the label.
+- Write the narrowest label that's true. `diet: vegan` already counts as vegetarian.
+- Leave it off when the answer depends on which brand you buy (frozen dumplings, cake mix, croutons).
+- These often hide meat or fish: Worcestershire, fish sauce, oyster sauce, gelatin, store-bought curry roux, broth.
+
 ## Credit
 
 - `author` is who created the recipe. `source.author` is who wrote the article or book.

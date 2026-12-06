@@ -19,6 +19,7 @@ The file name is the page's address (`recipes/pot-roast.cook` becomes `/recipes/
 - [ ] The title is the dish's name. ([Titles](docs/style-guide.md#titles))
 - [ ] The description is one sentence with one hook. ([Descriptions](docs/style-guide.md#descriptions))
 - [ ] Every tag is one of the allowed kinds, or there are none. ([Tags](docs/style-guide.md#tags), [Seasons](docs/style-guide.md#seasons))
+- [ ] If there's a diet, the recipe fits it as written. ([Diet](docs/style-guide.md#diet))
 - [ ] The credit is right, and an adapted recipe says what changed. ([Credit](docs/style-guide.md#credit))
 - [ ] Times, servings and yield come from the source or the steps. ([Facts](docs/style-guide.md#facts))
 - [ ] Repeated ingredients use `@&`, and every timer has a name. ([Marks](docs/recipe-format.md#marks))

@@ -5,6 +5,7 @@ import { writeIconBundle } from './lib/icons.js';
 import { minutesToIsoDuration } from './lib/json-ld.js';
 import { listFeedEntries, nameDay } from './lib/feed.js';
 import { loadRecipe } from './lib/recipe.js';
+import { DIET_NAMES, labelDiet } from './lib/diets.js';
 import { writeWebAwesomeBundle, writeWebAwesomeStylesheet } from './lib/webawesome-bundle.js';
 import { CARD_HEIGHT, CARD_WIDTH, describeShareCard, nameShareCard, writeShareCards } from './lib/share-card.js';
 import { withRecipeCount, withoutRecipeCount } from './lib/site-description.js';
@@ -144,8 +145,20 @@ function describeListing(name, recipes, listingUrl) {
   };
 }
 
+function listDiets(recipes) {
+  const diets = [];
+  for (const name of DIET_NAMES) {
+    const dietRecipes = sortByTitle(recipes.filter(item => item.data.diets.includes(name)));
+    if (dietRecipes.length === 0) continue;
+    const veganCount = dietRecipes.filter(item => item.data.diets.includes('vegan')).length;
+    diets.push({ name, label: labelDiet(name), url: `/diets/${name}/`, recipes: dietRecipes, veganCount });
+  }
+  return diets;
+}
+
 function groupTagsByKind(collections) {
   const tagsByKind = new Map([
+    ['Diets', collections.diets.map(diet => describeListing(diet.name, diet.recipes, diet.url))],
     ['Dishes', []],
     ['Methods', []],
     ['Seasons', []],
@@ -219,6 +232,7 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addFilter('isoDuration', minutes => minutesToIsoDuration(minutes));
   eleventyConfig.addFilter('courseLabel', labelCourse);
+  eleventyConfig.addFilter('dietLabel', labelDiet);
   eleventyConfig.addFilter('typeset', text => typesetText(text));
   eleventyConfig.addFilter('keepLastWordsTogether', html => keepLastWordsTogether(html));
   eleventyConfig.addFilter('keepHyphenatedWordsWhole', html => keepHyphenatedWordsWhole(html));
@@ -251,6 +265,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addCollection('sources', collectionApi =>
     groupRecipesBySource(sortByTitle(collectionApi.getFilteredByGlob(RECIPE_FILES)), slugify).filter(source => source.count > 1)
   );
+  eleventyConfig.addCollection('diets', collectionApi => listDiets(collectionApi.getFilteredByGlob(RECIPE_FILES)));
   eleventyConfig.addCollection('tagNames', collectionApi => listTagNames(collectionApi.getFilteredByGlob(RECIPE_FILES)));
   // A recipe tag with a collection's name would get the collection instead of its own page, so the validator refuses those names.
   for (const name of Object.keys(eleventyConfig.getCollections())) {

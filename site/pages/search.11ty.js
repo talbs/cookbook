@@ -30,6 +30,7 @@ export function render({ collections }) {
     source: describeSource(item.data.source),
     authors: listAuthors(item.data),
     cuisine: item.data.cuisine ?? null,
+    diets: item.data.diets,
   }));
   return JSON.stringify(entries);
 }
