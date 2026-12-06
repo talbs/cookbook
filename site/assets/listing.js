@@ -119,7 +119,7 @@ if (quickToggle) {
     return pick && { ...pick, now };
   }
 
-  // Season names are tag slugs, so "early-summer" has to become "Early Summer".
+  // Season names are tag slugs, so "summer" has to become "Summer".
   function writeInTitleCase(slug) {
     const words = [];
     for (const word of slug.split('-')) words.push(word[0].toUpperCase() + word.slice(1));

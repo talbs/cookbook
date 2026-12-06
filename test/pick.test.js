@@ -7,7 +7,7 @@ const eggs = { url: '/eggs/', title: 'Eggs', course: 'breakfast', seasons: [] };
 const coffee = { url: '/coffee/', title: 'Coffee', course: 'drink', seasons: [] };
 const stew = { url: '/stew/', title: 'Stew', course: 'main', seasons: ['fall'] };
 const tacos = { url: '/tacos/', title: 'Tacos', course: 'main', seasons: [] };
-const slaw = { url: '/slaw/', title: 'Slaw', course: 'side', seasons: ['midsummer'] };
+const slaw = { url: '/slaw/', title: 'Slaw', course: 'side', seasons: ['summer'] };
 const pie = { url: '/pie/', title: 'Pie', course: 'dessert', seasons: [] };
 const pickles = { url: '/pickles/', title: 'Pickles', course: 'condiment', seasons: ['fall'] };
 const entries = [eggs, coffee, stew, tacos, slaw, pie, pickles];
@@ -21,8 +21,8 @@ test('the pick follows the hour and the date', () => {
   ];
   for (const [hour, word] of bands) assert.equal(readDaypart(hour).word, word, `hour ${hour}`);
 
-  const seasons = ['winter', 'winter', 'spring', 'spring', 'spring', 'early-summer',
-    'midsummer', 'late-summer', 'fall', 'fall', 'fall', 'winter'];
+  const seasons = ['winter', 'winter', 'spring', 'spring', 'spring', 'summer',
+    'summer', 'summer', 'fall', 'fall', 'fall', 'winter'];
   seasons.forEach((season, monthIndex) => {
     assert.equal(readSeason(monthIndex), season, `month ${monthIndex}`);
     assert.ok(SEASON_NAMES.includes(season), `${season} is a season the recipes can be tagged with`);
@@ -46,7 +46,7 @@ test('the pick follows the hour and the date', () => {
     assert.equal(urlAt(day, 18), '/stew/');
     assert.equal(choosePick({ entries, date: at(day, 18) }).isInSeason, true);
   }
-  assert.equal(urlAt(1, 13, 6), '/slaw/');                                  // July is midsummer
+  assert.equal(urlAt(1, 13, 6), '/slaw/');                                  // July is summer
   // A fall condiment never wins: its course fits no period.
   assert.notEqual(urlAt(23, 13), '/pickles/');
   // Nothing to recommend.

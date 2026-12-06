@@ -167,6 +167,8 @@ function groupTagsByKind(collections) {
   for (const name of collections.tagNames) {
     tagsByKind.get(nameTagKind(name)).push(describeListing(name, collections[name], `/tags/${name}/`));
   }
+  // SEASON_NAMES is written in calendar order, so its positions put the seasons in that order too.
+  tagsByKind.get('Seasons').sort((first, second) => SEASON_NAMES.indexOf(first.name) - SEASON_NAMES.indexOf(second.name));
 
   const groups = [];
   for (const [heading, tags] of tagsByKind) {
