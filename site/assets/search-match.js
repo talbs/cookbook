@@ -3,13 +3,23 @@ export function simplify(text) {
   return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 }
 
+// Browser scripts can't import from lib/, so the words people type for each diet live here.
+const DIET_SEARCH_WORDS = { vegan: ['vegan', 'plant-based'], vegetarian: ['vegetarian', 'veggie', 'meatless'] };
+
+// Whole words only. As fragments they would take over other searches: "egg" is inside veggie, "meat" inside meatless.
+function findDietNamedBy(entry, term) {
+  return entry.diets.find(diet => (DIET_SEARCH_WORDS[diet] ?? []).some(word => word.split('-').includes(term)));
+}
+
 export function prepareEntries(entries) {
   const prepared = [];
   for (const entry of entries) {
+    const diets = entry.diets ?? [];
     const sourceWords = entry.source ? [entry.source.name, entry.source.book ?? ''] : [];
     const words = [entry.title, entry.description, entry.course ?? '', ...entry.tags, ...entry.ingredients, ...sourceWords, ...entry.authors, entry.cuisine ?? ''];
     prepared.push({
       ...entry,
+      diets,
       simpleTitle: simplify(entry.title),
       simpleIngredients: entry.ingredients.map(simplify),
       simpleTags: entry.tags.map(simplify),
@@ -29,6 +39,8 @@ function splitIntoTerms(query) {
 function explainMatch(entry, terms) {
   for (const term of terms) {
     if (entry.simpleTitle.includes(term)) continue;
+    const namedDiet = findDietNamedBy(entry, term);
+    if (namedDiet) return `is ${namedDiet}`;
     const ingredientIndex = entry.simpleIngredients.findIndex(name => name.includes(term));
     if (ingredientIndex !== -1) return `has ${entry.ingredients[ingredientIndex]}`;
     const tagIndex = entry.simpleTags.findIndex(name => name.includes(term));
@@ -48,7 +60,7 @@ export function findMatches(prepared, query) {
   const titleMatches = [];
   const otherMatches = [];
   for (const entry of prepared) {
-    if (!terms.every(term => entry.searchText.includes(term))) continue;
+    if (!terms.every(term => entry.searchText.includes(term) || findDietNamedBy(entry, term))) continue;
     const isTitleMatch = terms.every(term => entry.simpleTitle.includes(term));
     if (isTitleMatch) titleMatches.push({ entry, reason: '' });
     else otherMatches.push({ entry, reason: explainMatch(entry, terms) });

@@ -1,0 +1,35 @@
+---
+pagination:
+  data: collections.diets
+  size: 1
+  alias: diet
+  addAllPagesToCollections: true
+permalink: /diets/{{ diet.name }}/
+eleventyComputed:
+  title: "{{ diet.label }}"
+  description: >-
+    {{ diet.recipes.length }} {{ diet.name }} {{ "recipe" if diet.recipes.length == 1 else "recipes" }}
+    {%- if diet.recipes.length > 3 %}, including {% else %}: {% endif -%}
+    {%- for recipe in diet.recipes.slice(0, 3) %}{{ recipe.data.title | safe }}{% if not loop.last %}{{ " and " if loop.revindex0 == 1 else ", " }}{% endif %}{% endfor %}.
+---
+{% extends "listing.njk" %}
+{% from "recipe-list.njk" import recipeRows %}
+
+{% block lede %}
+{%- set count = diet.recipes.length %}
+{%- if diet.name == "vegan" -%}
+{{ count }} {{ "recipe" if count == 1 else "recipes" }} with no meat, fish, dairy, eggs or honey, as written, optional ingredients and all.
+{%- else -%}
+{{ count }} {{ "recipe" if count == 1 else "recipes" }} with no meat or fish, as written, optional ingredients and all.
+{%- if diet.veganCount %} The <a href="/diets/vegan/">{{ diet.veganCount }} vegan {{ "one" if diet.veganCount == 1 else "ones" }}</a> {{ "is" if diet.veganCount == 1 else "are" }} here too.{% endif %}
+{%- endif %}
+{%- endblock %}
+
+{% block results %}
+{%- for group in diet.recipes | groupByCourse %}
+<section class="tag-group wa-stack" aria-labelledby="{{ group.course }}-heading">
+  <h2 class="section-head" id="{{ group.course }}-heading">{{ group.heading }}</h2>
+  {{ recipeRows(group.recipes, false) }}
+</section>
+{%- endfor %}
+{% endblock %}

@@ -4,8 +4,8 @@ import { findMatches, prepareEntries } from '../site/assets/search-match.js';
 
 const entries = prepareEntries([
   { url: '/sauce/', title: 'Peruvian Green Sauce', description: 'Bright.', tags: ['condiments'], course: 'condiment', ingredients: ['jalapeños', 'cilantro'], source: { name: 'Skinnytaste', book: null }, authors: ['Gina Homolka'], cuisine: 'Peruvian' },
-  { url: '/pickles/', title: 'Pickled Jalapeños', description: 'Quick.', tags: ['pickles'], course: 'condiment', ingredients: ['jalapeño peppers'], source: null, authors: [], cuisine: null },
-  { url: '/tacos/', title: 'Cauliflower Tacos', description: 'Crisp.', tags: ['air-fryer'], course: 'main', ingredients: ['cauliflower'], source: { name: 'Fryer Press', book: 'Taco Nights' }, authors: [], cuisine: 'Mexican' },
+  { url: '/pickles/', title: 'Pickled Jalapeños', description: 'Quick.', tags: ['pickles'], course: 'condiment', ingredients: ['jalapeño peppers'], source: null, authors: [], cuisine: null, diets: ['vegan', 'vegetarian'] },
+  { url: '/tacos/', title: 'Cauliflower Tacos', description: 'Crisp.', tags: ['air-fryer'], course: 'main', ingredients: ['cauliflower'], source: { name: 'Fryer Press', book: 'Taco Nights' }, authors: [], cuisine: 'Mexican', diets: ['vegetarian'] },
   { url: '/ziti/', title: 'Baked Ziti', description: 'Cheesy weeknight pasta.', tags: [], course: 'main', ingredients: ['ziti'], source: { name: 'NYT Cooking', book: null }, authors: ['Sohla El-Waylly'], cuisine: 'Italian' },
 ]);
 
@@ -23,6 +23,16 @@ test('findMatches orders and explains matches', () => {
     { query: 'sohla', urls: ['/ziti/'], reasons: ['by Sohla El-Waylly'] },
     { query: 'italian', urls: ['/ziti/'], reasons: ['is Italian'] },
     { query: 'fryer', urls: ['/tacos/'], reasons: ['tagged air fryer'] },
+    { query: 'vegetarian', urls: ['/pickles/', '/tacos/'], reasons: ['is vegetarian', 'is vegetarian'] },
+    { query: 'vegan', urls: ['/pickles/'], reasons: ['is vegan'] },
+    { query: 'veggie', urls: ['/pickles/', '/tacos/'], reasons: ['is vegetarian', 'is vegetarian'] },
+    { query: 'meatless', urls: ['/pickles/', '/tacos/'], reasons: ['is vegetarian', 'is vegetarian'] },
+    { query: 'plant based', urls: ['/pickles/'], reasons: ['is vegan'] },
+    { query: 'vegan pickled', urls: ['/pickles/'], reasons: ['is vegan'] },
+    { query: 'vegan ziti', urls: [], reasons: [] },
+    { query: 'egg', urls: [], reasons: [] },
+    { query: 'meat', urls: [], reasons: [] },
+    { query: 'vege', urls: [], reasons: [] },
   ];
   for (const { query, urls, reasons } of rows) {
     const matches = findMatches(entries, query);

@@ -106,7 +106,7 @@ test("every search.json entry has the documented shape", () => {
   assert.equal(entries.length, listRecipePages().length);
 
   for (const entry of entries) {
-    assert.deepEqual(Object.keys(entry), ["url", "title", "description", "tags", "seasons", "course", "ingredients", "time", "icon", "source", "authors", "cuisine"]);
+    assert.deepEqual(Object.keys(entry), ["url", "title", "description", "tags", "seasons", "course", "ingredients", "time", "icon", "source", "authors", "cuisine", "diets"]);
     assert.ok(entry.url.startsWith("/recipes/"), entry.url);
     assert.ok(isNonEmptyString(entry.title), entry.url);
     assert.ok(isNonEmptyString(entry.description), entry.url);
@@ -120,6 +120,7 @@ test("every search.json entry has the documented shape", () => {
     assert.ok(entry.source === null || (isNonEmptyString(entry.source.name) && (isNonEmptyString(entry.source.book) || entry.source.book === null)), entry.url);
     assert.ok(Array.isArray(entry.authors) && entry.authors.every(isNonEmptyString), entry.url);
     assert.ok(isNonEmptyString(entry.cuisine) || entry.cuisine === null, entry.url);
+    assert.ok(Array.isArray(entry.diets) && entry.diets.every((diet) => ["vegetarian", "vegan"].includes(diet)), entry.url);
   }
 });
 
