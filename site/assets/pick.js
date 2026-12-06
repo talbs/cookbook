@@ -1,6 +1,6 @@
 const SEASON_BY_MONTH = [
-  'winter', 'winter', 'spring', 'spring', 'spring', 'early-summer',
-  'midsummer', 'late-summer', 'fall', 'fall', 'fall', 'winter',
+  'winter', 'winter', 'spring', 'spring', 'spring', 'summer',
+  'summer', 'summer', 'fall', 'fall', 'fall', 'winter',
 ];
 
 export function readDaypart(hour) {
