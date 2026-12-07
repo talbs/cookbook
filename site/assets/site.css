@@ -540,6 +540,8 @@ wa-scroller[hidden] {
   font-weight: 800;
   font-synthesis: none;
   text-transform: uppercase;
+  /* Free Lunch kerns its diagonal pairs (TA, AV) far tighter than it spaces straight ones (RI, AN). Tracking narrows that difference. */
+  letter-spacing: 0.02em;
 }
 
 .recipe-head h1,
