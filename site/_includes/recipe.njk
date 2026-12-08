@@ -337,10 +337,10 @@
       {%- if otherTags.length %}
       <div><dt>Tags</dt><dd class="wa-cluster wa-gap-s">{% for tag in otherTags %}{{ tagName(tag) }}{% endfor %}</dd></div>
       {%- endif %}
-      {%- if usedIn.length %}
-      <div class="wa-span-grid">{{ usedInLine | safe }}</div>
-      {%- endif %}
       <div class="wa-span-grid"><dt>File</dt><dd><a class="file-link" href="/recipes/{{ page.fileSlug }}.txt">{{ page.fileSlug }}.cook</a></dd></div>
+      {%- if usedIn.length %}
+      <div class="used-in wa-span-grid">{{ usedInLine | safe }}</div>
+      {%- endif %}
     </dl>
   </footer>
   <p class="timer-status wa-visually-hidden" role="status"></p>
