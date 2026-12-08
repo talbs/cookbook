@@ -1,6 +1,7 @@
 import { existsSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { transform } from 'lightningcss';
+import { stampAssetVersions } from './lib/asset-version.js';
 import { writeIconBundle } from './lib/icons.js';
 import { minutesToIsoDuration } from './lib/json-ld.js';
 import { listFeedEntries, nameDay } from './lib/feed.js';
@@ -289,8 +290,9 @@ export default function (eleventyConfig) {
     const isWritingFiles = outputMode === 'fs';
     if (isWritingFiles) {
       const pages = results.filter(result => result.outputPath?.endsWith('.html'));
-      await writeIconBundle(pages, directories.output);
-      await writeWebAwesomeBundle(pages, directories.output);
+      const iconsVersion = await writeIconBundle(pages, directories.output);
+      const webAwesomeVersion = await writeWebAwesomeBundle(pages, directories.output);
+      await stampAssetVersions(pages, { '/assets/icons.js': iconsVersion, '/assets/webawesome.js': webAwesomeVersion });
       await writeWebAwesomeStylesheet(directories.output);
       await writeShareCards(shareCardsByFileName, `${directories.output}share`);
     }

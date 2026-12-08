@@ -1,7 +1,10 @@
 import { before, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import Eleventy from '@11ty/eleventy';
+import { hashAssetVersion, stampAssetVersions } from '../lib/asset-version.js';
 import { loadRecipe } from '../lib/recipe.js';
 
 let builtPages = [];
@@ -250,4 +253,37 @@ test("the site description's recipe count marker never reaches a built page unfi
   for (const page of builtPages) {
     assert.ok(!unfilledMarker.test(page.content), `${page.url} still has {count} in it`);
   }
+});
+
+test("a stamped page names icons.js and webawesome.js by their content's hash, so a changed file gets a new address", async () => {
+  const homePage = builtPages.find(page => page.url === '/');
+  const stampedFolder = mkdtempSync(join(tmpdir(), 'cookbook-stamp-'));
+  const rows = [
+    { iconsFile: 'export default {"solid/crab":"<svg/>"};', webAwesomeFile: 'import icons from "/assets/icons.js";' },
+    { iconsFile: 'export default {"solid/crab":"<svg/>","solid/fish":"<svg/>"};', webAwesomeFile: 'import icons from "/assets/icons.js";customElements;' },
+  ];
+  const iconsAddresses = new Set();
+  const webAwesomeAddresses = new Set();
+  for (const [index, { iconsFile, webAwesomeFile }] of rows.entries()) {
+    const outputPath = join(stampedFolder, `${index}.html`);
+    writeFileSync(outputPath, homePage.content);
+    const iconsVersion = hashAssetVersion(iconsFile);
+    const webAwesomeVersion = hashAssetVersion(webAwesomeFile);
+    await stampAssetVersions([{ outputPath, content: homePage.content }], {
+      '/assets/icons.js': iconsVersion,
+      '/assets/webawesome.js': webAwesomeVersion,
+    });
+    const stampedPage = readFileSync(outputPath, 'utf8');
+    const importMap = JSON.parse(stampedPage.match(/<script type="importmap">([\s\S]*?)<\/script>/)[1]).imports;
+    const scriptSource = stampedPage.match(/<script type="module" src="([^"]*)"/)[1];
+    const preloadAddress = stampedPage.match(/<link rel="modulepreload" href="([^"]*)"/)[1];
+    assert.equal(importMap['/assets/icons.js'], `/assets/icons.js?v=${iconsVersion}`);
+    assert.equal(preloadAddress, importMap['/assets/icons.js']);
+    assert.equal(importMap.webawesome, `/assets/webawesome.js?v=${webAwesomeVersion}`);
+    assert.equal(scriptSource, importMap.webawesome);
+    iconsAddresses.add(importMap['/assets/icons.js']);
+    webAwesomeAddresses.add(importMap.webawesome);
+  }
+  assert.equal(iconsAddresses.size, rows.length);
+  assert.equal(webAwesomeAddresses.size, rows.length);
 });
