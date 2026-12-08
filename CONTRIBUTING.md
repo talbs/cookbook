@@ -6,9 +6,10 @@ Every recipe here was cooked in our kitchen first. Each one keeps its credit and
 
 1. Make a file at `recipes/<slug>.cook`.
 2. Write it. The [recipe format](docs/recipe-format.md) covers what the build checks. The [style guide](docs/style-guide.md) covers how recipes are written here.
-3. Run `npm start` and look at the page.
-4. Run `npm test`. It has to pass.
-5. Open a pull request.
+3. Read it beside the recipe most like it, and match how that one is written. ([Copy rules](docs/style-guide.md#copy-rules))
+4. Run `npm start` and look at the page.
+5. Run `npm test`. It has to pass.
+6. Open a pull request.
 
 ## The file name
 
@@ -27,4 +28,5 @@ The file name is the page's address (`recipes/pot-roast.cook` becomes `/recipes/
 - [ ] `added` is the day you added the recipe, as `YYYY-MM-DD`. ([Front matter keys](docs/recipe-format.md#front-matter-keys))
 - [ ] If you changed how it's made, add an `updates` entry. ([Front matter keys](docs/recipe-format.md#front-matter-keys))
 - [ ] Amounts, times and temperatures match the source. ([Copy rules](docs/style-guide.md#copy-rules))
+- [ ] It's written like the recipe most like it. ([Copy rules](docs/style-guide.md#copy-rules))
 - [ ] `npm test` passes. ([When the build fails](docs/recipe-format.md#when-the-build-fails))

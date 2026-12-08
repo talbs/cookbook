@@ -109,4 +109,5 @@ source: The Food Lab
 - Name an ingredient as specifically as the source does (`unsalted butter`, `large eggs`), never less.
 - Use American spelling. `chile` is the pepper. `chili` is the dish and the powder.
 - Steps are full sentences.
+- Before a recipe is done, read it beside the one most like it (the same kind of dish, or the same main ingredient). Match its wording for the same cookware, second units, notes and serving line. The source's own ingredient names stay.
 - A copy edit never changes an amount, a time, a temperature or the order of steps.
