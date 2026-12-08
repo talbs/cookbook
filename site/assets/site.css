@@ -622,27 +622,19 @@ wa-scroller[hidden] {
   }
 }
 
-/* On wide screens the lede sits beside the title, on its baseline, starting on the second column's edge. Otherwise it drops under it. */
+/* The lede sits beside the title, on its baseline, wherever a short measure of it fits there. Otherwise it drops under it. */
 .listing-head {
   align-items: last baseline;
-}
-
-/* A title that reaches within a column gap of the lede's edge drops the lede under it, so the two never sit closer than that. */
-.listing-head {
   column-gap: var(--column-gap);
 }
 
+/* Beside a short title the lede grows to half the row, so it starts on the second column's edge. A title that crosses that edge leaves it less, down to --lede-least. */
 .listing-head .description {
-  flex: 1 1 100%;
-  max-inline-size: 24em;
+  --lede-least: 16em;
+  flex: 1 1 var(--lede-least);
+  max-inline-size: max(var(--lede-least), calc(50% - var(--column-gap) / 2));
   font-size: clamp(1.25rem, 1.05rem + 0.5vw, 1.375rem);
   line-height: 1.4;
-
-  /* Later than the desktop layout's 60rem: under 64rem the lede has no room beside the title, and half a column under it runs to four lines. */
-  @media (width >= 64rem) {
-    flex: 0 0 calc(50% - var(--column-gap) / 2);
-    max-inline-size: none;
-  }
 }
 
 .description,
