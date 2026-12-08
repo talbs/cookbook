@@ -56,6 +56,7 @@ A good one: `Instant ramen baked on a sheet pan until crisp, with hoisin-maple g
 - `author` is who created the recipe. `source.author` is who wrote the article or book.
 - `source.name` is the publication as it writes itself (`Serious Eats`, `NYT Cooking`), not a bare domain.
 - Every recipe has a `source` unless it's our own.
+- A family recipe with no outside source has no `source`. Its family tag is the credit.
 - `adapted: true` means we changed the recipe. It needs a What's Changed note that says what.
 
 People we know (family and friends) go by nickname only, anywhere a reader or a search engine can see it: notes, tags, page titles, addresses, share cards, `llms.txt` and the published recipe files. Published authors and sources keep their real names, because that's their credit.
