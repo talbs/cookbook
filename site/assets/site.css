@@ -2663,6 +2663,11 @@ wa-progress-bar.wait-run {
   margin-block-start: calc(var(--gap-group) - var(--stack-gap));
 }
 
+/* Past 48rem the list is a flex row, where wa-span-grid does nothing; this keeps the recipes on a row of their own there too. */
+.used-in {
+  flex-basis: 100%;
+}
+
 :is(.facts, .attribution, .colophon, .day-entries) dt {
   margin-block-end: var(--gap-label);
   font-weight: var(--wa-font-weight-bold);
