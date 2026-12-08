@@ -40,6 +40,7 @@ const METHOD_TAGS = [
   'stir-fry',
 ];
 const FAMILY_TAG_NAMES = {
+  'aunt-dianne': 'Aunt Dianne',
   'auntie-claire': 'Auntie Claire',
   'auntie-jeanie': 'Auntie Jeanie',
   'aunt-mel': 'Aunt Mel',
