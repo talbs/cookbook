@@ -67,8 +67,10 @@ A book from a publication or a kitchen is a `{ name, book }` map. `name` is the 
 source:
   name: America's Test Kitchen
   book: The Make-Ahead Cook
-  url: https://www.amazon.com/Make-Ahead-Cook-Americas-Kitchen/dp/1936493845
+  url: https://bookshop.org/book/9781936493845
 ```
+
+A book's `url` is its Bookshop.org page, written as `https://bookshop.org/book/` plus the ISBN-13. When Bookshop doesn't carry the book, link the publisher's page for it. Never link a book to Amazon.
 
 When nobody but the author stands behind the book, the book's title is the `name` and the person goes in `author`.
 
