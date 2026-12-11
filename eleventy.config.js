@@ -10,7 +10,14 @@ import { DIET_NAMES, labelDiet } from './lib/diets.js';
 import { writeWebAwesomeBundle, writeWebAwesomeStylesheet } from './lib/webawesome-bundle.js';
 import { CARD_HEIGHT, CARD_WIDTH, describeShareCard, nameShareCard, writeShareCards } from './lib/share-card.js';
 import { withRecipeCount, withoutRecipeCount } from './lib/site-description.js';
-import { showPlainLetters, keepHyphenatedWordsWhole, keepLastWordsTogether, typesetText } from './lib/typeset.js';
+import { loadTitleKerning } from './lib/title-kerning.js';
+import {
+  showPlainLetters,
+  tightenTitleApostrophes,
+  keepHyphenatedWordsWhole,
+  keepLastWordsTogether,
+  typesetText
+} from './lib/typeset.js';
 import { COURSES, RESERVED_TAGS, SEASON_NAMES, labelCourse } from './lib/validate-recipe.js';
 import site from './site/_data/site.json' with { type: 'json' };
 
@@ -53,12 +60,20 @@ const FOOTER_FOOD_RECIPE_FLOOR = 2;
 
 // A title as words of single letters, so each letter can move on its own without a word ever breaking in two.
 // A hyphen ends a word with no space after it, which lets a long compound still wrap at its hyphen.
-function splitTitleIntoWords(title) {
+// A hyphenated word is measured whole and then split, so the letters either side of its hyphen keep their kerning.
+function splitTitleIntoWords(title, measureKerning) {
   const words = [];
   for (const spaced of title.split(/\s+/)) {
+    const kerningByLetter = measureKerning(spaced);
+    let letterIndex = 0;
     const pieces = spaced.split(/(?<=-)/);
     pieces.forEach((piece, index) => {
-      words.push({ letters: [...piece], hasSpaceAfter: index === pieces.length - 1 });
+      const letters = [];
+      for (const character of piece) {
+        letters.push({ character, kerning: kerningByLetter[letterIndex] });
+        letterIndex += 1;
+      }
+      words.push({ letters, hasSpaceAfter: index === pieces.length - 1 });
     });
   }
   return words;
@@ -211,7 +226,9 @@ function listRecipesThatUse(recipes, recipeName) {
   return recipes.filter(item => item.data.linkedRecipeNames.includes(recipeName));
 }
 
-export default function (eleventyConfig) {
+export default async function (eleventyConfig) {
+  const measureTitleKerning = await loadTitleKerning();
+
   eleventyConfig.setTemplateFormats(['njk', '11ty.js', 'cook']);
   eleventyConfig.ignores.add('test/**');
   eleventyConfig.addPassthroughCopy({ 'site/assets': 'assets' });
@@ -242,8 +259,9 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter('keepLastWordsTogether', html => keepLastWordsTogether(html));
   eleventyConfig.addFilter('keepHyphenatedWordsWhole', html => keepHyphenatedWordsWhole(html));
   eleventyConfig.addFilter('showPlainLetters', html => showPlainLetters(html));
+  eleventyConfig.addFilter('tightenTitleApostrophes', html => tightenTitleApostrophes(html));
   eleventyConfig.addFilter('sortByTitle', sortByTitle);
-  eleventyConfig.addFilter('titleWords', splitTitleIntoWords);
+  eleventyConfig.addFilter('titleWords', title => splitTitleIntoWords(title, measureTitleKerning));
   eleventyConfig.addFilter('longestWordLength', measureLongestWord);
   eleventyConfig.addFilter('relatedTags', listRelatedTags);
   eleventyConfig.addFilter('groupByCourse', groupByCourse);

@@ -544,6 +544,12 @@ wa-scroller[hidden] {
   letter-spacing: 0.02em;
 }
 
+/* Free Lunch has no kerning pair for its apostrophe, which sits 0.04em clear of its box on each side. Left alone, "T'S" reads as three pieces.
+   A listing title's letters are separate boxes, so lib/title-kerning.js gives them the same amount. */
+.title-apostrophe {
+  margin-inline: -0.045em;
+}
+
 .recipe-head h1,
 .listing-head h1 {
   --title-size: clamp(3.5rem, 2.25rem + 4vw, 5.5rem);
@@ -593,6 +599,8 @@ wa-scroller[hidden] {
 
 .title-letter {
   display: inline-block;
+  /* Browsers don't kern across boxes, so the build measures each pair in Free Lunch and the letter carries the result. */
+  margin-inline-end: calc(var(--pair-kerning, 0) * 1em);
   transition:
     --title-hop-start var(--wa-transition-normal) var(--ease-swift),
     --title-hop-end var(--wa-transition-normal) var(--ease-swift),

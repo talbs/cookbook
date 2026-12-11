@@ -21,7 +21,7 @@
       {%- set longestWord = titleWords | longestWordLength %}
       <h1{% if longestWord > 16 %} class="can-break"{% endif %} style="--longest-word: {{ longestWord }}; --title-letters: {{ heading.length }}" aria-label="{{ heading }}"><hue-hop>
         {%- for word in titleWords -%}
-        <span class="title-word" aria-hidden="true">{% for letter in word.letters %}<span class="title-letter">{{ letter }}</span>{% endfor %}</span>{% if word.hasSpaceAfter and not loop.last %} {% endif %}
+        <span class="title-word" aria-hidden="true">{% for letter in word.letters %}<span class="title-letter"{% if letter.kerning %} style="--pair-kerning: {{ letter.kerning }}"{% endif %}>{{ letter.character }}</span>{% endfor %}</span>{% if word.hasSpaceAfter and not loop.last %} {% endif %}
         {%- endfor -%}
       </hue-hop></h1>
       <p class="description wa-text-balance">{% block lede %}{{ lede or description or (site.description | withoutRecipeCount) }}{% endblock %}</p>
