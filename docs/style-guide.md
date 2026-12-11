@@ -93,9 +93,13 @@ source: The Food Lab
 ## Notes
 
 - A note after a step folds under it. Give it a bold title in title case, a dash, and at least one sentence: `> **Storing** — Keeps for 2 weeks.` Reach for Storing, Making Ahead, Serving, Swaps or Extras first. One idea per note. If skipping it breaks the step, it isn't a note. Put it in the step.
-- A note before the recipe's first step shows under "Before You Start", in both modes. Keep it to things the cook does first (wear gloves, get a pressure cooker). Reasons the method works go in `why` instead.
+- A note before the recipe's first step shows under "Before You Start", in both modes. Keep it to what the cook does or buys before step 1 (wear gloves, get instant yeast). Give it a title like any other note. Reasons the method works go in `why` instead.
 - Another way to cook a step goes under the first step it changes, never before the first step. Title it `No <Tool>` when the cook is missing equipment (`No Air Fryer`) and `<Method> Instead` when it's a choice (`Steaming Instead`). If it replaces more than that one step, the first sentence says what it replaces.
 - A named variation (`Cheddar Cheese and Scallion Biscuits`) goes under the step it changes. Don't cite step numbers.
+- An optional addition is always `Extras`, never a title of its own.
+- Scaling the whole recipe is `Doubling` or `For <Number>` (`For Two`). The size of each piece is `Portioning`.
+- A What's Changed about one step goes under that step. One about the whole recipe goes after the last step.
+- Notes after the last step go in this order: Serving, Storing, What's Changed.
 
 ## Timer names
 
