@@ -100,7 +100,7 @@
   {%- endset %}
   {%- set usedInLine %}<dt>Used in</dt><dd>{% for parent in usedIn %}<a href="{{ parent.url }}">{{ parent.data.title }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</dd>{% endset %}
   <header class="recipe-head wa-stack wa-gap-m">
-    <h1{% if title.length > 50 %} class="is-longer"{% elif title.length > 28 %} class="is-long"{% endif %}>{{ title | escape | keepHyphenatedWordsWhole | showPlainLetters | safe }}</h1>
+    <h1{% if title.length > 50 %} class="is-longer"{% elif title.length > 28 %} class="is-long"{% endif %}>{{ title | escape | keepHyphenatedWordsWhole | showPlainLetters | tightenTitleApostrophes | safe }}</h1>
     <div class="recipe-intro wa-stack">
       <p class="description wa-text-balance">{{ description }}</p>
       <div class="header-rule wa-cluster wa-flex-nowrap wa-gap-0" aria-hidden="true"><span class="rule-run"></span></div>
@@ -146,7 +146,7 @@
     <span class="stuck-marker" aria-hidden="true"></span>
   </wa-intersection-observer>
   <div class="mode-row wa-flank:end wa-flex-nowrap wa-gap-xl" hidden>
-    <p class="row-title wa-text-truncate" aria-hidden="true">{{ title | escape | showPlainLetters | safe }}</p>
+    <p class="row-title wa-text-truncate" aria-hidden="true">{{ title | escape | showPlainLetters | tightenTitleApostrophes | safe }}</p>
     <div class="wa-cluster wa-flex-nowrap wa-justify-content-end">
       <div class="wa-cluster wa-flex-nowrap wa-gap-xs">
         {{ printControl("resting-print") }}
