@@ -98,6 +98,7 @@ source: The Food Lab
 - A named variation (`Cheddar Cheese and Scallion Biscuits`) goes under the step it changes. Don't cite step numbers.
 - An optional addition is always `Extras`, never a title of its own.
 - Scaling the whole recipe is `Doubling` or `For <Number>` (`For Two`). The size of each piece is `Portioning`.
+- A scaling note goes before the first step, so the cook reads it before measuring. If it changes one step's time, it goes under that step instead. `Portioning` goes under the step that divides the food.
 - A What's Changed about one step goes under that step. One about the whole recipe goes after the last step.
 - Notes after the last step go in this order: Serving, Storing, What's Changed.
 
