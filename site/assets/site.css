@@ -2501,7 +2501,7 @@ wa-details {
   }
 }
 
-[data-mode='overview'] .wait-mark {
+[data-mode='overview'] .step-waits {
   display: none;
 }
 
@@ -2578,7 +2578,17 @@ wa-progress-bar.wait-run {
   grid-column: 1;
   grid-row: 3;
   margin-block-start: var(--wa-space-m);
+  margin-block-end: 0;
   margin-inline-start: 0;
+}
+
+/* A step's own timers sit closer to it than the next step does. */
+.step-waits {
+  display: grid;
+  gap: var(--wa-space-l);
+  grid-column: 1;
+  grid-row: 4;
+  margin-block-start: var(--wa-space-l);
 }
 
 /* A step reached from a timing row is marked once, so the eye lands on it.
@@ -4137,14 +4147,14 @@ wa-copy-button::part(button) {
     --needs-column: calc(4 / 11 * (100% - var(--column-gap)));
   }
 
-  [data-mode='cook'] :is(.before-start, .method > h2, .phase, .phase-body > :not(.steps), .wait-mark) {
+  [data-mode='cook'] :is(.before-start, .method > h2, .phase, .phase-body > :not(.steps)) {
     margin-inline-end: calc(var(--needs-column) + var(--column-gap));
   }
 
-  /* The ingredient list spans both rows; the 1fr row takes its extra height, so the note sits right under the text. */
+  /* The ingredient list spans every row; the 1fr row takes its extra height, so the note and timers sit right under the text. */
   [data-mode='cook'] .step {
     grid-template-columns: minmax(0, 1fr) var(--column-gap) var(--needs-column);
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto auto 1fr;
   }
 
   /* On a long step the list rides down beside the text, just under the stuck mode row, until the step ends.
@@ -4153,9 +4163,14 @@ wa-copy-button::part(button) {
     position: sticky;
     inset-block-start: calc(var(--bar-height) + var(--wa-space-m));
     grid-column: 3;
-    grid-row: 1 / span 2;
+    grid-row: 1 / span 3;
     align-self: start;
     margin-block-start: 0;
+  }
+
+  [data-mode='cook'] .step-waits {
+    grid-row: 3;
+    align-self: start;
   }
 }
 
@@ -4233,7 +4248,7 @@ wa-copy-button::part(button) {
   wa-tooltip,
   .heading-anchor,
   wa-details.step-note,
-  .wait-mark,
+  .step-waits,
   .step .step-needs,
   .before-start,
   .step-note .recipe-note::before,
