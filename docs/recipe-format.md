@@ -66,7 +66,7 @@ Cooklang also accepts other names for some keys (`serves`, `category`, `introduc
 
 - One paragraph per step, with a blank line between steps.
 - `@name{amount%unit}` for an ingredient, in the step that uses it. Each step carries the amount that step uses.
-- **Mentioning an ingredient again? Write `@&name`.** The `&` is what adds the amounts together on the ingredient list (`@&sugar{50%g}`). A repeat can't have its own note in parentheses.
+- **Mentioning an ingredient again? Write `@&name`.** The `&` is what adds the amounts together on the ingredient list (`@&sugar{50%g}`). When the recipe has sections, the list adds up each section on its own, so sugar measured in the topping and in the cake gets a line under each. Search engines still get the one total. A repeat can't have its own note in parentheses.
 - Names with more than one word need braces even with no amount: `@&egg yolks{}`.
 - Keep the name identical every time, or the list splits it into two lines.
 - `#name{}` for cookware. This builds the Equipment list. A count and a note in parentheses show there too: `#canning jars{5}(8 oz, with lids)`. Repeats work the same way: `#&bowl{}`.
@@ -87,7 +87,7 @@ Weigh it → grams. Pour it → volume. Under a tablespoon → spoons. Buy it by
 
 Use these spellings, in lowercase: `tsp`, `tbsp`, `cup`, `oz`, `lb`, `g`, `kg`, `ml`. Cooklang reads `Tbsp` or `T` as a different unit, so the build stops on them. Cans are `{1%can}` with the size in the note: `@pinto beans{1%can}(15 oz, rinsed)`.
 
-The page prints every amount in one style: `1/2 cup`, `2 cups`, `1 1/2 tsp`, `12–14 minutes`. When an ingredient is measured in several steps, the ingredient list adds them up into kitchen measures (`2 tsp` and `10 tsp` show as `1/4 cup`). Notes are printed as written, so write them the same way.
+The page prints every amount in one style: `1/2 cup`, `2 cups`, `1 1/2 tsp`, `12–14 minutes`. When an ingredient is measured in several steps of a section, the ingredient list adds them up into kitchen measures (`2 tsp` and `10 tsp` show as `1/4 cup`). Notes are printed as written, so write them the same way.
 
 ## Bringing one in from somewhere else
 
