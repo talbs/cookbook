@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { splitNoteTitle } from '../lib/notes.js';
 import { formatTimeSummary, loadRecipe, widenTimeForTimers } from '../lib/recipe.js';
+import { singularizeName } from '../lib/singular.js';
 
 test('the ingredient list adds up every mention of an ingredient', () => {
   const { recipe } = loadRecipe('test/fixtures/totals.cook');
@@ -37,7 +38,7 @@ test('an ingredient measured in two sections gets a line in each, with that sect
       ['Cake', '200 g sugar'],
       ['Cake', '1 cup flour'],
       ['Cake', '1/2 tsp salt'],
-      ['Cake', '1 eggs'],
+      ['Cake', '1 egg'],
       ['Cake', '2 tsp oil'],
       ['Glaze', '1 pinch salt'],
       ['Glaze', '3 tbsp plus 1 tsp oil'],
@@ -51,6 +52,35 @@ test('search engines get one line per ingredient, added up across sections', () 
     recipe.ingredientTotals.map(ingredient => ingredient.text),
     ['1/3 cup plus 2 tsp butter (salted)', '204 g sugar', '60 g almonds', '1/2 tsp, 1 pinch salt (flaky)', '3 eggs', '1 cup flour', '1/4 cup oil']
   );
+});
+
+test('a step that uses one of a counted ingredient names it in the singular', () => {
+  const { recipe } = loadRecipe('test/fixtures/section-totals.cook');
+  const steps = recipe.sections.flatMap(section =>
+    section.blocks.filter(block => block.type === 'steps').flatMap(block => block.steps)
+  );
+  const eggLines = steps.flatMap(step => step.ingredients).filter(line => line.name.startsWith('egg'));
+  assert.deepEqual(eggLines.map(line => line.text), ['2 eggs', '1 egg']);
+});
+
+test('a singular name keeps food words that only look plural', () => {
+  const expectedSingulars = {
+    'garlic cloves': 'garlic clove',
+    'large eggs': 'large egg',
+    'bay leaves': 'bay leaf',
+    'russet potatoes': 'russet potato',
+    'Oreo cookies': 'Oreo cookie',
+    'jalapeño peppers': 'jalapeño pepper',
+    'strawberries': 'strawberry',
+    'molasses': 'molasses',
+    'rolled oats': 'rolled oats',
+    'fresh chives': 'fresh chives',
+    'red pepper flakes': 'red pepper flakes',
+    'black beans': 'black beans',
+    'hummus': 'hummus',
+    'asparagus': 'asparagus',
+  };
+  for (const [name, singular] of Object.entries(expectedSingulars)) assert.equal(singularizeName(name), singular);
 });
 
 test('a "plus more" note shows on the step that uses the extra, and in full on the ingredient list', () => {
