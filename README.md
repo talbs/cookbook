@@ -111,6 +111,7 @@ lib/                  Build-time code (Node)
   recipe.js           Parses a .cook file and shapes it for the templates
   validate-recipe.js  The recipe rules and their error messages
   quantity.js         Units, and how amounts are added up and printed
+  singular.js         Turns a counted ingredient's name singular when a line uses just one
   notes.js            Splits a note into its title and body
   typeset.js          Fractions, number ranges and line-break rules for text
   json-ld.js          The schema.org data for search engines

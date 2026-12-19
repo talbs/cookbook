@@ -21,6 +21,7 @@
     "harfbuzzjs": "1.6.4",
     "hue-hop": "0.4.0",
     "lightningcss": "1.33.0",
+    "pluralize": "8.0.0",
     "satori": "0.63.2",
     "subset-font": "2.9.0",
     "tiny-tells": "0.6.0"
