@@ -3,7 +3,7 @@ export function data() {
 }
 
 function listIngredientNames(recipe) {
-  return [...new Set(recipe.ingredients.map(ingredient => ingredient.name))];
+  return [...new Set(recipe.ingredientTotals.map(ingredient => ingredient.name))];
 }
 
 function describeSource(source) {

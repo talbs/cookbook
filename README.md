@@ -50,7 +50,7 @@ Two things to know on a fresh clone:
 ## How it works
 
 1. Eleventy finds every `recipes/*.cook` file. `eleventy.config.js` tells it what a `.cook` file is.
-2. `lib/recipe.js` reads the file with the official Cooklang parser (`@cooklang/cooklang`), then shapes the result for the page: ingredients with their amounts added up, equipment, steps, timers and notes.
+2. `lib/recipe.js` reads the file with the official Cooklang parser (`@cooklang/cooklang`), then shapes the result for the page: ingredients with their amounts added up by section, equipment, steps, timers and notes.
 3. `lib/validate-recipe.js` checks the recipe against this site's rules. One bad recipe stops the build with exit code 1 and names the file. [When the build fails](docs/recipe-format.md#when-the-build-fails) lists each message.
 4. `site/_includes/recipe.njk` lays the recipe out as a page at `/recipes/<file name>/`. It also writes [schema.org Recipe](https://schema.org/Recipe) data into the page for search engines.
 5. The templates in `site/pages/` build everything else from the same recipes: the index, the tag pages and the About page. They also write `search.json`, which the search dialog and the 404's Today's Special read.
@@ -111,6 +111,7 @@ lib/                  Build-time code (Node)
   recipe.js           Parses a .cook file and shapes it for the templates
   validate-recipe.js  The recipe rules and their error messages
   quantity.js         Units, and how amounts are added up and printed
+  singular.js         Turns a counted ingredient's name singular when a line uses just one
   notes.js            Splits a note into its title and body
   typeset.js          Fractions, number ranges and line-break rules for text
   json-ld.js          The schema.org data for search engines
