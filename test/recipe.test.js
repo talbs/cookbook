@@ -23,6 +23,22 @@ test('the ingredient list adds up every mention of an ingredient', () => {
   );
 });
 
+test('an ingredient measured in two sections gets a line in each, with that section\'s amount', () => {
+  const { recipe } = loadRecipe('test/fixtures/section-totals.cook');
+  assert.deepEqual(
+    recipe.ingredients.map(ingredient => [recipe.sections[ingredient.firstUseSectionIndex].name, ingredient.text]),
+    [
+      ['Topping', '2 tbsp butter (salted)'],
+      ['Topping', '4 g sugar (1 tsp)'],
+      ['Topping', '60 g almonds'],
+      ['Cake', '4 tbsp butter'],
+      ['Cake', '200 g sugar'],
+      ['Cake', '3 eggs'],
+      ['Cake', '1 cup flour'],
+    ]
+  );
+});
+
 test('a "plus more" note shows on the step that uses the extra, and in full on the ingredient list', () => {
   const { recipe } = loadRecipe('test/fixtures/plus-more.cook');
   const steps = recipe.sections.flatMap(section =>
