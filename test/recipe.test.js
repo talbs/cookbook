@@ -31,10 +31,13 @@ test('an ingredient measured in two sections gets a line in each, with that sect
       ['Topping', '2 tbsp butter (salted)'],
       ['Topping', '4 g sugar (1 tsp)'],
       ['Topping', '60 g almonds'],
+      ['Topping', 'salt (flaky)'],
       ['Cake', '4 tbsp butter'],
       ['Cake', '200 g sugar'],
       ['Cake', '3 eggs'],
       ['Cake', '1 cup flour'],
+      ['Cake', '1/2 tsp salt'],
+      ['Glaze', '1 pinch salt'],
     ]
   );
 });
