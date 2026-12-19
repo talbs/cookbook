@@ -1312,12 +1312,6 @@ wa-checkbox.is-touched:state(checked) .box-checked {
   color: var(--note-ink);
 }
 
-/* The whole recipe's amount, beside a section's share of it. It takes the row's ink and a bold figure so it reads
-   as an amount, not as part of the note. */
-.ingredient .total {
-  color: var(--ink);
-}
-
 /* The paper color hugs the words line by line and hides the leader dots behind them, so dots show only
    between name and note. Clone repeats it on every wrapped line. */
 .row-words {

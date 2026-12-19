@@ -66,7 +66,7 @@ Cooklang also accepts other names for some keys (`serves`, `category`, `introduc
 
 - One paragraph per step, with a blank line between steps.
 - `@name{amount%unit}` for an ingredient, in the step that uses it. Each step carries the amount that step uses.
-- **Mentioning an ingredient again? Write `@&name`.** The `&` is what adds the amounts together on the ingredient list (`@&sugar{50%g}`). When the recipe has sections, the list adds up each section on its own, so sugar measured in the topping and in the cake gets a line under each. The first of those lines also says the whole amount (`204 g in all`), and search engines get the one total. A repeat can't have its own note in parentheses.
+- **Mentioning an ingredient again? Write `@&name`.** The `&` is what adds the amounts together on the ingredient list (`@&sugar{50%g}`). When the recipe has sections, the list adds up each section on its own, so sugar measured in the topping and in the cake gets a line under each. Search engines still get the one total. A repeat can't have its own note in parentheses.
 - Names with more than one word need braces even with no amount: `@&egg yolks{}`.
 - Keep the name identical every time, or the list splits it into two lines.
 - `#name{}` for cookware. This builds the Equipment list. A count and a note in parentheses show there too: `#canning jars{5}(8 oz, with lids)`. Repeats work the same way: `#&bowl{}`.

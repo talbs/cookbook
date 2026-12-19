@@ -27,21 +27,21 @@ test('the ingredient list adds up every mention of an ingredient', () => {
 test('an ingredient measured in two sections gets a line in each, with that section\'s amount', () => {
   const { recipe } = loadRecipe('test/fixtures/section-totals.cook');
   assert.deepEqual(
-    recipe.ingredients.map(ingredient => [recipe.sections[ingredient.firstUseSectionIndex].name, ingredient.text, ingredient.total ?? null]),
+    recipe.ingredients.map(ingredient => [recipe.sections[ingredient.firstUseSectionIndex].name, ingredient.text]),
     [
-      ['Topping', '2 tbsp butter (salted)', '1/3 cup plus 2 tsp'],
-      ['Topping', '4 g sugar (1 tsp)', '204 g'],
-      ['Topping', '60 g almonds', null],
-      ['Topping', 'salt (flaky)', null],
-      ['Topping', '2 eggs', '3'],
-      ['Cake', '4 tbsp butter', null],
-      ['Cake', '200 g sugar', null],
-      ['Cake', '1 cup flour', null],
-      ['Cake', '1/2 tsp salt', null],
-      ['Cake', '1 egg', null],
-      ['Cake', '2 tsp oil', '1/4 cup'],
-      ['Glaze', '1 pinch salt', null],
-      ['Glaze', '3 tbsp plus 1 tsp oil', null],
+      ['Topping', '2 tbsp butter (salted)'],
+      ['Topping', '4 g sugar (1 tsp)'],
+      ['Topping', '60 g almonds'],
+      ['Topping', 'salt (flaky)'],
+      ['Topping', '2 eggs'],
+      ['Cake', '4 tbsp butter'],
+      ['Cake', '200 g sugar'],
+      ['Cake', '1 cup flour'],
+      ['Cake', '1/2 tsp salt'],
+      ['Cake', '1 egg'],
+      ['Cake', '2 tsp oil'],
+      ['Glaze', '1 pinch salt'],
+      ['Glaze', '3 tbsp plus 1 tsp oil'],
     ]
   );
 });
