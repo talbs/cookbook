@@ -72,7 +72,10 @@
           {%- if ingredient.amount %}<span class="amount wa-font-weight-bold">{{ ingredient.amount | typeset | safe }}</span> {% endif -%}
           <span class="name">{{ ingredientName(ingredient, recipes) | keepHyphenatedWordsWhole | keepLastWordsTogether | safe }}</span>
         </span></span>
-        {%- if note | trim | length %} <span class="note wa-text-end"><span class="row-words">{{ note | trim | keepHyphenatedWordsWhole | safe }}</span></span>{% endif -%}
+        {%- if note | trim | length or ingredient.total %} <span class="note wa-text-end"><span class="row-words">
+          {{- note | trim | keepHyphenatedWordsWhole | safe -}}
+          {%- if ingredient.total %}{% if note | trim | length %} <span class="total-divider" aria-hidden="true">·</span> {% endif %}<span class="total"><span class="amount wa-font-weight-bold">{{ ingredient.total | typeset | safe }}</span> in&nbsp;all</span>{% endif -%}
+        </span></span>{% endif -%}
       </span></wa-checkbox></li>
 {%- endmacro %}
 
