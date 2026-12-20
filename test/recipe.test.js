@@ -37,6 +37,7 @@ test('an ingredient measured in two sections gets a line in each, with that sect
       ['Cake', '4 tbsp butter'],
       ['Cake', '200 g sugar'],
       ['Cake', '1 cup flour'],
+      ['Cake', '1 lemon'],
       ['Cake', '1/2 tsp salt'],
       ['Cake', '1 egg'],
       ['Cake', '2 tsp oil'],
@@ -50,7 +51,7 @@ test('search engines get one line per ingredient, added up across sections', () 
   const { recipe } = loadRecipe('test/fixtures/section-totals.cook');
   assert.deepEqual(
     recipe.ingredientTotals.map(ingredient => ingredient.text),
-    ['1/3 cup plus 2 tsp butter (salted)', '204 g sugar', '60 g almonds', '1/2 tsp, 1 pinch salt (flaky)', '3 eggs', '1 cup flour', '1/4 cup oil']
+    ['1/3 cup plus 2 tsp butter (salted)', '204 g sugar', '60 g almonds', '1/2 tsp, 1 pinch salt (flaky)', '3 eggs', '1 cup flour', '1 lemon', '1/4 cup oil']
   );
 });
 
