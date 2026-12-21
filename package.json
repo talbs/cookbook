@@ -16,7 +16,7 @@
   "devDependencies": {
     "@11ty/eleventy": "3.1.8",
     "@awesome.me/webawesome": "3.15.0",
-    "@cooklang/cooklang": "0.20.0",
+    "@cooklang/cooklang": "0.24.1",
     "@projectwallace/stylelint-plugin": "1.1.1",
     "@resvg/resvg-js": "2.6.2",
     "esbuild": "0.28.2",
