@@ -17,3 +17,4 @@ Notes for any coding agent working in this repo.
 - Never nest under a pseudo-element or under a comma-separated selector list.
 - Each breakpoint lives in one place. Don't leave a flat copy of a query that's already nested.
 - Leave a rule flat when nesting it would move it past another rule of equal specificity. Moving it changes which one wins.
+- `npm run lint:css` checks the rules a linter can check. CI runs it on every pull request.

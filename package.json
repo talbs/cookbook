@@ -6,6 +6,7 @@
     "build": "rm -rf _site && eleventy",
     "start": "rm -rf _site && node --watch --watch-preserve-output node_modules/@11ty/eleventy/cmd.cjs --serve --quiet",
     "test": "node --test \"test/*.test.js\"",
+    "lint:css": "stylelint --max-warnings 0 \"site/assets/**/*.css\"",
     "font": "node scripts/make-fonts.js"
   },
   "author": "Brian Talbot",
@@ -16,6 +17,7 @@
     "@11ty/eleventy": "3.1.8",
     "@awesome.me/webawesome": "3.15.0",
     "@cooklang/cooklang": "0.20.0",
+    "@projectwallace/stylelint-plugin": "1.1.1",
     "@resvg/resvg-js": "2.6.2",
     "esbuild": "0.28.2",
     "harfbuzzjs": "1.6.4",
@@ -23,6 +25,7 @@
     "lightningcss": "1.33.0",
     "pluralize": "8.0.0",
     "satori": "0.63.2",
+    "stylelint": "18.2.0",
     "subset-font": "2.9.0",
     "tiny-tells": "0.6.0"
   },
