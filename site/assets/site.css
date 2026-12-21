@@ -98,20 +98,12 @@ body {
   --paper: var(--wa-color-surface-default);
   /* Fine 45-degree hatch from the recipe-table texture library, drawn in the ink at 22%; the dividers share this ink. */
   --mark: color-mix(in oklab, var(--ink) 22%, transparent);
-  --hatch: repeating-linear-gradient(
-    -45deg,
-    transparent 0,
-    var(--mark) 0.5px,
-    var(--mark) 1px,
-    transparent 1.5px,
-    transparent 5px
-  );
+  --hatch: repeating-linear-gradient(-45deg, transparent 0, var(--mark) 0.5px, var(--mark) 1px, transparent 1.5px, transparent 5px);
   --band: 0.5rem;
   /* One dot every 6px. The leaders, the dividers and the spacing around the footer's icons all count in this. */
   --dot-pitch: 6px;
   /* Leader dots from the same library, used as a mask so they take the ink color in either theme. */
-  --divider: radial-gradient(circle, black 0.75px, transparent 1.1px) center /
-    var(--dot-pitch) var(--dot-pitch) round;
+  --divider: radial-gradient(circle, black 0.75px, transparent 1.1px) center / var(--dot-pitch) var(--dot-pitch) round;
   /* The paper each word carries past its own edge, so the leader's dots stop short of the text. */
   --leader-clearance: 0.4em;
   /* How much of a row an ingredient's amount and name may take before the note gets the rest. */
@@ -238,10 +230,8 @@ a:hover,
   .card-title,
   .link-button {
     transition:
-      text-decoration-color var(--wa-transition-normal)
-        var(--wa-transition-easing),
-      text-decoration-thickness var(--wa-transition-normal)
-        var(--wa-transition-easing);
+      text-decoration-color var(--wa-transition-normal) var(--wa-transition-easing),
+      text-decoration-thickness var(--wa-transition-normal) var(--wa-transition-easing);
   }
 }
 
@@ -594,8 +584,16 @@ wa-scroller[hidden] {
   white-space: nowrap;
 }
 
-@property --title-hop-start { syntax: '<color>'; inherits: true; initial-value: black; }
-@property --title-hop-end { syntax: '<color>'; inherits: true; initial-value: black; }
+@property --title-hop-start {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: black;
+}
+@property --title-hop-end {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: black;
+}
 
 .title-letter {
   display: inline-block;
@@ -613,7 +611,7 @@ wa-scroller[hidden] {
     --hop-end: var(--title-hop-end);
 
     &:hover {
-      --title-hop-start: light-dark(oklch(64% .15 65), oklch(86% .14 82));
+      --title-hop-start: light-dark(oklch(64% 0.15 65), oklch(86% 0.14 82));
       --title-hop-end: var(--accent);
     }
   }
@@ -3041,7 +3039,7 @@ wa-popover::part(popup__popup) {
     --secondary-opacity var(--fade);
 }
 
-.search-option[aria-selected="true"] .search-icon {
+.search-option[aria-selected='true'] .search-icon {
   --primary-color: var(--accent);
   --secondary-color: var(--accent);
   --secondary-opacity: var(--icon-fill);
@@ -3449,9 +3447,7 @@ wa-copy-button::part(button) {
 @media (prefers-reduced-motion: no-preference) {
   :root {
     --scale-move: scale var(--settle) var(--ease-spring);
-    --lift-move:
-      scale var(--settle) var(--ease-spring),
-      rotate var(--settle) var(--ease-spring);
+    --lift-move: scale var(--settle) var(--ease-spring), rotate var(--settle) var(--ease-spring);
     scroll-behavior: smooth;
   }
 
@@ -3655,9 +3651,7 @@ wa-copy-button::part(button) {
     view-transition-name: none;
   }
 
-  :root:active-view-transition-type(page-turn, scheme)::view-transition-group(
-      root
-    ) {
+  :root:active-view-transition-type(page-turn, scheme)::view-transition-group(root) {
     animation-duration: var(--wa-transition-normal);
   }
 
@@ -3818,15 +3812,13 @@ wa-copy-button::part(button) {
   .step:target .step-text::before {
     animation:
       arrival-sweep var(--settle) var(--ease-swift) both,
-      arrival-leave calc(2 * var(--wa-transition-slow))
-        var(--wa-transition-easing) var(--arrival-hold) forwards;
+      arrival-leave calc(2 * var(--wa-transition-slow)) var(--wa-transition-easing) var(--arrival-hold) forwards;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .step:target .step-text::before {
-    animation: arrival-hold
-      calc(var(--arrival-hold) + 2 * var(--wa-transition-slow)) step-end both;
+    animation: arrival-hold calc(var(--arrival-hold) + 2 * var(--wa-transition-slow)) step-end both;
   }
 }
 
@@ -4197,7 +4189,11 @@ wa-copy-button::part(button) {
 @page {
   margin: 0.55in 0.4in 0.65in;
 
-  font: 8.25pt 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
+  font:
+    8.25pt 'Hanken Grotesk',
+    ui-sans-serif,
+    system-ui,
+    sans-serif;
 
   @top-left {
     content: '';
