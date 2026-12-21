@@ -1126,6 +1126,12 @@ button.shortcut {
   gap: var(--gap-section);
 }
 
+.recipe-body {
+  @media (width < 60rem) {
+    row-gap: var(--wa-space-5xl);
+  }
+}
+
 .phase-body {
   gap: var(--gap-group);
 }
