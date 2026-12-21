@@ -1,4 +1,4 @@
-// Lowercase with accents removed, so "jalapeno" finds "Jalapeños". Pages show curly apostrophes and the search data keeps straight ones, so both count as one.
+// Lowercase with accents removed, so "jalapeno" finds "Jalapeños". People type straight apostrophes and titles and names are curly, so both count as one.
 export function simplify(text) {
   return text.normalize('NFD').replace(/\p{M}/gu, '').replaceAll('’', "'").toLowerCase();
 }

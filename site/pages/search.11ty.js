@@ -1,25 +1,27 @@
+import { curlQuotes } from '../../lib/typeset.js';
+
 export function data() {
   return { permalink: '/search.json', eleventyExcludeFromCollections: true };
 }
 
 function listIngredientNames(recipe) {
-  return [...new Set(recipe.ingredientTotals.map(ingredient => ingredient.name))];
+  return [...new Set(recipe.ingredientTotals.map(ingredient => curlQuotes(ingredient.name)))];
 }
 
 function describeSource(source) {
   if (!source) return null;
-  return { name: source.name, book: source.book || null };
+  return { name: curlQuotes(source.name), book: source.book ? curlQuotes(source.book) : null };
 }
 
 function listAuthors(data) {
   const names = [data.author, data.source?.author].filter(Boolean);
-  return [...new Set(names)];
+  return [...new Set(names.map(curlQuotes))];
 }
 
 export function render({ collections }) {
   const entries = collections.recipes.map(item => ({
     url: item.url,
-    title: item.data.title,
+    title: curlQuotes(item.data.title),
     description: item.data.description,
     tags: item.data.tags,
     seasons: this.seasonTags(item.data.tags),

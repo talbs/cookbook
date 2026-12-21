@@ -6,7 +6,7 @@ const entries = prepareEntries([
   { url: '/sauce/', title: 'Peruvian Green Sauce', description: 'Bright.', tags: ['condiments'], course: 'condiment', ingredients: ['jalapeños', 'cilantro'], source: { name: 'Skinnytaste', book: null }, authors: ['Gina Homolka'], cuisine: 'Peruvian' },
   { url: '/pickles/', title: 'Pickled Jalapeños', description: 'Quick.', tags: ['pickles'], course: 'condiment', ingredients: ['jalapeño peppers'], source: null, authors: [], cuisine: null, diets: ['vegan', 'vegetarian'] },
   { url: '/tacos/', title: 'Cauliflower Tacos', description: 'Crisp.', tags: ['air-fryer'], course: 'main', ingredients: ['cauliflower'], source: { name: 'Fryer Press', book: 'Taco Nights' }, authors: [], cuisine: 'Mexican', diets: ['vegetarian'] },
-  { url: '/ziti/', title: 'Baked Ziti', description: "Nonna's weeknight pasta.", tags: [], course: 'main', ingredients: ['ziti'], source: { name: 'NYT Cooking', book: null }, authors: ['Sohla El-Waylly'], cuisine: 'Italian' },
+  { url: '/ziti/', title: 'Baked Ziti', description: "Nonna's weeknight pasta.", tags: [], course: 'main', ingredients: ['ziti'], source: { name: 'Cook’s Kitchen', book: null }, authors: ['Sohla El-Waylly'], cuisine: 'Italian' },
 ]);
 
 test('findMatches orders and explains matches', () => {
@@ -16,6 +16,7 @@ test('findMatches orders and explains matches', () => {
     { query: 'TACOS cauli', urls: ['/tacos/'], reasons: [''] },
     { query: 'weeknight', urls: ['/ziti/'], reasons: [''] },
     { query: 'nonna’s', urls: ['/ziti/'], reasons: [''] },
+    { query: "cook's", urls: ['/ziti/'], reasons: ['from Cook’s Kitchen'] },
     { query: 'main', urls: ['/tacos/', '/ziti/'], reasons: ['', ''] },
     { query: 'ziti kale', urls: [], reasons: [] },
     { query: '   ', urls: [], reasons: [] },
