@@ -1676,11 +1676,13 @@ wa-intersection-observer {
 }
 
 @media (width < 30rem) {
-  /* A column this narrow holds too few words per line to even out, so balanced and pretty wrapping
-     leave lines well short of the edge. Ledes and running text fill each line instead; headings stay balanced. */
-  main :is(p, li, dd),
-  .wa-text-balance,
-  .wa-text-pretty {
+  main :is(li, dd) {
+    text-wrap: pretty;
+  }
+
+  /* A column this narrow holds too few words per line to even out, so balanced ledes leave lines well short of the edge.
+     They fill each line instead; headings stay balanced. */
+  .wa-text-balance {
     text-wrap: wrap;
   }
 }
