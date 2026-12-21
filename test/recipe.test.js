@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { splitNoteTitle } from '../lib/notes.js';
+import { shapeNotes } from '../lib/notes.js';
 import { formatTimeSummary, loadRecipe, widenTimeForTimers } from '../lib/recipe.js';
 import { singularizeName } from '../lib/singular.js';
 
@@ -118,14 +118,21 @@ test('a timing total whose ends round to one figure reads as about that figure',
 });
 
 test("a note's bold title splits from its body, and a note without one has no title", () => {
+  const title = { value: 'Dialing it in', strong: true };
   const rows = [
-    ['**Fingertip tight** — Turn until snug.', { title: 'Fingertip tight', rest: 'Turn until snug.' }],
-    ['**Dialing it in**\n\n- Grind finer.\n\n- Grind coarser.', { title: 'Dialing it in', rest: '- Grind finer.\n\n- Grind coarser.' }],
-    ['**Storing**', { title: 'Storing', rest: '' }],
-    ['Rest the batter. It thickens as it sits.', null],
+    [[[title, { value: ' — Turn until snug.' }]], { titleRuns: [title], bodyRuns: [{ value: 'Turn until snug.' }], listItems: [] }],
+    [
+      [[title], [{ value: '- Grind finer.' }], [{ value: '- Grind coarser.' }]],
+      { titleRuns: [title], bodyRuns: [], listItems: [[{ value: 'Grind finer.' }], [{ value: 'Grind coarser.' }]] },
+    ],
+    [[[title]], { titleRuns: [title], bodyRuns: [], listItems: [] }],
+    [[[{ value: 'Rest the batter.' }]], { titleRuns: [], bodyRuns: [{ value: 'Rest the batter.' }], listItems: [] }],
   ];
-  for (const [note, expected] of rows) {
-    assert.deepEqual(splitNoteTitle(note), expected, `note: ${note}`);
+  for (const [lines, expected] of rows) {
+    const content = lines.map(items => ({ type: 'text', value: items.map(run => run.value).join(''), items }));
+    const [{ titleRuns, bodyRuns, listItems }, ...others] = shapeNotes(content);
+    assert.deepEqual({ titleRuns, bodyRuns, listItems }, expected, `note: ${content[0].value}`);
+    assert.equal(others.length, 0);
   }
 });
 
