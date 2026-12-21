@@ -244,6 +244,7 @@
       <h2 class="section-head{% if recipe.hasNamedOpeningSection %} wa-visually-hidden{% endif %}" id="preparation-heading">Preparation</h2>
       <div class="phases wa-stack">
         {%- for section in recipe.sections %}
+        {%- if section.name or section.blocks.length %}
         <div class="phase-block wa-stack">
           {%- if section.name %}
           <h3 class="phase section-head">{{ section.name }}</h3>
@@ -306,6 +307,7 @@
             {%- endfor %}
           </div>
         </div>
+        {%- endif %}
         {%- endfor %}
       </div>
     </section>
