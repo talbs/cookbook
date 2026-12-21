@@ -1445,6 +1445,11 @@ wa-checkbox.is-touched:state(checked) .box-checked {
 
 .view-rest {
   --wa-form-control-height: var(--bar-control-height);
+
+  @media (pointer: coarse) {
+    --wa-form-control-height: var(--rest-control-height);
+    --bar-switch-height: var(--rest-switch-height);
+  }
 }
 
 /* The index's course links stick to the top of the window. Their padding is taken back in margin,
@@ -1632,7 +1637,7 @@ wa-intersection-observer {
   opacity: 1;
 }
 
-/* Under 728px of bar the course links need every pixel, so Quick folds to its clock, a 40px square. */
+/* Under 728px of bar the course links need every pixel, so Quick folds to its clock, a square. */
 .course-bar {
   container-type: inline-size;
 }
