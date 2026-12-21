@@ -3681,8 +3681,16 @@ wa-copy-button::part(button) {
       visibility var(--fade-in) var(--fade-in-delay);
   }
 
-  /* The arrow rises and springs up to size as it arrives, the way a pressed control springs back. */
   .to-top {
+    transition:
+      opacity var(--press) ease-in,
+      translate var(--press) ease-in,
+      scale var(--press) ease-in,
+      visibility var(--press);
+  }
+
+  /* The arrow rises and springs up to size as it arrives, the way a pressed control springs back. */
+  .listing:has(.stuck-marker.is-scrolled-past) .to-top {
     transition:
       opacity var(--wa-transition-slow) var(--wa-transition-easing),
       translate var(--settle) var(--ease-settle),
