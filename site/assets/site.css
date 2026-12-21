@@ -38,8 +38,8 @@
   descent-override: 22%;
 }
 
-/* Web Awesome's utilities and component hosts set display, which would otherwise beat the hidden attribute. */
 [hidden]:not([hidden='until-found']) {
+  /* stylelint-disable-next-line declaration-no-important -- Web Awesome's utilities and component hosts set display, which would otherwise beat the hidden attribute. */
   display: none !important;
 }
 
@@ -2917,12 +2917,7 @@ wa-popover::part(popup__popup) {
   margin-block-start: var(--wa-space-m);
 }
 
-.search-body:has(
-    > .search-try:not([hidden]),
-    > .search-results:not([hidden]),
-    > .search-empty:not([hidden])
-  )
-  > .search-rule {
+.search-body:has(> :is(.search-try, .search-results, .search-empty):not([hidden])) > .search-rule {
   display: block;
 }
 
@@ -3403,7 +3398,7 @@ wa-copy-button::part(button) {
   }
 
   /* With no Before You Start above it, the whole page is the preparation, so its name is for screen readers only. */
-  .recipe-page[data-mode='cook']:not(:has(.before-start)) #preparation-heading {
+  .recipe-page[data-mode='cook']:not(:has(.before-start)) .method > .section-head {
     position: absolute;
     inline-size: 1px;
     block-size: 1px;
