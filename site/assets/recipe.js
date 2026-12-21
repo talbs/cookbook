@@ -224,48 +224,6 @@ function restoreChecks(checkedIds) {
   }
 }
 
-const SCROLL_QUIET_MS = 100;
-
-// Counts quiet time instead of waiting for scrollend, which never fires when the step is already on screen.
-function waitForScrollToSettle() {
-  return new Promise(resolve => {
-    let quietTimer;
-    function settle() {
-      window.removeEventListener('scroll', restartQuietTimer);
-      resolve();
-    }
-    function restartQuietTimer() {
-      clearTimeout(quietTimer);
-      quietTimer = setTimeout(settle, SCROLL_QUIET_MS);
-    }
-    window.addEventListener('scroll', restartQuietTimer);
-    restartQuietTimer();
-  });
-}
-
-function markArrivedStep(step) {
-  for (const arrivedStep of recipe.querySelectorAll('.step.is-arrived')) {
-    arrivedStep.classList.remove('is-arrived');
-  }
-  // Reading a size makes the browser notice the class is gone, so marking the same step again replays the animation.
-  step.offsetWidth;
-  step.classList.add('is-arrived');
-}
-
-function findStepByHash(hash) {
-  const target = document.getElementById(hash.slice(1));
-  return target?.matches('.step') ? target : null;
-}
-
-// The browser scrolls to a linked step only once the page is revealed.
-async function markLinkedStep() {
-  const linkedStep = findStepByHash(location.hash);
-  if (!linkedStep) return;
-  await waitForPageReveal();
-  await waitForScrollToSettle();
-  markArrivedStep(linkedStep);
-}
-
 const recipeAddress = document.querySelector('link[rel="canonical"]')?.href;
 const recipeTitle = document.querySelector('meta[property="og:title"]')?.content;
 const hasShareSheet = typeof navigator.share === 'function';
@@ -360,21 +318,6 @@ recipe.addEventListener('change', event => {
   checkbox.classList.add('is-touched');
   saveState();
 });
-
-recipe.addEventListener('click', async event => {
-  const timingRow = event.target.closest('a.timing-row');
-  if (!timingRow) return;
-  await waitForScrollToSettle();
-  markArrivedStep(findStepByHash(timingRow.hash));
-});
-
-// Cleared once it has played, so switching modes can't play it again.
-recipe.addEventListener('animationend', event => {
-  if (event.animationName !== 'arrival-leave' && event.animationName !== 'arrival-hold') return;
-  event.target.closest('.step').classList.remove('is-arrived');
-});
-
-markLinkedStep();
 
 // Another tab on this recipe saved; follow it so the two don't overwrite each other's ticks.
 window.addEventListener('storage', event => {
