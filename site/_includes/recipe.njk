@@ -102,7 +102,7 @@
   <header class="recipe-head wa-stack wa-gap-m">
     <h1{% if title.length > 50 %} class="is-longer"{% elif title.length > 28 %} class="is-long"{% endif %}>{{ title | escape | keepHyphenatedWordsWhole | showPlainLetters | tightenTitleApostrophes | safe }}</h1>
     <div class="recipe-intro wa-stack">
-      <p class="description wa-text-balance">{{ description | curlQuotes }}</p>
+      <p class="description wa-text-balance">{{ description | curlQuotes | escape | keepHyphenatedWordsWhole | safe }}</p>
       <div class="header-rule wa-cluster wa-flex-nowrap wa-gap-0" aria-hidden="true"><span class="rule-run"></span></div>
       {%- if hasFacts or hasCredit or cuisine or usedIn.length %}
       <wa-scroller class="facts-scroller" without-scrollbar>
@@ -259,9 +259,9 @@
                   <span class="step-number wa-font-weight-bold"><span class="wa-visually-hidden">Step </span>{{ step.number }}.</span>
                   {%- for part in step.parts -%}
                     {%- if part.type == "text" -%}
-                      {{ part.value | typeset | safe }}
+                      {{ part.value | typeset | keepHyphenatedWordsWhole | safe }}
                     {%- else -%}
-                      <span class="step-{{ part.type }}">{{ part.value | typeset | safe }}</span>
+                      <span class="step-{{ part.type }}">{{ part.value | typeset | keepHyphenatedWordsWhole | safe }}</span>
                     {%- endif -%}
                   {%- endfor -%}
                 </p>

@@ -7,7 +7,7 @@
     <a class="recipe-card" href="{{ item.url }}" aria-labelledby="card-title-{{ item.fileSlug }}{% if hasTime %} card-time-{{ item.fileSlug }}{% endif %}">
       <wa-card appearance="plain" with-header with-footer>
         <{{ headingTag }} slot="header" class="card-title" id="card-title-{{ item.fileSlug }}">{{ item.data.title | curlQuotes }}</{{ headingTag }}>
-        <span class="card-description">{{ item.data.description | curlQuotes }}</span>
+        <span class="card-description">{{ item.data.description | curlQuotes | escape | keepHyphenatedWordsWhole | safe }}</span>
         <span slot="footer" class="card-foot wa-cluster wa-flex-nowrap wa-align-items-center wa-gap-0">
           {%- if hasTime %}
           <time class="card-time" id="card-time-{{ item.fileSlug }}" datetime="{{ item.data.longestMinutes | isoDuration }}">{{ item.data.timeLabel }}</time>
