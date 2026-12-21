@@ -2593,7 +2593,7 @@ wa-progress-bar.wait-run {
 
 /* A step reached from a timing row is marked once, so the eye lands on it.
    The mark is the switch's hatch, behind the text and a little beyond it. It rests invisible; the animations show it. */
-.step:target .step-text {
+.step.is-arrived .step-text {
   position: relative;
   isolation: isolate;
 
@@ -3799,7 +3799,7 @@ wa-copy-button::part(button) {
 
   /* The hatch sweeps across like a highlighter stroke, holds, then leaves on the page's own fade.
      Two animations, so the fade has its own curve and is not the tail of the sweep. */
-  .step:target .step-text::before {
+  .step.is-arrived .step-text::before {
     animation:
       arrival-sweep var(--settle) var(--ease-swift) both,
       arrival-leave calc(2 * var(--wa-transition-slow))
@@ -3808,7 +3808,7 @@ wa-copy-button::part(button) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .step:target .step-text::before {
+  .step.is-arrived .step-text::before {
     animation: arrival-hold
       calc(var(--arrival-hold) + 2 * var(--wa-transition-slow)) step-end both;
   }
@@ -4253,7 +4253,7 @@ wa-copy-button::part(button) {
   .before-start,
   .step-note .recipe-note::before,
   .checklist .box-checked,
-  .step:target .step-text::before {
+  .step.is-arrived .step-text::before {
     display: none;
   }
 
@@ -4498,7 +4498,7 @@ wa-copy-button::part(button) {
     padding-inline-start: var(--print-step-indent);
   }
 
-  .step:target .step-text {
+  .step.is-arrived .step-text {
     position: static;
   }
 
