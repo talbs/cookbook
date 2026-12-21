@@ -57,8 +57,8 @@ description: Who’s cooking, where it came from, and what’s under the hood. (
       <p>Books, shows, and the Internet. Every recipe keeps its credit and a link back to where it started. Some places get raided more than others.</p>
       <ul class="listing-rows wa-list-plain" role="list">
         {%- for source in sources %}
-        <li><a class="listing-row wa-split wa-flex-nowrap wa-align-items-baseline wa-gap-l" href="{{ source.url }}"><span class="listing-name"><span class="row-words">{{ source.name }}</span></span>
-          {%- if source.onlyRecipeTitle %} <span class="listing-detail wa-text-end">{{ source.onlyRecipeTitle }}</span>
+        <li><a class="listing-row wa-split wa-flex-nowrap wa-align-items-baseline wa-gap-l" href="{{ source.url }}"><span class="listing-name"><span class="row-words">{{ source.name | curlQuotes }}</span></span>
+          {%- if source.onlyRecipeTitle %} <span class="listing-detail wa-text-end">{{ source.onlyRecipeTitle | curlQuotes }}</span>
           {%- else %} <span class="listing-detail wa-text-nowrap">{{ source.count }}<span class="wa-visually-hidden"> recipes</span></span>
           {%- endif -%}
         </a></li>
