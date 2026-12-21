@@ -1126,6 +1126,12 @@ button.shortcut {
   gap: var(--gap-section);
 }
 
+.recipe-body {
+  @media (width < 60rem) {
+    row-gap: var(--wa-space-5xl);
+  }
+}
+
 .phase-body {
   gap: var(--gap-group);
 }
@@ -1439,6 +1445,11 @@ wa-checkbox.is-touched:state(checked) .box-checked {
 
 .view-rest {
   --wa-form-control-height: var(--bar-control-height);
+
+  @media (pointer: coarse) {
+    --wa-form-control-height: var(--rest-control-height);
+    --bar-switch-height: var(--rest-switch-height);
+  }
 }
 
 /* The index's course links stick to the top of the window. Their padding is taken back in margin,
@@ -1626,7 +1637,7 @@ wa-intersection-observer {
   opacity: 1;
 }
 
-/* Under 728px of bar the course links need every pixel, so Quick folds to its clock, a 40px square. */
+/* Under 728px of bar the course links need every pixel, so Quick folds to its clock, a square. */
 .course-bar {
   container-type: inline-size;
 }
@@ -1676,11 +1687,13 @@ wa-intersection-observer {
 }
 
 @media (width < 30rem) {
-  /* A column this narrow holds too few words per line to even out, so balanced and pretty wrapping
-     leave lines well short of the edge. Ledes and running text fill each line instead; headings stay balanced. */
-  main :is(p, li, dd),
-  .wa-text-balance,
-  .wa-text-pretty {
+  main :is(li, dd) {
+    text-wrap: pretty;
+  }
+
+  /* A column this narrow holds too few words per line to even out, so balanced ledes leave lines well short of the edge.
+     They fill each line instead; headings stay balanced. */
+  .wa-text-balance {
     text-wrap: wrap;
   }
 }
