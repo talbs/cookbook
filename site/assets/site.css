@@ -145,7 +145,7 @@ body {
   --lift-move: scale 0s, rotate 0s;
   --arrival-strength: 0.55;
   --done-strength: 0.5;
-  --arrival-hold: 1.1s;
+  --arrival-hold: 1.8s;
   --divider-ink: var(--mark);
   --control-edge: var(--wa-color-neutral-border-loud);
   /* neutral-40 here, neutral-60 in dark: neutral-50 falls short of 4.5:1 for text on either paper. */
@@ -3556,7 +3556,7 @@ wa-copy-button::part(button) {
       var(--scale-move);
   }
 
-  /* The switch stays live while the rest of the page crossfades, so its hatch can slide instead of fading. */
+  /* The switch keeps animating while the rest of the page crossfades, so its hatch can slide instead of fading. */
   .mode-row {
     view-transition-name: mode-row;
   }
@@ -3594,7 +3594,7 @@ wa-copy-button::part(button) {
     animation: none;
   }
 
-  /* The new body rises a little as it fades in, for as long as the hatch slides and on a curve of the same family, so the two settle together. */
+  /* The new body rises a little as it fades in and is done before the hatch finishes sliding. Taps are lost until it is, so a longer rise would swallow a quick second one. */
   .recipe-body {
     view-transition-name: recipe-body;
   }
@@ -3613,7 +3613,7 @@ wa-copy-button::part(button) {
   ::view-transition-new(listing-results) {
     animation:
       mode-fade-in var(--fade-in) ease-out var(--fade-in-delay) both,
-      mode-settle var(--settle) var(--ease-settle) var(--fade-in-delay) both;
+      mode-settle var(--fade-in) var(--ease-swift) var(--fade-in-delay) both;
   }
 
   /* wa-cloak on the html tag hides the page until every component has loaded, then shows it at once.
@@ -3690,7 +3690,7 @@ wa-copy-button::part(button) {
       visibility var(--wa-transition-slow);
   }
 
-  /* Quick settles its new results in the way a mode does. The bar stays live, so the controls never wait on the move. */
+  /* Quick settles its new results in the way a mode does. */
   .listing-results {
     view-transition-name: listing-results;
   }

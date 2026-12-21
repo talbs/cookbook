@@ -37,9 +37,9 @@
 
 {% macro ingredientName(ingredient, recipes) %}
   {%- if ingredient.linkedRecipeName -%}
-    <a href="{{ (recipes | recipeNamed(ingredient.linkedRecipeName)).url }}">{{ ingredient.name }}</a>
+    <a href="{{ (recipes | recipeNamed(ingredient.linkedRecipeName)).url }}">{{ ingredient.name | curlQuotes }}</a>
   {%- else -%}
-    {{ ingredient.name }}
+    {{ ingredient.name | curlQuotes }}
   {%- endif -%}
 {% endmacro %}
 
@@ -94,15 +94,15 @@
   {%- set creditLine %}
         <dt>{% if hasSource %}{{ "Adapted from" if adapted else "From" }}{% else %}By{% endif %}</dt>
         <dd>
-          {%- if hasSource %}{% set sourceTitle = (source.name ~ ": " ~ source.book) if source.book else source.name %}{% if source.url %}<a href="{{ source.url }}">{{ sourceTitle }}</a><span class="print-address"> {% for part in source.address.split("/") %}<span>{{ part }}{% if not loop.last %}/{% endif %}</span>{% if not loop.last %}<wbr>{% endif %}{% endfor %}</span>{% else %}{{ sourceTitle }}{% endif %}{% if source.author %}, <span class="wa-text-nowrap">{{ source.author }}</span>{% endif %}{% if author %}, by <span class="wa-text-nowrap">{{ author }}</span>{% endif %}
+          {%- if hasSource %}{% set sourceTitle = (source.name ~ ": " ~ source.book) if source.book else source.name %}{% if source.url %}<a href="{{ source.url }}">{{ sourceTitle | curlQuotes }}</a><span class="print-address"> {% for part in source.address.split("/") %}<span>{{ part }}{% if not loop.last %}/{% endif %}</span>{% if not loop.last %}<wbr>{% endif %}{% endfor %}</span>{% else %}{{ sourceTitle | curlQuotes }}{% endif %}{% if source.author %}, <span class="wa-text-nowrap">{{ source.author }}</span>{% endif %}{% if author %}, by <span class="wa-text-nowrap">{{ author }}</span>{% endif %}
           {%- else %}<span class="wa-text-nowrap">{{ author }}</span>{% endif -%}
         </dd>
   {%- endset %}
-  {%- set usedInLine %}<dt>Used in</dt><dd>{% for parent in usedIn %}<a href="{{ parent.url }}">{{ parent.data.title }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</dd>{% endset %}
+  {%- set usedInLine %}<dt>Used in</dt><dd>{% for parent in usedIn %}<a href="{{ parent.url }}">{{ parent.data.title | curlQuotes }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</dd>{% endset %}
   <header class="recipe-head wa-stack wa-gap-m">
     <h1{% if title.length > 50 %} class="is-longer"{% elif title.length > 28 %} class="is-long"{% endif %}>{{ title | escape | keepHyphenatedWordsWhole | showPlainLetters | tightenTitleApostrophes | safe }}</h1>
     <div class="recipe-intro wa-stack">
-      <p class="description wa-text-balance">{{ description }}</p>
+      <p class="description wa-text-balance">{{ description | curlQuotes }}</p>
       <div class="header-rule wa-cluster wa-flex-nowrap wa-gap-0" aria-hidden="true"><span class="rule-run"></span></div>
       {%- if hasFacts or hasCredit or cuisine or usedIn.length %}
       <wa-scroller class="facts-scroller" without-scrollbar>
@@ -183,7 +183,7 @@
           <h3 class="needs-subhead" id="equipment-heading">Equipment</h3>
           <ul class="wa-list-plain wa-grid" role="list">
             {%- for item in recipe.cookware %}
-            <li>{% if item.amount %}{{ item.amount | typeset | safe }} {% endif %}{{ item.name }}{% if item.note %} <span class="note">({{ item.note | typeset | safe }})</span>{% endif %}</li>
+            <li>{% if item.amount %}{{ item.amount | typeset | safe }} {% endif %}{{ item.name | curlQuotes }}{% if item.note %} <span class="note">({{ item.note | typeset | safe }})</span>{% endif %}</li>
             {%- endfor %}
           </ul>
         </section>
@@ -244,6 +244,7 @@
       <h2 class="section-head{% if recipe.hasNamedOpeningSection %} wa-visually-hidden{% endif %}" id="preparation-heading">Preparation</h2>
       <div class="phases wa-stack">
         {%- for section in recipe.sections %}
+        {%- if section.name or section.blocks.length %}
         <div class="phase-block wa-stack">
           {%- if section.name %}
           <h3 class="phase section-head">{{ section.name }}</h3>
@@ -306,6 +307,7 @@
             {%- endfor %}
           </div>
         </div>
+        {%- endif %}
         {%- endfor %}
       </div>
     </section>

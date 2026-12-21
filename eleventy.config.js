@@ -12,6 +12,7 @@ import { CARD_HEIGHT, CARD_WIDTH, describeShareCard, nameShareCard, writeShareCa
 import { withRecipeCount, withoutRecipeCount } from './lib/site-description.js';
 import { loadTitleKerning } from './lib/title-kerning.js';
 import {
+  curlQuotes,
   showPlainLetters,
   tightenTitleApostrophes,
   keepHyphenatedWordsWhole,
@@ -255,6 +256,7 @@ export default async function (eleventyConfig) {
   eleventyConfig.addFilter('isoDuration', minutes => minutesToIsoDuration(minutes));
   eleventyConfig.addFilter('courseLabel', labelCourse);
   eleventyConfig.addFilter('dietLabel', labelDiet);
+  eleventyConfig.addFilter('curlQuotes', text => curlQuotes(text));
   eleventyConfig.addFilter('typeset', text => typesetText(text));
   eleventyConfig.addFilter('keepLastWordsTogether', html => keepLastWordsTogether(html));
   eleventyConfig.addFilter('keepHyphenatedWordsWhole', html => keepHyphenatedWordsWhole(html));

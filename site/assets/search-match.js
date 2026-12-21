@@ -1,6 +1,6 @@
-// Lowercase with accents removed, so "jalapeno" finds "Jalapeños".
+// Lowercase with accents removed, so "jalapeno" finds "Jalapeños". Pages show curly apostrophes and the search data keeps straight ones, so both count as one.
 export function simplify(text) {
-  return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  return text.normalize('NFD').replace(/\p{M}/gu, '').replaceAll('’', "'").toLowerCase();
 }
 
 // Browser scripts can't import from lib/, so the words people type for each diet live here.

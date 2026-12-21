@@ -15,7 +15,7 @@ description: Fresh off the stove, newest first. Old favorites come back when we 
       <h2 class="section-head"><time datetime="{{ day }}">{{ day | dayName }}</time></h2>
       <dl class="day-entries wa-stack wa-text-pretty">
         {%- for entry in dayEntries %}
-        <div><dt class="wa-cluster wa-gap-xs"><a href="{{ entry.url }}">{{ entry.recipe.data.title }}</a>{% if entry.kind == "update" %}<wa-badge class="update-badge">Updated</wa-badge>{% endif %}</dt><dd>{{ entry.note if entry.kind == "update" else entry.recipe.data.description }}</dd></div>
+        <div><dt class="wa-cluster wa-gap-xs"><a href="{{ entry.url }}">{{ entry.recipe.data.title | curlQuotes }}</a>{% if entry.kind == "update" %}<wa-badge class="update-badge">Updated</wa-badge>{% endif %}</dt><dd>{{ (entry.note if entry.kind == "update" else entry.recipe.data.description) | curlQuotes }}</dd></div>
         {%- endfor %}
       </dl>
     </section>
