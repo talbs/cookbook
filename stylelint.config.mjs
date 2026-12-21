@@ -1,0 +1,22 @@
+export default {
+  plugins: ['@projectwallace/stylelint-plugin'],
+  reportDescriptionlessDisables: true,
+  reportNeedlessDisables: true,
+  rules: {
+    'selector-id-pattern': '^(site-scheme|site-search)$',
+    'declaration-no-important': true,
+    'media-feature-range-notation': 'context',
+    'keyframe-declaration-no-important': true,
+    'block-no-empty': true,
+    'projectwallace/no-pseudo-elements-in-is-where': true,
+    'projectwallace/no-duplicate-keyframes': true,
+    'projectwallace/max-selector-complexity': 15,
+    'projectwallace/no-invalid-z-index': true,
+    'projectwallace/no-unreachable-media-conditions': true,
+    'projectwallace/no-useless-custom-property-assignment': true,
+    'projectwallace/no-duplicate-font-faces': true,
+    'projectwallace/no-invalid-property-registration': true,
+    'projectwallace/no-static-media-queries': true,
+    'projectwallace/no-static-container-queries': true,
+  },
+}
