@@ -14,8 +14,8 @@
   "type": "module",
   "private": true,
   "devDependencies": {
-    "@11ty/eleventy": "3.1.8",
-    "@awesome.me/webawesome": "3.15.0",
+    "@11ty/eleventy": "3.2.0",
+    "@awesome.me/webawesome": "3.16.0",
     "@cooklang/cooklang": "0.24.1",
     "@projectwallace/stylelint-plugin": "1.1.1",
     "@resvg/resvg-js": "2.6.2",
@@ -24,9 +24,9 @@
     "hue-hop": "0.4.0",
     "lightningcss": "1.33.0",
     "pluralize": "8.0.0",
-    "satori": "0.63.2",
-    "stylelint": "18.2.0",
-    "subset-font": "2.9.0",
+    "satori": "0.67.1",
+    "stylelint": "18.3.0",
+    "subset-font": "2.10.0",
     "tiny-tells": "0.6.0"
   },
   "engines": {
